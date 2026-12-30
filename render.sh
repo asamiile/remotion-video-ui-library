@@ -244,49 +244,49 @@ resolve_output_subdir() {
   # src/composition/duration-variant-config.json (paddedSuffix).
   comp_id="${comp_id%-5s}"
   case "$comp_id" in
-    NeonText-Rainbow*) echo "Text/NeonTextRainbow" ;;
-    LedText-*) echo "Text/LedText" ;;
-    NeonText-*) echo "Text/NeonText" ;;
-    SlideInCaption-*) echo "Text/SlideInCaption" ;;
-    GlitchText-*) echo "Text/GlitchText" ;;
-    WireText-*) echo "Text/WireText" ;;
-    LightSweepText-*) echo "Text/LightSweepText" ;;
-    TypewriterText-*) echo "Text/TypewriterText" ;;
-    ShakeText-*) echo "Text/ShakeText" ;;
-    ConfettiPopText-*) echo "Text/ConfettiPopText" ;;
-    StackedRevealText-*) echo "Text/StackedRevealText" ;;
-    TornNoteCaption-*) echo "Text/TornNoteCaption" ;;
-    DistressedTitleCard-*) echo "Text/DistressedTitleCard" ;;
-    SprayPaintText-*) echo "Text/SprayPaintText" ;;
-    StampText-*) echo "Text/StampText" ;;
-    GrungeText-*) echo "Text/GrungeText" ;;
-    ChromaticLogoText-*) echo "Text/ChromaticLogoText" ;;
-    RubyWordplayText-*) echo "Text/RubyWordplayText" ;;
-    PedigreeCreditText-*) echo "Text/PedigreeCreditText" ;;
-    ChapterTitleCard-*) echo "Text/ChapterTitleCard" ;;
-    DiegeticMaterialCredit-*) echo "Text/DiegeticMaterialCredit" ;;
-    CinematicPresentsCredit-*) echo "Text/CinematicPresentsCredit" ;;
-    InterviewQuestionCaption-*) echo "Text/InterviewQuestionCaption" ;;
-    AnnouncementEndCard-*) echo "Text/AnnouncementEndCard" ;;
-    EmergingNoiseTitle-*) echo "Text/EmergingNoiseTitle" ;;
-    FocusPullCredit-*) echo "Text/FocusPullCredit" ;;
-    KerningRevealCredit-*) echo "Text/KerningRevealCredit" ;;
-    FeatherWipeCredit-*) echo "Text/FeatherWipeCredit" ;;
-    ExposureFlashCredit-*) echo "Text/ExposureFlashCredit" ;;
-    DepthDollyCredit-*) echo "Text/DepthDollyCredit" ;;
-    SignalLockCredit-*) echo "Text/SignalLockCredit" ;;
-    HazeBloomLeak-*) echo "Text/HazeBloomLeak" ;;
-    HalftoneDots-*) echo "Text/HalftoneDots" ;;
-    TextGrid-*) echo "Text/TextGrid" ;;
-    PunchCard-*) echo "Text/PunchCard" ;;
-    RetroTvText-*) echo "Text/RetroTvText" ;;
-    TvScreenText-*) echo "Text/TvScreenText" ;;
-    KineticType-*) echo "Text/KineticType" ;;
-    DotMatrixSubtitle-*) echo "Text/DotMatrixSubtitle" ;;
-    HeadlineCounter-*) echo "Text/HeadlineCounter" ;;
-    WordSwapCard-*) echo "Text/WordSwapCard" ;;
-    DottedLineMarkerText-GlitchHandover) echo "Text/DottedLineMarkerText" ;;
-    FlickerTitle*) echo "Text/FlickerTitle" ;;
+    NeonText-Rainbow*) echo "Text/Glow/NeonTextRainbow" ;;
+    LedText-*) echo "Text/Glow/LedText" ;;
+    NeonText-*) echo "Text/Glow/NeonText" ;;
+    SlideInCaption-*) echo "Text/Caption/SlideInCaption" ;;
+    GlitchText-*) echo "Text/Glitch/GlitchText" ;;
+    WireText-*) echo "Text/Glitch/WireText" ;;
+    LightSweepText-*) echo "Text/Glow/LightSweepText" ;;
+    TypewriterText-*) echo "Text/Retro/TypewriterText" ;;
+    ShakeText-*) echo "Text/Kinetic/ShakeText" ;;
+    ConfettiPopText-*) echo "Text/Kinetic/ConfettiPopText" ;;
+    StackedRevealText-*) echo "Text/Kinetic/StackedRevealText" ;;
+    TornNoteCaption-*) echo "Text/Grunge/TornNoteCaption" ;;
+    DistressedTitleCard-*) echo "Text/Grunge/DistressedTitleCard" ;;
+    SprayPaintText-*) echo "Text/Grunge/SprayPaintText" ;;
+    StampText-*) echo "Text/Grunge/StampText" ;;
+    GrungeText-*) echo "Text/Grunge/GrungeText" ;;
+    ChromaticLogoText-*) echo "Text/Glow/ChromaticLogoText" ;;
+    RubyWordplayText-*) echo "Text/Kinetic/RubyWordplayText" ;;
+    PedigreeCreditText-*) echo "Text/Credit/PedigreeCreditText" ;;
+    ChapterTitleCard-*) echo "Text/Credit/ChapterTitleCard" ;;
+    DiegeticMaterialCredit-*) echo "Text/Credit/DiegeticMaterialCredit" ;;
+    CinematicPresentsCredit-*) echo "Text/Credit/CinematicPresentsCredit" ;;
+    InterviewQuestionCaption-*) echo "Text/Caption/InterviewQuestionCaption" ;;
+    AnnouncementEndCard-*) echo "Text/Credit/AnnouncementEndCard" ;;
+    EmergingNoiseTitle-*) echo "Text/Glitch/EmergingNoiseTitle" ;;
+    FocusPullCredit-*) echo "Text/Credit/FocusPullCredit" ;;
+    KerningRevealCredit-*) echo "Text/Credit/KerningRevealCredit" ;;
+    FeatherWipeCredit-*) echo "Text/Credit/FeatherWipeCredit" ;;
+    ExposureFlashCredit-*) echo "Text/Credit/ExposureFlashCredit" ;;
+    DepthDollyCredit-*) echo "Text/Credit/DepthDollyCredit" ;;
+    SignalLockCredit-*) echo "Text/Glitch/SignalLockCredit" ;;
+    HazeBloomLeak-*) echo "Text/Glow/HazeBloomLeak" ;;
+    HalftoneDots-*) echo "Text/Retro/HalftoneDots" ;;
+    TextGrid-*) echo "Text/Glitch/TextGrid" ;;
+    PunchCard-*) echo "Text/Retro/PunchCard" ;;
+    RetroTvText-*) echo "Text/Retro/RetroTvText" ;;
+    TvScreenText-*) echo "Text/Retro/TvScreenText" ;;
+    KineticType-*) echo "Text/Kinetic/KineticType" ;;
+    DotMatrixSubtitle-*) echo "Text/Glitch/DotMatrixSubtitle" ;;
+    HeadlineCounter-*) echo "Text/Caption/HeadlineCounter" ;;
+    WordSwapCard-*) echo "Text/Caption/WordSwapCard" ;;
+    DottedLineMarkerText-GlitchHandover) echo "Text/Grunge/DottedLineMarkerText" ;;
+    FlickerTitle*) echo "Text/Glitch/FlickerTitle" ;;
     GlitchTransitionBridge) echo "Effect/Transition/GlitchTransitionBridge" ;;
     DistressTransition-*) echo "Effect/Transition/DistressTransition" ;;
     ScanEchoTransition-*) echo "Effect/Transition/ScanEchoTransition" ;;
@@ -333,7 +333,7 @@ resolve_output_subdir() {
     ObjectDetectionOverlay-*) echo "Effect/Overlay/ObjectDetectionOverlay" ;;
     CompositionGuide-*) echo "Effect/Overlay/CompositionGuide" ;;
     FootagePass-*) echo "Effect/Stylize/FootagePass" ;;
-    Location-*) echo "Text/Location" ;;
+    Location-*) echo "Text/Caption/Location" ;;
     MiniMap-*) echo "Map" ;;
     AudioSpectrum-*) echo "Audio/AudioSpectrum/Presets" ;;
     LoadingIcon-*) echo "Loading" ;;
@@ -343,42 +343,42 @@ resolve_output_subdir() {
     SkeletonScreen-*) echo "Loading/SkeletonScreen" ;;
     RadialSpinner-*) echo "Loading/RadialSpinner" ;;
     RadialGlowSpinner-*) echo "Loading/RadialGlowSpinner" ;;
-    CodeStreamHorizontal|CodeStreamVertical) echo "Text/CodeStream" ;;
-    DottedLineMarkerText-*) echo "Text/DottedLineMarkerText" ;;
-    GlitchTextRandom-*) echo "Text/GlitchText" ;;
+    CodeStreamHorizontal|CodeStreamVertical) echo "Text/Glitch/CodeStream" ;;
+    DottedLineMarkerText-*) echo "Text/Grunge/DottedLineMarkerText" ;;
+    GlitchTextRandom-*) echo "Text/Glitch/GlitchText" ;;
     OneTake-Onboarding*) echo "Motion/OneTake/Onboarding" ;;
     OneTake-Logo*) echo "Logo/OneTake" ;;
-    RandomLinesBackground-*) echo "Background/RandomLines" ;;
-    Background-ScanLine-*) echo "Background/ScanLine" ;;
-    Background-DuotoneGradeOverlay-*) echo "Background/DuotoneGradeOverlay" ;;
-    Background-FilmGrainOverlay-*) echo "Background/FilmGrainOverlay" ;;
-    Background-LetterboxOverlay-*) echo "Background/LetterboxOverlay" ;;
-    Background-PosterizeGradeOverlay-*) echo "Background/PosterizeGradeOverlay" ;;
-    Background-EmblemMontageBlur-*) echo "Background/EmblemMontageBlur" ;;
-    Background-SunsetLensFlareOverlay-*) echo "Background/SunsetLensFlareOverlay" ;;
-    Background-AgedParchmentOverlay-*) echo "Background/AgedParchmentOverlay" ;;
-    Background-StarfieldPlanetSilhouette-*) echo "Background/StarfieldPlanetSilhouette" ;;
-    Background-SilhouetteDreamBackdrop-*) echo "Background/SilhouetteDreamBackdrop" ;;
-    Background-CodeNoiseWall-*) echo "Background/CodeNoiseWall" ;;
-    Background-SegmentCounterWall-*) echo "Background/SegmentCounterWall" ;;
-    Background-SparseGlyphField-*) echo "Background/SparseGlyphField" ;;
-    Background-ParticleTerrainMesh-*) echo "Background/ParticleTerrainMesh" ;;
-    Background-InterlaceGlowBand-*) echo "Background/InterlaceGlowBand" ;;
-    Background-WaveInterferenceLines-*) echo "Background/WaveInterferenceLines" ;;
-    Background-StripeWaveField-*) echo "Background/StripeWaveField" ;;
-    Background-HalftoneWaveform-*) echo "Background/HalftoneWaveform" ;;
-    Background-HolographicDepthGrid-*) echo "Background/HolographicDepthGrid" ;;
-    Background-SignalInterferenceOverlay-*) echo "Background/SignalInterferenceOverlay" ;;
-    Background-WireframeBuild-*) echo "Background/WireframeBuild" ;;
-    Background-DigitalFog-*) echo "Background/DigitalFog" ;;
-    Background-VolumetricSmoke-*) echo "Background/VolumetricSmoke" ;;
-    Background-DigitalFogShader-*) echo "Background/DigitalFogShader" ;;
-    Background-TvStatic-*) echo "Background/TvStatic" ;;
-    Background-Aurora-*) echo "Background/Aurora" ;;
-    Background-MarbleFlow-*) echo "Background/MarbleFlow" ;;
-    Background-FireFlames-*) echo "Background/FireFlames" ;;
-    Background-Caustics-*) echo "Background/Caustics" ;;
-    Background-Nebula-*) echo "Background/Nebula" ;;
+    RandomLinesBackground-*) echo "Background/Lines/RandomLines" ;;
+    Background-ScanLine-*) echo "Background/Overlay/ScanLine" ;;
+    Background-DuotoneGradeOverlay-*) echo "Background/Overlay/DuotoneGradeOverlay" ;;
+    Background-FilmGrainOverlay-*) echo "Background/Overlay/FilmGrainOverlay" ;;
+    Background-LetterboxOverlay-*) echo "Background/Overlay/LetterboxOverlay" ;;
+    Background-PosterizeGradeOverlay-*) echo "Background/Overlay/PosterizeGradeOverlay" ;;
+    Background-EmblemMontageBlur-*) echo "Background/Overlay/EmblemMontageBlur" ;;
+    Background-SunsetLensFlareOverlay-*) echo "Background/Overlay/SunsetLensFlareOverlay" ;;
+    Background-AgedParchmentOverlay-*) echo "Background/Overlay/AgedParchmentOverlay" ;;
+    Background-StarfieldPlanetSilhouette-*) echo "Background/Atmosphere/StarfieldPlanetSilhouette" ;;
+    Background-SilhouetteDreamBackdrop-*) echo "Background/Atmosphere/SilhouetteDreamBackdrop" ;;
+    Background-CodeNoiseWall-*) echo "Background/Digital/CodeNoiseWall" ;;
+    Background-SegmentCounterWall-*) echo "Background/Digital/SegmentCounterWall" ;;
+    Background-SparseGlyphField-*) echo "Background/Digital/SparseGlyphField" ;;
+    Background-ParticleTerrainMesh-*) echo "Background/Digital/ParticleTerrainMesh" ;;
+    Background-InterlaceGlowBand-*) echo "Background/Overlay/InterlaceGlowBand" ;;
+    Background-WaveInterferenceLines-*) echo "Background/Lines/WaveInterferenceLines" ;;
+    Background-StripeWaveField-*) echo "Background/Lines/StripeWaveField" ;;
+    Background-HalftoneWaveform-*) echo "Background/Texture/HalftoneWaveform" ;;
+    Background-HolographicDepthGrid-*) echo "Background/Digital/HolographicDepthGrid" ;;
+    Background-SignalInterferenceOverlay-*) echo "Background/Overlay/SignalInterferenceOverlay" ;;
+    Background-WireframeBuild-*) echo "Background/Digital/WireframeBuild" ;;
+    Background-DigitalFog-*) echo "Background/Atmosphere/DigitalFog" ;;
+    Background-VolumetricSmoke-*) echo "Background/Atmosphere/VolumetricSmoke" ;;
+    Background-DigitalFogShader-*) echo "Background/Atmosphere/DigitalFogShader" ;;
+    Background-TvStatic-*) echo "Background/Overlay/TvStatic" ;;
+    Background-Aurora-*) echo "Background/Gradient/Aurora" ;;
+    Background-MarbleFlow-*) echo "Background/Gradient/MarbleFlow" ;;
+    Background-FireFlames-*) echo "Background/Atmosphere/FireFlames" ;;
+    Background-Caustics-*) echo "Background/Atmosphere/Caustics" ;;
+    Background-Nebula-*) echo "Background/Atmosphere/Nebula" ;;
     Background-Geometric-*Frame) echo "Background/Geometric/Frame" ;;
     Background-Geometric-*Orbit) echo "Background/Geometric/Orbit" ;;
     Background-Geometric-*Grid) echo "Background/Geometric/Grid" ;;
@@ -391,29 +391,29 @@ resolve_output_subdir() {
     Background-Gradient-*Marble) echo "Background/Gradient/Marble" ;;
     Background-Gradient-*Scoop) echo "Background/Gradient/Scoop" ;;
     Background-Gradient-*) echo "Background/Gradient" ;;
-    Background-RippleRings-*) echo "Background/RippleRings" ;;
-    Background-SpeedLines-*) echo "Background/SpeedLines" ;;
-    Background-SynthGrid-*) echo "Background/SynthGrid" ;;
-    Background-HalftoneDots-*) echo "Background/HalftoneDots" ;;
-    Background-HalftoneOverlay-*) echo "Background/HalftoneOverlay" ;;
-    Background-GrungeOverlay-*) echo "Background/GrungeOverlay" ;;
-    Background-GrungeSurface-*) echo "Background/GrungeSurface" ;;
-    Background-SprayTexture-*) echo "Background/SprayTexture" ;;
-    Background-InkTexture-*) echo "Background/InkTexture" ;;
-    Background-HazeBloomLeak-*) echo "Background/HazeBloomLeak" ;;
-    Background-DubEchoTrails-*) echo "Background/DubEchoTrails" ;;
-    Background-SpectralLines-*) echo "Background/SpectralLines" ;;
-    Background-LaserBeams-*) echo "Background/LaserBeams" ;;
-    Background-WaveShapes-*) echo "Background/WaveShapes" ;;
-    Background-Starfield-*) echo "Background/Starfield" ;;
-    Background-LidarPointCloud-*) echo "Background/LidarPointCloud" ;;
-    Background-SceneUnderstanding-*) echo "Background/SceneUnderstanding" ;;
-    Background-OpticalFlow-*) echo "Background/OpticalFlow" ;;
-    Background-ThermalDrone-*) echo "Background/ThermalDrone" ;;
-    Background-PoseEstimation-*) echo "Background/PoseEstimation" ;;
-    Background-Kaleidoscope-*) echo "Background/Kaleidoscope" ;;
-    Background-VoronoiCells-*) echo "Background/VoronoiCells" ;;
-    AngstAnimation*) echo "Background/AngstAnimation" ;;
+    Background-RippleRings-*) echo "Background/Lines/RippleRings" ;;
+    Background-SpeedLines-*) echo "Background/Lines/SpeedLines" ;;
+    Background-SynthGrid-*) echo "Background/Digital/SynthGrid" ;;
+    Background-HalftoneDots-*) echo "Background/Texture/HalftoneDots" ;;
+    Background-HalftoneOverlay-*) echo "Background/Texture/HalftoneOverlay" ;;
+    Background-GrungeOverlay-*) echo "Background/Texture/GrungeOverlay" ;;
+    Background-GrungeSurface-*) echo "Background/Texture/GrungeSurface" ;;
+    Background-SprayTexture-*) echo "Background/Texture/SprayTexture" ;;
+    Background-InkTexture-*) echo "Background/Texture/InkTexture" ;;
+    Background-HazeBloomLeak-*) echo "Background/Overlay/HazeBloomLeak" ;;
+    Background-DubEchoTrails-*) echo "Background/Overlay/DubEchoTrails" ;;
+    Background-SpectralLines-*) echo "Background/Lines/SpectralLines" ;;
+    Background-LaserBeams-*) echo "Background/Lines/LaserBeams" ;;
+    Background-WaveShapes-*) echo "Background/Geometric/WaveShapes" ;;
+    Background-Starfield-*) echo "Background/Atmosphere/Starfield" ;;
+    Background-LidarPointCloud-*) echo "Background/Vision/LidarPointCloud" ;;
+    Background-SceneUnderstanding-*) echo "Background/Vision/SceneUnderstanding" ;;
+    Background-OpticalFlow-*) echo "Background/Vision/OpticalFlow" ;;
+    Background-ThermalDrone-*) echo "Background/Vision/ThermalDrone" ;;
+    Background-PoseEstimation-*) echo "Background/Vision/PoseEstimation" ;;
+    Background-Kaleidoscope-*) echo "Background/Geometric/Kaleidoscope" ;;
+    Background-VoronoiCells-*) echo "Background/Geometric/VoronoiCells" ;;
+    AngstAnimation*) echo "Background/Lines/AngstAnimation" ;;
     Background-*) echo "Background" ;;
     Intro) echo "Intro" ;;
     PlaceholderImage) echo "Placeholder" ;;
@@ -1037,6 +1037,12 @@ main() {
     manifest)
       node "$SCRIPT_DIR/scripts/render-all.cjs" "$OUTPUT_FORMAT" --plan
       ;;
+    migrate-layout)
+      # Move existing renders (output folder and Google Drive) after Studio folders
+      # were reorganized. Dry run unless --apply; see the script header.
+      shift
+      node "$SCRIPT_DIR/scripts/migrate-output-layout.cjs" "$@"
+      ;;
     all)
       if [ "$OUTPUT_FORMAT" = "png" ]; then
         render_intro
@@ -1112,6 +1118,7 @@ main() {
       echo "  list <file>        Render the CompositionIds listed in <file> (one per line) with a single bundle"
       echo "  upload             Move everything in the output folder to Google Drive (rclone; see README)"
       echo "  check              Verify every enumerated composition ID has a resolve_output_subdir() mapping (no rendering)"
+      echo "  migrate-layout     Move existing renders (output folder + Drive) to reorganized folders; dry run unless --apply [--from <git-rev>]"
       echo "  <CompositionId>    e.g. NeonText-LchikaOrangeJp (multiple allowed; must match the ID shown in Studio)"
       exit 0
       ;;

@@ -188,536 +188,550 @@ const { default: flickerTitleDefaultProps, ...flickerTitleVariantPatterns } =
 export function TextFolder() {
   return (
     <Folder name="Text">
-      <Folder name="CodeStream">
-        <Composition
-          id="CodeStreamHorizontal"
-          component={withCanvasPreview("CodeStreamHorizontal", CodeStreamTemplate)}
-          width={1920}
-          height={1080}
-          fps={FPS}
-          durationInFrames={minimumCompositionFrames(1800, FPS)}
-          schema={codeStreamSchema}
-          defaultProps={mergedCodeStreamPatterns.horizontal ?? defaultCodeStreamHorizontalProps}
-        />
+      <Folder name="Caption">
+        <Folder name="HeadlineCounter">
+          {renderPatternFamily({
+            patterns: mergedHeadlineCounterPatterns,
+            idPrefix: "HeadlineCounter-",
+            Template: HeadlineCounterTemplate,
+            schema: headlineCounterSchema,
+            durationInFrames: headlineCounterDurationFrames,
+          })}
+        </Folder>
 
-        <Composition
-          id="CodeStreamVertical"
-          component={withCanvasPreview("CodeStreamVertical", CodeStreamTemplate)}
-          width={1920}
-          height={1080}
-          fps={FPS}
-          durationInFrames={minimumCompositionFrames(2100, FPS)}
-          schema={codeStreamSchema}
-          defaultProps={mergedCodeStreamPatterns.vertical ?? defaultCodeStreamVerticalProps}
-        />
+        <Folder name="InterviewQuestionCaption">
+          {renderPatternFamily({
+            patterns: mergedInterviewQuestionCaptionPatterns,
+            idPrefix: "InterviewQuestionCaption-",
+            Template: InterviewQuestionCaptionTemplate,
+            schema: interviewQuestionCaptionSchema,
+            durationInFrames: interviewQuestionCaptionDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="Location">
+          {mergedLocationConfigs.map((config) => (
+            <Composition
+              key={config.id}
+              id={`Location-${config.id}`}
+              component={withCanvasPreview(
+                `Location-${config.id}`,
+                LocationTemplate,
+              )}
+              width={1920}
+              height={1080}
+              fps={FPS}
+              durationInFrames={minimumCompositionFrames(1800, FPS)}
+              schema={locationSchema}
+              defaultProps={{
+                ...defaultLocationProps,
+                locationName: config.locationName,
+              }}
+            />
+          ))}
+        </Folder>
+
+        <Folder name="SlideInCaption">
+          {renderPatternFamily({
+            patterns: mergedSlideInCaptionPatterns,
+            idPrefix: "SlideInCaption-",
+            Template: SlideInCaptionTemplate,
+            schema: slideInCaptionSchema,
+            durationInFrames: slideInCaptionDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="WordSwapCard">
+          {renderPatternFamily({
+            patterns: mergedWordSwapCardPatterns,
+            idPrefix: "WordSwapCard-",
+            Template: WordSwapCardTemplate,
+            schema: wordSwapCardSchema,
+            durationInFrames: wordSwapCardDurationFrames,
+          })}
+        </Folder>
       </Folder>
 
-      <Folder name="Location">
-        {mergedLocationConfigs.map((config) => (
+      <Folder name="Credit">
+        <Folder name="AnnouncementEndCard">
+          {renderPatternFamily({
+            patterns: mergedAnnouncementEndCardPatterns,
+            idPrefix: "AnnouncementEndCard-",
+            Template: AnnouncementEndCardTemplate,
+            schema: announcementEndCardSchema,
+            durationInFrames: announcementEndCardDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="ChapterTitleCard">
+          {renderPatternFamily({
+            patterns: mergedChapterTitleCardPatterns,
+            idPrefix: "ChapterTitleCard-",
+            Template: ChapterTitleCardTemplate,
+            schema: chapterTitleCardSchema,
+            durationInFrames: chapterTitleCardDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="CinematicPresentsCredit">
+          {renderPatternFamily({
+            patterns: mergedCinematicPresentsCreditPatterns,
+            idPrefix: "CinematicPresentsCredit-",
+            Template: CinematicPresentsCreditTemplate,
+            schema: cinematicPresentsCreditSchema,
+            durationInFrames: (patternProps) =>
+              patternProps.lines.length * patternProps.perLineHoldFrames,
+          })}
+        </Folder>
+
+        <Folder name="DepthDollyCredit">
+          {renderPatternFamily({
+            patterns: mergedDepthDollyCreditPatterns,
+            idPrefix: "DepthDollyCredit-",
+            Template: DepthDollyCreditTemplate,
+            schema: depthDollyCreditSchema,
+            durationInFrames: depthDollyCreditDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="DiegeticMaterialCredit">
+          {renderPatternFamily({
+            patterns: mergedDiegeticMaterialCreditPatterns,
+            idPrefix: "DiegeticMaterialCredit-",
+            Template: DiegeticMaterialCreditTemplate,
+            schema: diegeticMaterialCreditSchema,
+            durationInFrames: diegeticMaterialCreditDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="ExposureFlashCredit">
+          {renderPatternFamily({
+            patterns: mergedExposureFlashCreditPatterns,
+            idPrefix: "ExposureFlashCredit-",
+            Template: ExposureFlashCreditTemplate,
+            schema: exposureFlashCreditSchema,
+            durationInFrames: exposureFlashCreditDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="FeatherWipeCredit">
+          {renderPatternFamily({
+            patterns: mergedFeatherWipeCreditPatterns,
+            idPrefix: "FeatherWipeCredit-",
+            Template: FeatherWipeCreditTemplate,
+            schema: featherWipeCreditSchema,
+            durationInFrames: featherWipeCreditDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="FocusPullCredit">
+          {renderPatternFamily({
+            patterns: mergedFocusPullCreditPatterns,
+            idPrefix: "FocusPullCredit-",
+            Template: FocusPullCreditTemplate,
+            schema: focusPullCreditSchema,
+            durationInFrames: focusPullCreditDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="KerningRevealCredit">
+          {renderPatternFamily({
+            patterns: mergedKerningRevealCreditPatterns,
+            idPrefix: "KerningRevealCredit-",
+            Template: KerningRevealCreditTemplate,
+            schema: kerningRevealCreditSchema,
+            durationInFrames: (patternProps) =>
+              Math.max(
+                kerningRevealCreditDurationFrames,
+                patternProps.delayFrames +
+                  Array.from(patternProps.text).length * patternProps.staggerFrames +
+                  patternProps.convergeFrames +
+                  30,
+              ),
+          })}
+        </Folder>
+
+        <Folder name="PedigreeCreditText">
+          {renderPatternFamily({
+            patterns: mergedPedigreeCreditTextPatterns,
+            idPrefix: "PedigreeCreditText-",
+            Template: PedigreeCreditTextTemplate,
+            schema: pedigreeCreditTextSchema,
+            durationInFrames: pedigreeCreditTextDurationFrames,
+          })}
+        </Folder>
+      </Folder>
+
+      <Folder name="Glitch">
+        <Folder name="CodeStream">
           <Composition
-            key={config.id}
-            id={`Location-${config.id}`}
-            component={withCanvasPreview(
-              `Location-${config.id}`,
-              LocationTemplate,
-            )}
+            id="CodeStreamHorizontal"
+            component={withCanvasPreview("CodeStreamHorizontal", CodeStreamTemplate)}
             width={1920}
             height={1080}
             fps={FPS}
             durationInFrames={minimumCompositionFrames(1800, FPS)}
-            schema={locationSchema}
+            schema={codeStreamSchema}
+            defaultProps={mergedCodeStreamPatterns.horizontal ?? defaultCodeStreamHorizontalProps}
+          />
+
+          <Composition
+            id="CodeStreamVertical"
+            component={withCanvasPreview("CodeStreamVertical", CodeStreamTemplate)}
+            width={1920}
+            height={1080}
+            fps={FPS}
+            durationInFrames={minimumCompositionFrames(2100, FPS)}
+            schema={codeStreamSchema}
+            defaultProps={mergedCodeStreamPatterns.vertical ?? defaultCodeStreamVerticalProps}
+          />
+        </Folder>
+
+        <Folder name="DotMatrixSubtitle">
+          {renderPatternFamily({
+            patterns: mergedDotMatrixSubtitlePatterns,
+            idPrefix: "DotMatrixSubtitle-",
+            Template: DotMatrixSubtitleTemplate,
+            schema: dotMatrixSubtitleSchema,
+            durationInFrames: dotMatrixSubtitleDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="EmergingNoiseTitle">
+          {renderPatternFamily({
+            patterns: mergedEmergingNoiseTitlePatterns,
+            idPrefix: "EmergingNoiseTitle-",
+            Template: EmergingNoiseTitleTemplate,
+            schema: emergingNoiseTitleSchema,
+            durationInFrames: emergingNoiseTitleDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="FlickerTitle">
+          <Composition
+            id="FlickerTitle"
+            component={withCanvasPreview(
+              "FlickerTitle",
+              FlickerTitleTemplate,
+            )}
+            width={1920}
+            height={1080}
+            fps={FPS}
+            durationInFrames={minimumCompositionFrames(flickerTitleDurationFrames, FPS)}
+            schema={flickerTitleSchema}
+            defaultProps={{ ...flickerTitleDefaultProps }}
+          />
+          {renderPatternFamily({
+            patterns: flickerTitleVariantPatterns,
+            idPrefix: "FlickerTitle-",
+            Template: FlickerTitleTemplate,
+            schema: flickerTitleSchema,
+            durationInFrames: flickerTitleDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="GlitchText">
+          {renderPatternFamily({
+            patterns: mergedGlitchTextPatterns,
+            idPrefix: "GlitchText-",
+            Template: GlitchTextTemplate,
+            schema: glitchTextSchema,
+            durationInFrames: glitchTextDurationFrames,
+          })}
+          {renderPatternFamily({
+            patterns: mergedGlitchTextRandomPatterns,
+            idPrefix: "GlitchTextRandom-",
+            Template: GlitchTextRandomTemplate,
+            schema: glitchTextRandomSchema,
+            width: 1080,
+            height: 1080,
+            durationInFrames: glitchTextRandomDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="SignalLockCredit">
+          {renderPatternFamily({
+            patterns: mergedSignalLockCreditPatterns,
+            idPrefix: "SignalLockCredit-",
+            Template: SignalLockCreditTemplate,
+            schema: signalLockCreditSchema,
+            durationInFrames: signalLockCreditDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="TextGrid">
+          {renderPatternFamily({
+            patterns: mergedTextGridPatterns,
+            idPrefix: "TextGrid-",
+            Template: TextGridTemplate,
+            schema: textGridSchema,
+            durationInFrames: textGridDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="WireText">
+          {renderPatternFamily({
+            patterns: mergedWireTextPatterns,
+            idPrefix: "WireText-",
+            Template: WireTextTemplate,
+            schema: wireTextSchema,
+            durationInFrames: wireTextDurationFrames,
+          })}
+        </Folder>
+      </Folder>
+
+      <Folder name="Glow">
+        <Folder name="ChromaticLogoText">
+          {renderPatternFamily({
+            patterns: mergedChromaticLogoTextPatterns,
+            idPrefix: "ChromaticLogoText-",
+            Template: ChromaticLogoTextTemplate,
+            schema: chromaticLogoTextSchema,
+            durationInFrames: chromaticLogoTextDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="HazeBloomLeak">
+          {renderPatternFamily({
+            patterns: mergedHazeBloomLeakTextPatterns,
+            idPrefix: "HazeBloomLeak-",
+            Template: HazeBloomLeakTextTemplate,
+            schema: hazeBloomLeakTextSchema,
+            durationInFrames: hazeBloomLeakTextDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="LedText">
+          {renderPatternFamily({
+            patterns: mergedLedTextPatterns,
+            idPrefix: "LedText-",
+            Template: LedTextTemplate,
+            schema: ledTextSchema,
+            durationInFrames: 540,
+          })}
+        </Folder>
+
+        <Folder name="LightSweepText">
+          {renderPatternFamily({
+            patterns: mergedLightSweepTextPatterns,
+            idPrefix: "LightSweepText-",
+            Template: LightSweepTextTemplate,
+            schema: lightSweepTextSchema,
+            durationInFrames: lightSweepTextDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="NeonText">
+          {renderPatternFamily({
+            patterns: mergedNeonTextPatterns,
+            idPrefix: "NeonText-",
+            Template: NeonTextTemplate,
+            schema: neonTextSchema,
+            durationInFrames: 480,
+          })}
+        </Folder>
+
+        <Folder name="NeonTextRainbow">
+          {renderPatternFamily({
+            patterns: mergedNeonTextRainbowPatterns,
+            idPrefix: "NeonText-Rainbow",
+            Template: NeonTextRainbowTemplate,
+            schema: neonTextRainbowSchema,
+            durationInFrames: neonTextRainbowDurationFrames,
+          })}
+        </Folder>
+      </Folder>
+
+      <Folder name="Grunge">
+        <Folder name="DistressedTitleCard">
+          {renderPatternFamily({
+            patterns: mergedDistressedTitleCardPatterns,
+            idPrefix: "DistressedTitleCard-",
+            Template: DistressedTitleCardTemplate,
+            schema: distressedTitleCardSchema,
+            durationInFrames: distressedTitleCardDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="DottedLineMarkerText">
+          {Object.entries(mergedDottedLineMarkerPatterns).map(
+            ([patternName, props]) => (
+              <Composition
+                key={patternName}
+                id={`DottedLineMarkerText-${patternName}`}
+                component={DottedLineMarkerText}
+                durationInFrames={minimumCompositionFrames(dottedLineMarkerTextDurationFrames, 30)}
+                width={1920}
+                height={1080}
+                fps={30}
+                schema={dottedLineMarkerTextSchema}
+                defaultProps={props}
+              />
+            )
+          )}
+
+          <Composition
+            id="DottedLineMarkerText-GlitchHandover"
+            component={DottedLineMarkerTextTransitionTemplate}
+            durationInFrames={minimumCompositionFrames(dottedLineMarkerTextTransitionDurationFrames, 30)}
+            width={1920}
+            height={1080}
+            fps={30}
+            schema={dottedLineMarkerTextTransitionSchema}
             defaultProps={{
-              ...defaultLocationProps,
-              locationName: config.locationName,
+              ...defaultDottedLineMarkerTextTransitionProps,
+              fontSize: mergedDottedLineMarkerPatterns["01"].fontSize,
+              textColor: mergedDottedLineMarkerPatterns["01"].textColor,
+              backgroundColor: mergedDottedLineMarkerPatterns["01"].backgroundColor,
+              itemsA: mergedDottedLineMarkerPatterns["01"].items,
+              itemsB: mergedDottedLineMarkerPatterns["02"].items,
             }}
           />
-        ))}
+        </Folder>
+
+        <Folder name="GrungeText">
+          {renderPatternFamily({
+            patterns: mergedGrungeTextPatterns,
+            idPrefix: "GrungeText-",
+            Template: GrungeTextTemplate,
+            schema: grungeTextSchema,
+            durationInFrames: grungeTextDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="SprayPaintText">
+          {renderPatternFamily({
+            patterns: mergedSprayPaintTextPatterns,
+            idPrefix: "SprayPaintText-",
+            Template: SprayPaintTextTemplate,
+            schema: sprayPaintTextSchema,
+            durationInFrames: sprayPaintTextDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="StampText">
+          {renderPatternFamily({
+            patterns: mergedStampTextPatterns,
+            idPrefix: "StampText-",
+            Template: StampTextTemplate,
+            schema: stampTextSchema,
+            durationInFrames: stampTextDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="TornNoteCaption">
+          {renderPatternFamily({
+            patterns: mergedTornNoteCaptionPatterns,
+            idPrefix: "TornNoteCaption-",
+            Template: TornNoteCaptionTemplate,
+            schema: tornNoteCaptionSchema,
+            durationInFrames: tornNoteCaptionDurationFrames,
+          })}
+        </Folder>
       </Folder>
 
-      <Folder name="LedText">
-        {renderPatternFamily({
-          patterns: mergedLedTextPatterns,
-          idPrefix: "LedText-",
-          Template: LedTextTemplate,
-          schema: ledTextSchema,
-          durationInFrames: 540,
-        })}
+      <Folder name="Kinetic">
+        <Folder name="ConfettiPopText">
+          {renderPatternFamily({
+            patterns: mergedConfettiPopTextPatterns,
+            idPrefix: "ConfettiPopText-",
+            Template: ConfettiPopTextTemplate,
+            schema: confettiPopTextSchema,
+            durationInFrames: confettiPopTextDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="KineticType">
+          {renderPatternFamily({
+            patterns: mergedKineticTypePatterns,
+            idPrefix: "KineticType-",
+            Template: KineticTypeTemplate,
+            schema: kineticTypeSchema,
+            durationInFrames: kineticTypeDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="RubyWordplayText">
+          {renderPatternFamily({
+            patterns: mergedRubyWordplayTextPatterns,
+            idPrefix: "RubyWordplayText-",
+            Template: RubyWordplayTextTemplate,
+            schema: rubyWordplayTextSchema,
+            durationInFrames: rubyWordplayTextDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="ShakeText">
+          {renderPatternFamily({
+            patterns: mergedShakeTextPatterns,
+            idPrefix: "ShakeText-",
+            Template: ShakeTextTemplate,
+            schema: shakeTextSchema,
+            durationInFrames: shakeTextDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="StackedRevealText">
+          {renderPatternFamily({
+            patterns: mergedStackedRevealTextPatterns,
+            idPrefix: "StackedRevealText-",
+            Template: StackedRevealTextTemplate,
+            schema: stackedRevealTextSchema,
+            durationInFrames: stackedRevealTextDurationFrames,
+          })}
+        </Folder>
       </Folder>
 
-      <Folder name="NeonText">
-        {renderPatternFamily({
-          patterns: mergedNeonTextPatterns,
-          idPrefix: "NeonText-",
-          Template: NeonTextTemplate,
-          schema: neonTextSchema,
-          durationInFrames: 480,
-        })}
-      </Folder>
+      <Folder name="Retro">
+        <Folder name="HalftoneDots">
+          {renderPatternFamily({
+            patterns: mergedHalftoneDotsTextPatterns,
+            idPrefix: "HalftoneDots-",
+            Template: HalftoneDotsTextTemplate,
+            schema: halftoneDotsTextSchema,
+            durationInFrames: halftoneDotsTextDurationFrames,
+          })}
+        </Folder>
 
-      <Folder name="SlideInCaption">
-        {renderPatternFamily({
-          patterns: mergedSlideInCaptionPatterns,
-          idPrefix: "SlideInCaption-",
-          Template: SlideInCaptionTemplate,
-          schema: slideInCaptionSchema,
-          durationInFrames: slideInCaptionDurationFrames,
-        })}
-      </Folder>
+        <Folder name="PunchCard">
+          {renderPatternFamily({
+            patterns: mergedPunchCardPatterns,
+            idPrefix: "PunchCard-",
+            Template: PunchCardTemplate,
+            schema: punchCardSchema,
+            durationInFrames: punchCardDurationFrames,
+          })}
+        </Folder>
 
-      <Folder name="GlitchText">
-        {renderPatternFamily({
-          patterns: mergedGlitchTextPatterns,
-          idPrefix: "GlitchText-",
-          Template: GlitchTextTemplate,
-          schema: glitchTextSchema,
-          durationInFrames: glitchTextDurationFrames,
-        })}
-        {renderPatternFamily({
-          patterns: mergedGlitchTextRandomPatterns,
-          idPrefix: "GlitchTextRandom-",
-          Template: GlitchTextRandomTemplate,
-          schema: glitchTextRandomSchema,
-          width: 1080,
-          height: 1080,
-          durationInFrames: glitchTextRandomDurationFrames,
-        })}
-      </Folder>
+        <Folder name="RetroTvText">
+          {renderPatternFamily({
+            patterns: mergedRetroTvTextPatterns,
+            idPrefix: "RetroTvText-",
+            Template: RetroTvTextTemplate,
+            schema: retroTvTextSchema,
+            durationInFrames: retroTvTextDurationFrames,
+          })}
+        </Folder>
 
-      <Folder name="WireText">
-        {renderPatternFamily({
-          patterns: mergedWireTextPatterns,
-          idPrefix: "WireText-",
-          Template: WireTextTemplate,
-          schema: wireTextSchema,
-          durationInFrames: wireTextDurationFrames,
-        })}
-      </Folder>
+        <Folder name="TvScreenText">
+          {renderPatternFamily({
+            patterns: mergedTvScreenTextPatterns,
+            idPrefix: "TvScreenText-",
+            Template: TvScreenTextTemplate,
+            schema: tvScreenTextSchema,
+            durationInFrames: tvScreenTextDurationFrames,
+          })}
+        </Folder>
 
-      <Folder name="NeonTextRainbow">
-        {renderPatternFamily({
-          patterns: mergedNeonTextRainbowPatterns,
-          idPrefix: "NeonText-Rainbow",
-          Template: NeonTextRainbowTemplate,
-          schema: neonTextRainbowSchema,
-          durationInFrames: neonTextRainbowDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="LightSweepText">
-        {renderPatternFamily({
-          patterns: mergedLightSweepTextPatterns,
-          idPrefix: "LightSweepText-",
-          Template: LightSweepTextTemplate,
-          schema: lightSweepTextSchema,
-          durationInFrames: lightSweepTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="DottedLineMarkerText">
-        {Object.entries(mergedDottedLineMarkerPatterns).map(
-          ([patternName, props]) => (
-            <Composition
-              key={patternName}
-              id={`DottedLineMarkerText-${patternName}`}
-              component={DottedLineMarkerText}
-              durationInFrames={minimumCompositionFrames(dottedLineMarkerTextDurationFrames, 30)}
-              width={1920}
-              height={1080}
-              fps={30}
-              schema={dottedLineMarkerTextSchema}
-              defaultProps={props}
-            />
-          )
-        )}
-
-        <Composition
-          id="DottedLineMarkerText-GlitchHandover"
-          component={DottedLineMarkerTextTransitionTemplate}
-          durationInFrames={minimumCompositionFrames(dottedLineMarkerTextTransitionDurationFrames, 30)}
-          width={1920}
-          height={1080}
-          fps={30}
-          schema={dottedLineMarkerTextTransitionSchema}
-          defaultProps={{
-            ...defaultDottedLineMarkerTextTransitionProps,
-            fontSize: mergedDottedLineMarkerPatterns["01"].fontSize,
-            textColor: mergedDottedLineMarkerPatterns["01"].textColor,
-            backgroundColor: mergedDottedLineMarkerPatterns["01"].backgroundColor,
-            itemsA: mergedDottedLineMarkerPatterns["01"].items,
-            itemsB: mergedDottedLineMarkerPatterns["02"].items,
-          }}
-        />
-      </Folder>
-
-      <Folder name="TypewriterText">
-        {renderPatternFamily({
-          patterns: mergedTypewriterTextPatterns,
-          idPrefix: "TypewriterText-",
-          Template: TypewriterTextTemplate,
-          schema: typewriterTextSchema,
-          durationInFrames: typewriterTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="ShakeText">
-        {renderPatternFamily({
-          patterns: mergedShakeTextPatterns,
-          idPrefix: "ShakeText-",
-          Template: ShakeTextTemplate,
-          schema: shakeTextSchema,
-          durationInFrames: shakeTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="ConfettiPopText">
-        {renderPatternFamily({
-          patterns: mergedConfettiPopTextPatterns,
-          idPrefix: "ConfettiPopText-",
-          Template: ConfettiPopTextTemplate,
-          schema: confettiPopTextSchema,
-          durationInFrames: confettiPopTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="FlickerTitle">
-        <Composition
-          id="FlickerTitle"
-          component={withCanvasPreview(
-            "FlickerTitle",
-            FlickerTitleTemplate,
-          )}
-          width={1920}
-          height={1080}
-          fps={FPS}
-          durationInFrames={minimumCompositionFrames(flickerTitleDurationFrames, FPS)}
-          schema={flickerTitleSchema}
-          defaultProps={{ ...flickerTitleDefaultProps }}
-        />
-        {renderPatternFamily({
-          patterns: flickerTitleVariantPatterns,
-          idPrefix: "FlickerTitle-",
-          Template: FlickerTitleTemplate,
-          schema: flickerTitleSchema,
-          durationInFrames: flickerTitleDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="StackedRevealText">
-        {renderPatternFamily({
-          patterns: mergedStackedRevealTextPatterns,
-          idPrefix: "StackedRevealText-",
-          Template: StackedRevealTextTemplate,
-          schema: stackedRevealTextSchema,
-          durationInFrames: stackedRevealTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="TornNoteCaption">
-        {renderPatternFamily({
-          patterns: mergedTornNoteCaptionPatterns,
-          idPrefix: "TornNoteCaption-",
-          Template: TornNoteCaptionTemplate,
-          schema: tornNoteCaptionSchema,
-          durationInFrames: tornNoteCaptionDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="DistressedTitleCard">
-        {renderPatternFamily({
-          patterns: mergedDistressedTitleCardPatterns,
-          idPrefix: "DistressedTitleCard-",
-          Template: DistressedTitleCardTemplate,
-          schema: distressedTitleCardSchema,
-          durationInFrames: distressedTitleCardDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="SprayPaintText">
-        {renderPatternFamily({
-          patterns: mergedSprayPaintTextPatterns,
-          idPrefix: "SprayPaintText-",
-          Template: SprayPaintTextTemplate,
-          schema: sprayPaintTextSchema,
-          durationInFrames: sprayPaintTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="StampText">
-        {renderPatternFamily({
-          patterns: mergedStampTextPatterns,
-          idPrefix: "StampText-",
-          Template: StampTextTemplate,
-          schema: stampTextSchema,
-          durationInFrames: stampTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="GrungeText">
-        {renderPatternFamily({
-          patterns: mergedGrungeTextPatterns,
-          idPrefix: "GrungeText-",
-          Template: GrungeTextTemplate,
-          schema: grungeTextSchema,
-          durationInFrames: grungeTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="ChromaticLogoText">
-        {renderPatternFamily({
-          patterns: mergedChromaticLogoTextPatterns,
-          idPrefix: "ChromaticLogoText-",
-          Template: ChromaticLogoTextTemplate,
-          schema: chromaticLogoTextSchema,
-          durationInFrames: chromaticLogoTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="RubyWordplayText">
-        {renderPatternFamily({
-          patterns: mergedRubyWordplayTextPatterns,
-          idPrefix: "RubyWordplayText-",
-          Template: RubyWordplayTextTemplate,
-          schema: rubyWordplayTextSchema,
-          durationInFrames: rubyWordplayTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="PedigreeCreditText">
-        {renderPatternFamily({
-          patterns: mergedPedigreeCreditTextPatterns,
-          idPrefix: "PedigreeCreditText-",
-          Template: PedigreeCreditTextTemplate,
-          schema: pedigreeCreditTextSchema,
-          durationInFrames: pedigreeCreditTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="ChapterTitleCard">
-        {renderPatternFamily({
-          patterns: mergedChapterTitleCardPatterns,
-          idPrefix: "ChapterTitleCard-",
-          Template: ChapterTitleCardTemplate,
-          schema: chapterTitleCardSchema,
-          durationInFrames: chapterTitleCardDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="DiegeticMaterialCredit">
-        {renderPatternFamily({
-          patterns: mergedDiegeticMaterialCreditPatterns,
-          idPrefix: "DiegeticMaterialCredit-",
-          Template: DiegeticMaterialCreditTemplate,
-          schema: diegeticMaterialCreditSchema,
-          durationInFrames: diegeticMaterialCreditDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="CinematicPresentsCredit">
-        {renderPatternFamily({
-          patterns: mergedCinematicPresentsCreditPatterns,
-          idPrefix: "CinematicPresentsCredit-",
-          Template: CinematicPresentsCreditTemplate,
-          schema: cinematicPresentsCreditSchema,
-          durationInFrames: (patternProps) =>
-            patternProps.lines.length * patternProps.perLineHoldFrames,
-        })}
-      </Folder>
-
-      <Folder name="InterviewQuestionCaption">
-        {renderPatternFamily({
-          patterns: mergedInterviewQuestionCaptionPatterns,
-          idPrefix: "InterviewQuestionCaption-",
-          Template: InterviewQuestionCaptionTemplate,
-          schema: interviewQuestionCaptionSchema,
-          durationInFrames: interviewQuestionCaptionDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="AnnouncementEndCard">
-        {renderPatternFamily({
-          patterns: mergedAnnouncementEndCardPatterns,
-          idPrefix: "AnnouncementEndCard-",
-          Template: AnnouncementEndCardTemplate,
-          schema: announcementEndCardSchema,
-          durationInFrames: announcementEndCardDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="EmergingNoiseTitle">
-        {renderPatternFamily({
-          patterns: mergedEmergingNoiseTitlePatterns,
-          idPrefix: "EmergingNoiseTitle-",
-          Template: EmergingNoiseTitleTemplate,
-          schema: emergingNoiseTitleSchema,
-          durationInFrames: emergingNoiseTitleDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="FocusPullCredit">
-        {renderPatternFamily({
-          patterns: mergedFocusPullCreditPatterns,
-          idPrefix: "FocusPullCredit-",
-          Template: FocusPullCreditTemplate,
-          schema: focusPullCreditSchema,
-          durationInFrames: focusPullCreditDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="KerningRevealCredit">
-        {renderPatternFamily({
-          patterns: mergedKerningRevealCreditPatterns,
-          idPrefix: "KerningRevealCredit-",
-          Template: KerningRevealCreditTemplate,
-          schema: kerningRevealCreditSchema,
-          durationInFrames: (patternProps) =>
-            Math.max(
-              kerningRevealCreditDurationFrames,
-              patternProps.delayFrames +
-                Array.from(patternProps.text).length * patternProps.staggerFrames +
-                patternProps.convergeFrames +
-                30,
-            ),
-        })}
-      </Folder>
-
-      <Folder name="FeatherWipeCredit">
-        {renderPatternFamily({
-          patterns: mergedFeatherWipeCreditPatterns,
-          idPrefix: "FeatherWipeCredit-",
-          Template: FeatherWipeCreditTemplate,
-          schema: featherWipeCreditSchema,
-          durationInFrames: featherWipeCreditDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="ExposureFlashCredit">
-        {renderPatternFamily({
-          patterns: mergedExposureFlashCreditPatterns,
-          idPrefix: "ExposureFlashCredit-",
-          Template: ExposureFlashCreditTemplate,
-          schema: exposureFlashCreditSchema,
-          durationInFrames: exposureFlashCreditDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="DepthDollyCredit">
-        {renderPatternFamily({
-          patterns: mergedDepthDollyCreditPatterns,
-          idPrefix: "DepthDollyCredit-",
-          Template: DepthDollyCreditTemplate,
-          schema: depthDollyCreditSchema,
-          durationInFrames: depthDollyCreditDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="SignalLockCredit">
-        {renderPatternFamily({
-          patterns: mergedSignalLockCreditPatterns,
-          idPrefix: "SignalLockCredit-",
-          Template: SignalLockCreditTemplate,
-          schema: signalLockCreditSchema,
-          durationInFrames: signalLockCreditDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="HazeBloomLeak">
-        {renderPatternFamily({
-          patterns: mergedHazeBloomLeakTextPatterns,
-          idPrefix: "HazeBloomLeak-",
-          Template: HazeBloomLeakTextTemplate,
-          schema: hazeBloomLeakTextSchema,
-          durationInFrames: hazeBloomLeakTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="HalftoneDots">
-        {renderPatternFamily({
-          patterns: mergedHalftoneDotsTextPatterns,
-          idPrefix: "HalftoneDots-",
-          Template: HalftoneDotsTextTemplate,
-          schema: halftoneDotsTextSchema,
-          durationInFrames: halftoneDotsTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="TextGrid">
-        {renderPatternFamily({
-          patterns: mergedTextGridPatterns,
-          idPrefix: "TextGrid-",
-          Template: TextGridTemplate,
-          schema: textGridSchema,
-          durationInFrames: textGridDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="PunchCard">
-        {renderPatternFamily({
-          patterns: mergedPunchCardPatterns,
-          idPrefix: "PunchCard-",
-          Template: PunchCardTemplate,
-          schema: punchCardSchema,
-          durationInFrames: punchCardDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="RetroTvText">
-        {renderPatternFamily({
-          patterns: mergedRetroTvTextPatterns,
-          idPrefix: "RetroTvText-",
-          Template: RetroTvTextTemplate,
-          schema: retroTvTextSchema,
-          durationInFrames: retroTvTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="TvScreenText">
-        {renderPatternFamily({
-          patterns: mergedTvScreenTextPatterns,
-          idPrefix: "TvScreenText-",
-          Template: TvScreenTextTemplate,
-          schema: tvScreenTextSchema,
-          durationInFrames: tvScreenTextDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="KineticType">
-        {renderPatternFamily({
-          patterns: mergedKineticTypePatterns,
-          idPrefix: "KineticType-",
-          Template: KineticTypeTemplate,
-          schema: kineticTypeSchema,
-          durationInFrames: kineticTypeDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="DotMatrixSubtitle">
-        {renderPatternFamily({
-          patterns: mergedDotMatrixSubtitlePatterns,
-          idPrefix: "DotMatrixSubtitle-",
-          Template: DotMatrixSubtitleTemplate,
-          schema: dotMatrixSubtitleSchema,
-          durationInFrames: dotMatrixSubtitleDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="HeadlineCounter">
-        {renderPatternFamily({
-          patterns: mergedHeadlineCounterPatterns,
-          idPrefix: "HeadlineCounter-",
-          Template: HeadlineCounterTemplate,
-          schema: headlineCounterSchema,
-          durationInFrames: headlineCounterDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="WordSwapCard">
-        {renderPatternFamily({
-          patterns: mergedWordSwapCardPatterns,
-          idPrefix: "WordSwapCard-",
-          Template: WordSwapCardTemplate,
-          schema: wordSwapCardSchema,
-          durationInFrames: wordSwapCardDurationFrames,
-        })}
+        <Folder name="TypewriterText">
+          {renderPatternFamily({
+            patterns: mergedTypewriterTextPatterns,
+            idPrefix: "TypewriterText-",
+            Template: TypewriterTextTemplate,
+            schema: typewriterTextSchema,
+            durationInFrames: typewriterTextDurationFrames,
+          })}
+        </Folder>
       </Folder>
     </Folder>
   );

@@ -45,9 +45,14 @@ flowchart LR
 | `./render.sh --png-sequence [--transparent-bg] <CompositionId>` | Render as a PNG sequence |
 | `./render.sh all` | Render all compositions |
 | `./render.sh upload` | Move videos left in the output folder to Drive |
+| `./render.sh migrate-layout [--from <rev>] [--apply]` | After reorganizing Studio folders, move existing renders (output folder and Drive); dry run without `--apply` |
 | `./render.sh help` | Other commands |
 
 Output: `<output folder>/<Studio folder>/<CompositionId>/` (`-5s` variants go into the base composition's folder). Already-rendered compositions (including those on Drive) are skipped.
+
+## Finding compositions
+
+- Studio: press `Cmd+K` to search compositions by name. Folders are grouped by look (`Text/Glow/NeonText`) and sorted alphabetically.
 
 ## Licence
 

@@ -28,6 +28,18 @@ const FPS = 30;
 export function OneTakeFolder() {
   return (
     <>
+      <Folder name="Logo">
+        <Folder name="OneTake">
+          {renderPatternFamily({
+            patterns: oneTakeLogoPatterns,
+            idPrefix: "OneTake-Logo",
+            Template: OneTakeLogoTemplate,
+            schema: oneTakeLogoSchema,
+            durationInFrames: 3600,
+          })}
+        </Folder>
+      </Folder>
+
       <Folder name="Motion">
         <Folder name="OneTake">
           <Folder name="Onboarding">
@@ -73,18 +85,6 @@ export function OneTakeFolder() {
               defaultProps={{ ...defaultOnboardingTestProps }}
             />
           </Folder>
-        </Folder>
-      </Folder>
-
-      <Folder name="Logo">
-        <Folder name="OneTake">
-          {renderPatternFamily({
-            patterns: oneTakeLogoPatterns,
-            idPrefix: "OneTake-Logo",
-            Template: OneTakeLogoTemplate,
-            schema: oneTakeLogoSchema,
-            durationInFrames: 3600,
-          })}
         </Folder>
       </Folder>
     </>

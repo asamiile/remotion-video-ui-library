@@ -39,6 +39,16 @@ import {
 export function UIFolder() {
   return (
     <Folder name="UI">
+      <Folder name="AsymmetricStatusPanel">
+        {renderPatternFamily({
+          patterns: mergedAsymmetricStatusPanelPatterns,
+          idPrefix: "AsymmetricStatusPanel-",
+          Template: AsymmetricStatusPanelTemplate,
+          schema: asymmetricStatusPanelSchema,
+          durationInFrames: asymmetricStatusPanelDurationFrames,
+        })}
+      </Folder>
+
       <Folder name="BattleCalloutBanner">
         {renderPatternFamily({
           patterns: mergedBattleCalloutBannerPatterns,
@@ -49,13 +59,13 @@ export function UIFolder() {
         })}
       </Folder>
 
-      <Folder name="AsymmetricStatusPanel">
+      <Folder name="CircularNeonLogoFrame">
         {renderPatternFamily({
-          patterns: mergedAsymmetricStatusPanelPatterns,
-          idPrefix: "AsymmetricStatusPanel-",
-          Template: AsymmetricStatusPanelTemplate,
-          schema: asymmetricStatusPanelSchema,
-          durationInFrames: asymmetricStatusPanelDurationFrames,
+          patterns: mergedCircularNeonLogoFramePatterns,
+          idPrefix: "CircularNeonLogoFrame-",
+          Template: CircularNeonLogoFrameTemplate,
+          schema: circularNeonLogoFrameSchema,
+          durationInFrames: circularNeonLogoFrameDurationFrames,
         })}
       </Folder>
 
@@ -79,14 +89,18 @@ export function UIFolder() {
         })}
       </Folder>
 
-      <Folder name="CircularNeonLogoFrame">
-        {renderPatternFamily({
-          patterns: mergedCircularNeonLogoFramePatterns,
-          idPrefix: "CircularNeonLogoFrame-",
-          Template: CircularNeonLogoFrameTemplate,
-          schema: circularNeonLogoFrameSchema,
-          durationInFrames: circularNeonLogoFrameDurationFrames,
-        })}
+      <Folder name="ParallaxAnalysisStack">{renderPatternFamily({patterns:parallaxAnalysisStackPatterns,idPrefix:"ParallaxAnalysisStack-",Template:ParallaxAnalysisStackTemplate,schema:parallaxAnalysisStackSchema,durationInFrames:parallaxAnalysisStackDurationFrames})}</Folder>
+
+      <Folder name="RadialAnalysisHUD">
+        {renderPatternFamily({patterns: radialAnalysisHUDPatterns, idPrefix: "RadialAnalysisHUD-", Template: RadialAnalysisHUDTemplate, schema: radialAnalysisHUDSchema, durationInFrames: radialAnalysisHUDDurationFrames})}
+      </Folder>
+
+      <Folder name="SplitScreenEcho">
+        {renderPatternFamily({patterns: splitScreenEchoPatterns, idPrefix: "SplitScreenEcho-", Template: SplitScreenEchoTemplate, schema: splitScreenEchoSchema, durationInFrames: splitScreenEchoDurationFrames})}
+      </Folder>
+
+      <Folder name="WatchlistMatrixPanel">
+        {renderPatternFamily({patterns: mergedWatchlistMatrixPanelPatterns, idPrefix: "WatchlistMatrixPanel-", Template: WatchlistMatrixPanelTemplate, schema: watchlistMatrixPanelSchema, durationInFrames: watchlistMatrixPanelDurationFrames})}
       </Folder>
 
       <Folder name="WaveAnnouncementBanner">
@@ -97,16 +111,6 @@ export function UIFolder() {
           schema: waveAnnouncementBannerSchema,
           durationInFrames: waveAnnouncementBannerDurationFrames,
         })}
-      </Folder>
-      <Folder name="RadialAnalysisHUD">
-        {renderPatternFamily({patterns: radialAnalysisHUDPatterns, idPrefix: "RadialAnalysisHUD-", Template: RadialAnalysisHUDTemplate, schema: radialAnalysisHUDSchema, durationInFrames: radialAnalysisHUDDurationFrames})}
-      </Folder>
-      <Folder name="SplitScreenEcho">
-        {renderPatternFamily({patterns: splitScreenEchoPatterns, idPrefix: "SplitScreenEcho-", Template: SplitScreenEchoTemplate, schema: splitScreenEchoSchema, durationInFrames: splitScreenEchoDurationFrames})}
-      </Folder>
-      <Folder name="ParallaxAnalysisStack">{renderPatternFamily({patterns:parallaxAnalysisStackPatterns,idPrefix:"ParallaxAnalysisStack-",Template:ParallaxAnalysisStackTemplate,schema:parallaxAnalysisStackSchema,durationInFrames:parallaxAnalysisStackDurationFrames})}</Folder>
-      <Folder name="WatchlistMatrixPanel">
-        {renderPatternFamily({patterns: mergedWatchlistMatrixPanelPatterns, idPrefix: "WatchlistMatrixPanel-", Template: WatchlistMatrixPanelTemplate, schema: watchlistMatrixPanelSchema, durationInFrames: watchlistMatrixPanelDurationFrames})}
       </Folder>
     </Folder>
   );

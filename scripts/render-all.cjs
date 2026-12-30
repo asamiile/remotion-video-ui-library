@@ -3,14 +3,16 @@ const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
-const { createRequire } = require("node:module");
-const renderer = createRequire(require.resolve("@remotion/cli"))(
-  "@remotion/renderer",
-);
 const drive = require("./lib/drive-upload.cjs");
 const {
+  renderer,
   paddedSuffix,
-} = require("../src/composition/duration-variant-config.json");
+  ensureBundle,
+  openBrowser,
+  loadCompositions,
+  contentFrame,
+  needsOwnBrowser,
+} = require("./lib/runtime-compositions.cjs");
 const { root, outDir } = require("./lib/output-dir.cjs");
 const format = process.argv[2] || "mp4";
 const planOnly = process.argv.includes("--plan");
@@ -96,48 +98,6 @@ function verify(file, c) {
   }
   return fs.statSync(file).size;
 }
-function contentFrame(c) {
-  const p = c.props,
-    id = c.id.endsWith(paddedSuffix)
-      ? c.id.slice(0, -paddedSuffix.length)
-      : c.id;
-  if (id.startsWith("BloomFlashTransition-"))
-    return Math.max(1, Math.floor(p.peakFrame - p.flashFrames * 0.5));
-  if (id === "RackFocusBokehTransition") return Math.floor(p.rampFrames);
-  const active =
-    id.startsWith("ScanEchoTransition-") ||
-    id.startsWith("DistressTransition-") ||
-    (p.effectType && id.endsWith("Transition"))
-      ? p.durationFrames
-      : id.startsWith("HologramFragmentTransition-")
-        ? 90
-        : id === "ZoomBlurTransition"
-          ? 22
-          : id.startsWith("VolumetricSmokeTransition-")
-            ? 54
-            : id.startsWith("InkBleedTransition-")
-              ? 60
-              : id.startsWith("SuminagashiTransition-")
-                ? 72
-                : id.startsWith("CodecCorruptTransition-")
-                  ? 48
-                  : id.startsWith("CrtPowerOffTransition-")
-                    ? 36
-                    : id.startsWith("PixelSortTransition-") ||
-                        id.startsWith("DryBrushTransition-") ||
-                        id.startsWith("TornPaperTransition-") ||
-                        id.startsWith("GrungeTransition-") ||
-                        id.startsWith("WaterRippleTransition-")
-                      ? 60
-                      : null;
-  if (active)
-    return (
-      Math.floor(c.durationInFrames / 2) -
-      Math.floor(active / 2) +
-      Math.floor(active * 0.28)
-    );
-  return Math.floor(c.durationInFrames * 0.4);
-}
 async function inspectAlpha(c, browser) {
   const previewDir = path.join(run, "alpha-previews");
   fs.mkdirSync(previewDir, { recursive: true });
@@ -149,12 +109,8 @@ async function inspectAlpha(c, browser) {
   let visible = false;
   for (const frame of [...new Set(samples)]) {
     const output = path.join(previewDir, `${c.id}-${frame}.png`);
-    const isMap = c.id.startsWith("MiniMap-");
-    const previewBrowser = isMap
-      ? await renderer.openBrowser("chrome", {
-          chromiumOptions: { gl: "angle" },
-        })
-      : browser;
+    const isMap = needsOwnBrowser(c);
+    const previewBrowser = isMap ? await openBrowser() : browser;
     try {
       await renderer.renderStill({
         serveUrl,
@@ -202,61 +158,13 @@ async function inspectAlpha(c, browser) {
 }
 (async () => {
   save();
-  if (!fs.existsSync(path.join(serveUrl, "index.html"))) {
-    execFileSync(
-      "npx",
-      ["remotion", "bundle", "src/export-index.ts", "--out-dir=" + serveUrl],
-      { cwd: root, stdio: "inherit" },
-    );
-  }
-  // GL must be selected when launching the shared browser, not per render.
-  const browser = await renderer.openBrowser("chrome", {
-    chromiumOptions: { gl: "angle" },
-  });
-  let folders = null;
-  let finishFolders;
-  const folderPromise = new Promise((resolve) => {
-    finishFolders = resolve;
-  });
-  const original = browser.newPage.bind(browser);
-  browser.newPage = async (options) => {
-    const page = await original(options);
-    const close = page.close.bind(page);
-    page.close = async (...args) => {
-      if (!folders) {
-        try {
-          const value = await page.evaluate(() => window.getExportFolders?.());
-          if (value?.length) {
-            folders = value;
-            finishFolders(value);
-          }
-        } catch {
-          /* Metadata errors are reported by getCompositions. */
-        }
-      }
-      return close(...args);
-    };
-    return page;
-  };
+  ensureBundle(serveUrl);
+  const browser = await openBrowser();
   try {
-    const allComps = await renderer.getCompositions(serveUrl, {
-      puppeteerInstance: browser,
-      logLevel: "error",
-      onBrowserLog: () => {},
-    });
-    if (!folders)
-      await Promise.race([
-        folderPromise,
-        new Promise((_, reject) => {
-          const timer = setTimeout(
-            () => reject(Error("No runtime folder manifest")),
-            30000,
-          );
-          timer.unref();
-        }),
-      ]);
-    assert(folders?.length, "No runtime folder manifest");
-    const byId = new Map(folders.map((x) => [x.id, x.folder]));
+    const { comps: allComps, folderById: byId } = await loadCompositions(
+      serveUrl,
+      browser,
+    );
     const comps = overlaysOnly
       ? allComps.filter(
           (c) =>

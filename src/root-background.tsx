@@ -160,290 +160,345 @@ export function BackgroundFolder() {
         defaultProps={{ ...defaultAmbientBlurOrbsProps }}
       />
 
-      <Folder name="RandomLines">
-        {Object.entries(mergedRandomLinesPatterns).map(
-          ([patternName, props]) => (
-            <Composition
-              key={`RandomLinesBackground-${patternName}`}
-              id={`RandomLinesBackground-${patternName}`}
-              component={withCanvasPreview(
-                `RandomLinesBackground-${patternName}`,
-                RandomLinesBackground
-              )}
-              width={1920}
-              height={1080}
-              fps={FPS}
-              durationInFrames={minimumCompositionFrames(randomLinesDurationFrames, FPS)}
-              schema={randomLinesSchema}
-              defaultProps={props}
-            />
-          )
-        )}
+      <Folder name="Atmosphere">
+        <Folder name="Caustics">{renderPatternFamily({patterns:causticsPatterns,idPrefix:"Background-Caustics-",Template:CausticsTemplate,schema:causticsSchema,durationInFrames:causticsDurationFrames})}</Folder>
+
+        <Folder name="DigitalFog">{renderPatternFamily({patterns:digitalFogPatterns,idPrefix:"Background-DigitalFog-",Template:DigitalFogTemplate,schema:digitalFogSchema,durationInFrames:digitalFogDurationFrames})}</Folder>
+
+        <Folder name="DigitalFogShader">{renderPatternFamily({patterns:digitalFogShaderPatterns,idPrefix:"Background-DigitalFogShader-",Template:DigitalFogShaderTemplate,schema:digitalFogShaderSchema,durationInFrames:digitalFogShaderDurationFrames})}</Folder>
+
+        <Folder name="FireFlames">{renderPatternFamily({patterns:fireFlamesPatterns,idPrefix:"Background-FireFlames-",Template:FireFlamesTemplate,schema:fireFlamesSchema,durationInFrames:fireFlamesDurationFrames})}</Folder>
+
+        <Folder name="Nebula">{renderPatternFamily({patterns:nebulaPatterns,idPrefix:"Background-Nebula-",Template:NebulaTemplate,schema:nebulaSchema,durationInFrames:nebulaDurationFrames})}</Folder>
+
+        <Folder name="SilhouetteDreamBackdrop">
+          {renderPatternFamily({
+            patterns: silhouetteDreamBackdropPatterns,
+            idPrefix: "Background-SilhouetteDreamBackdrop-",
+            Template: SilhouetteDreamBackdropTemplate,
+            schema: silhouetteDreamBackdropSchema,
+            durationInFrames: 150,
+          })}
+        </Folder>
+
+        <Folder name="Starfield">{renderPatternFamily({patterns:starfieldPatterns,idPrefix:"Background-Starfield-",Template:StarfieldTemplate,schema:starfieldSchema,durationInFrames:starfieldDurationFrames})}</Folder>
+
+        <Folder name="StarfieldPlanetSilhouette">
+          {renderPatternFamily({
+            patterns: starfieldPlanetSilhouettePatterns,
+            idPrefix: "Background-StarfieldPlanetSilhouette-",
+            Template: StarfieldPlanetSilhouetteTemplate,
+            schema: starfieldPlanetSilhouetteSchema,
+            durationInFrames: 150,
+          })}
+        </Folder>
+
+        <Folder name="VolumetricSmoke">{renderPatternFamily({patterns:volumetricSmokePatterns,idPrefix:"Background-VolumetricSmoke-",Template:VolumetricSmokeTemplate,schema:volumetricSmokeSchema,durationInFrames:volumetricSmokeDurationFrames})}</Folder>
       </Folder>
 
-      <Folder name="ScanLine">
-        {renderPatternFamily({
-          patterns: scanLinePatterns,
-          idPrefix: "Background-ScanLine-",
-          Template: ScanLineTemplate,
-          schema: scanLineSchema,
-          durationInFrames: (patternProps) => patternProps.scanPeriodFrames,
-        })}
+      <Folder name="Digital">
+        <Folder name="CodeNoiseWall">
+          {renderPatternFamily({
+            patterns: codeNoiseWallPatterns,
+            idPrefix: "Background-CodeNoiseWall-",
+            Template: CodeNoiseWallTemplate,
+            schema: codeNoiseWallSchema,
+            durationInFrames: 150,
+          })}
+        </Folder>
+
+        <Folder name="HolographicDepthGrid">
+          {renderPatternFamily({patterns: holographicDepthGridPatterns, idPrefix: "Background-HolographicDepthGrid-", Template: HolographicDepthGridTemplate, schema: holographicDepthGridSchema, durationInFrames: holographicDepthGridDurationFrames})}
+        </Folder>
+
+        <Folder name="ParticleTerrainMesh">
+          {renderPatternFamily({
+            patterns: particleTerrainMeshPatterns,
+            idPrefix: "Background-ParticleTerrainMesh-",
+            Template: ParticleTerrainMeshTemplate,
+            schema: particleTerrainMeshSchema,
+            durationInFrames: 150,
+          })}
+        </Folder>
+
+        <Folder name="SegmentCounterWall">
+          {renderPatternFamily({
+            patterns: mergedSegmentCounterWallPatterns,
+            idPrefix: "Background-SegmentCounterWall-",
+            Template: SegmentCounterWallTemplate,
+            schema: segmentCounterWallSchema,
+            durationInFrames: segmentCounterWallDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="SparseGlyphField">
+          {renderPatternFamily({
+            patterns: mergedSparseGlyphFieldPatterns,
+            idPrefix: "Background-SparseGlyphField-",
+            Template: SparseGlyphFieldTemplate,
+            schema: sparseGlyphFieldSchema,
+            durationInFrames: sparseGlyphFieldDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="SynthGrid">{renderPatternFamily({patterns:synthGridPatterns,idPrefix:"Background-SynthGrid-",Template:SynthGridTemplate,schema:synthGridSchema,durationInFrames:synthGridDurationFrames})}</Folder>
+
+        <Folder name="WireframeBuild">{renderPatternFamily({patterns:wireframeBuildPatterns,idPrefix:"Background-WireframeBuild-",Template:WireframeBuildTemplate,schema:wireframeBuildSchema,durationInFrames:wireframeBuildDurationFrames})}</Folder>
       </Folder>
 
-      <Folder name="DuotoneGradeOverlay">
-        {renderPatternFamily({
-          patterns: duotoneGradeOverlayPatterns,
-          idPrefix: "Background-DuotoneGradeOverlay-",
-          Template: DuotoneGradeOverlayTemplate,
-          schema: duotoneGradeOverlaySchema,
-          durationInFrames: 150,
-        })}
-      </Folder>
-
-      <Folder name="FilmGrainOverlay">
-        {renderPatternFamily({
-          patterns: filmGrainOverlayPatterns,
-          idPrefix: "Background-FilmGrainOverlay-",
-          Template: FilmGrainOverlayTemplate,
-          schema: filmGrainOverlaySchema,
-          durationInFrames: 150,
-        })}
-      </Folder>
-
-      <Folder name="LetterboxOverlay">
-        {renderPatternFamily({
-          patterns: letterboxOverlayPatterns,
-          idPrefix: "Background-LetterboxOverlay-",
-          Template: LetterboxOverlayTemplate,
-          schema: letterboxOverlaySchema,
-          durationInFrames: 90,
-        })}
-      </Folder>
-
-      <Folder name="PosterizeGradeOverlay">
-        {renderPatternFamily({
-          patterns: posterizeGradeOverlayPatterns,
-          idPrefix: "Background-PosterizeGradeOverlay-",
-          Template: PosterizeGradeOverlayTemplate,
-          schema: posterizeGradeOverlaySchema,
-          durationInFrames: 150,
-        })}
-      </Folder>
-
-      <Folder name="EmblemMontageBlur">
-        {renderPatternFamily({
-          patterns: emblemMontageBlurPatterns,
-          idPrefix: "Background-EmblemMontageBlur-",
-          Template: EmblemMontageBlurTemplate,
-          schema: emblemMontageBlurSchema,
-          durationInFrames: 60,
-        })}
-      </Folder>
-
-      <Folder name="SunsetLensFlareOverlay">
-        {renderPatternFamily({
-          patterns: sunsetLensFlareOverlayPatterns,
-          idPrefix: "Background-SunsetLensFlareOverlay-",
-          Template: SunsetLensFlareOverlayTemplate,
-          schema: sunsetLensFlareOverlaySchema,
-          durationInFrames: 60,
-        })}
-      </Folder>
-
-      <Folder name="AgedParchmentOverlay">
-        {renderPatternFamily({
-          patterns: agedParchmentOverlayPatterns,
-          idPrefix: "Background-AgedParchmentOverlay-",
-          Template: AgedParchmentOverlayTemplate,
-          schema: agedParchmentOverlaySchema,
-          durationInFrames: 150,
-        })}
-      </Folder>
-
-      <Folder name="StarfieldPlanetSilhouette">
-        {renderPatternFamily({
-          patterns: starfieldPlanetSilhouettePatterns,
-          idPrefix: "Background-StarfieldPlanetSilhouette-",
-          Template: StarfieldPlanetSilhouetteTemplate,
-          schema: starfieldPlanetSilhouetteSchema,
-          durationInFrames: 150,
-        })}
-      </Folder>
-
-      <Folder name="SilhouetteDreamBackdrop">
-        {renderPatternFamily({
-          patterns: silhouetteDreamBackdropPatterns,
-          idPrefix: "Background-SilhouetteDreamBackdrop-",
-          Template: SilhouetteDreamBackdropTemplate,
-          schema: silhouetteDreamBackdropSchema,
-          durationInFrames: 150,
-        })}
-      </Folder>
-
-      <Folder name="CodeNoiseWall">
-        {renderPatternFamily({
-          patterns: codeNoiseWallPatterns,
-          idPrefix: "Background-CodeNoiseWall-",
-          Template: CodeNoiseWallTemplate,
-          schema: codeNoiseWallSchema,
-          durationInFrames: 150,
-        })}
-      </Folder>
-
-      <Folder name="SegmentCounterWall">
-        {renderPatternFamily({
-          patterns: mergedSegmentCounterWallPatterns,
-          idPrefix: "Background-SegmentCounterWall-",
-          Template: SegmentCounterWallTemplate,
-          schema: segmentCounterWallSchema,
-          durationInFrames: segmentCounterWallDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="SparseGlyphField">
-        {renderPatternFamily({
-          patterns: mergedSparseGlyphFieldPatterns,
-          idPrefix: "Background-SparseGlyphField-",
-          Template: SparseGlyphFieldTemplate,
-          schema: sparseGlyphFieldSchema,
-          durationInFrames: sparseGlyphFieldDurationFrames,
-        })}
-      </Folder>
-
-      <Folder name="ParticleTerrainMesh">
-        {renderPatternFamily({
-          patterns: particleTerrainMeshPatterns,
-          idPrefix: "Background-ParticleTerrainMesh-",
-          Template: ParticleTerrainMeshTemplate,
-          schema: particleTerrainMeshSchema,
-          durationInFrames: 150,
-        })}
-      </Folder>
-
-      <Folder name="InterlaceGlowBand">
-        {renderPatternFamily({
-          patterns: interlaceGlowBandPatterns,
-          idPrefix: "Background-InterlaceGlowBand-",
-          Template: InterlaceGlowBandTemplate,
-          schema: interlaceGlowBandSchema,
-          durationInFrames: 150,
-        })}
-      </Folder>
-
-      <Folder name="WaveInterferenceLines">
-        {renderPatternFamily({
-          patterns: waveInterferenceLinesPatterns,
-          idPrefix: "Background-WaveInterferenceLines-",
-          Template: WaveInterferenceLinesTemplate,
-          schema: waveInterferenceLinesSchema,
-          durationInFrames: 150,
-        })}
-      </Folder>
-
-      <Folder name="StripeWaveField">
-        {renderPatternFamily({
-          patterns: stripeWaveFieldPatterns,
-          idPrefix: "Background-StripeWaveField-",
-          Template: StripeWaveFieldTemplate,
-          schema: stripeWaveFieldSchema,
-          durationInFrames: 200,
-        })}
-      </Folder>
-
-      <Folder name="HalftoneWaveform">
-        {renderPatternFamily({
-          patterns: halftoneWaveformPatterns,
-          idPrefix: "Background-HalftoneWaveform-",
-          Template: HalftoneWaveformTemplate,
-          schema: halftoneWaveformSchema,
-          durationInFrames: 150,
-        })}
-      </Folder>
-
-      <Folder name="HolographicDepthGrid">
-        {renderPatternFamily({patterns: holographicDepthGridPatterns, idPrefix: "Background-HolographicDepthGrid-", Template: HolographicDepthGridTemplate, schema: holographicDepthGridSchema, durationInFrames: holographicDepthGridDurationFrames})}
-      </Folder>
-
-      <Folder name="SignalInterferenceOverlay">
-        {renderPatternFamily({patterns: signalInterferenceOverlayPatterns, idPrefix: "Background-SignalInterferenceOverlay-", Template: SignalInterferenceOverlayTemplate, schema: signalInterferenceOverlaySchema, durationInFrames: signalInterferenceOverlayDurationFrames})}
-      </Folder>
-      <Folder name="WireframeBuild">{renderPatternFamily({patterns:wireframeBuildPatterns,idPrefix:"Background-WireframeBuild-",Template:WireframeBuildTemplate,schema:wireframeBuildSchema,durationInFrames:wireframeBuildDurationFrames})}</Folder>
-      <Folder name="DigitalFog">{renderPatternFamily({patterns:digitalFogPatterns,idPrefix:"Background-DigitalFog-",Template:DigitalFogTemplate,schema:digitalFogSchema,durationInFrames:digitalFogDurationFrames})}</Folder>
-      <Folder name="TvStatic">{renderPatternFamily({patterns:tvStaticPatterns,idPrefix:"Background-TvStatic-",Template:TvStaticTemplate,schema:tvStaticSchema,durationInFrames:tvStaticDurationFrames})}</Folder>
-      <Folder name="Aurora">{renderPatternFamily({patterns:auroraPatterns,idPrefix:"Background-Aurora-",Template:AuroraTemplate,schema:auroraSchema,durationInFrames:auroraDurationFrames})}</Folder>
-      <Folder name="MarbleFlow">{renderPatternFamily({patterns:marbleFlowPatterns,idPrefix:"Background-MarbleFlow-",Template:MarbleFlowTemplate,schema:marbleFlowSchema,durationInFrames:marbleFlowDurationFrames})}</Folder>
-      <Folder name="FireFlames">{renderPatternFamily({patterns:fireFlamesPatterns,idPrefix:"Background-FireFlames-",Template:FireFlamesTemplate,schema:fireFlamesSchema,durationInFrames:fireFlamesDurationFrames})}</Folder>
-      <Folder name="Caustics">{renderPatternFamily({patterns:causticsPatterns,idPrefix:"Background-Caustics-",Template:CausticsTemplate,schema:causticsSchema,durationInFrames:causticsDurationFrames})}</Folder>
-      <Folder name="Nebula">{renderPatternFamily({patterns:nebulaPatterns,idPrefix:"Background-Nebula-",Template:NebulaTemplate,schema:nebulaSchema,durationInFrames:nebulaDurationFrames})}</Folder>
       <Folder name="Geometric">
-        <Folder name="Frame">{renderPatternFamily({patterns:geometricFramePatterns,idPrefix:"Background-Geometric-",Template:GeometricTemplate,schema:geometricSchema,durationInFrames:geometricDurationFrames})}</Folder>
-        <Folder name="Orbit">{renderPatternFamily({patterns:geometricOrbitPatterns,idPrefix:"Background-Geometric-",Template:GeometricTemplate,schema:geometricSchema,durationInFrames:geometricDurationFrames})}</Folder>
-        <Folder name="Grid">{renderPatternFamily({patterns:geometricGridPatterns,idPrefix:"Background-Geometric-",Template:GeometricTemplate,schema:geometricSchema,durationInFrames:geometricDurationFrames})}</Folder>
         <Folder name="Float">{renderPatternFamily({patterns:geometricFloatPatterns,idPrefix:"Background-Geometric-",Template:GeometricTemplate,schema:geometricSchema,durationInFrames:geometricDurationFrames})}</Folder>
-        <Folder name="Stripe">{renderPatternFamily({patterns:geometricStripePatterns,idPrefix:"Background-Geometric-",Template:GeometricTemplate,schema:geometricSchema,durationInFrames:geometricDurationFrames})}</Folder>
-        <Folder name="Memphis">{renderPatternFamily({patterns:geometricMemphisPatterns,idPrefix:"Background-Geometric-",Template:GeometricTemplate,schema:geometricSchema,durationInFrames:geometricDurationFrames})}</Folder>
-      </Folder>
-      <Folder name="Gradient">
-        <Folder name="Waves">{renderPatternFamily({patterns:gradientWavesPatterns,idPrefix:"Background-Gradient-",Template:GradientTemplate,schema:gradientSchema,durationInFrames:gradientDurationFrames})}</Folder>
-        <Folder name="Mesh">{renderPatternFamily({patterns:gradientMeshPatterns,idPrefix:"Background-Gradient-",Template:GradientTemplate,schema:gradientSchema,durationInFrames:gradientDurationFrames})}</Folder>
-        <Folder name="Linear">{renderPatternFamily({patterns:gradientLinearPatterns,idPrefix:"Background-Gradient-",Template:GradientTemplate,schema:gradientSchema,durationInFrames:gradientDurationFrames})}</Folder>
-        <Folder name="Marble">{renderPatternFamily({patterns:gradientMarblePatterns,idPrefix:"Background-Gradient-",Template:GradientTemplate,schema:gradientSchema,durationInFrames:gradientDurationFrames})}</Folder>
-        <Folder name="Scoop">{renderPatternFamily({patterns:gradientScoopPatterns,idPrefix:"Background-Gradient-",Template:GradientTemplate,schema:gradientSchema,durationInFrames:gradientDurationFrames})}</Folder>
-      </Folder>
-      <Folder name="RippleRings">{renderPatternFamily({patterns:rippleRingsPatterns,idPrefix:"Background-RippleRings-",Template:RippleRingsTemplate,schema:rippleRingsSchema,durationInFrames:rippleRingsDurationFrames})}</Folder>
-      <Folder name="SpeedLines">{renderPatternFamily({patterns:speedLinesPatterns,idPrefix:"Background-SpeedLines-",Template:SpeedLinesTemplate,schema:speedLinesSchema,durationInFrames:speedLinesDurationFrames})}</Folder>
-      <Folder name="SynthGrid">{renderPatternFamily({patterns:synthGridPatterns,idPrefix:"Background-SynthGrid-",Template:SynthGridTemplate,schema:synthGridSchema,durationInFrames:synthGridDurationFrames})}</Folder>
-      <Folder name="HalftoneDots">{renderPatternFamily({patterns:mergedHalftoneDotsPatterns,idPrefix:"Background-HalftoneDots-",Template:HalftoneDotsTemplate,schema:halftoneDotsSchema,durationInFrames:halftoneDotsDurationFrames})}</Folder>
-      <Folder name="HalftoneOverlay">{renderPatternFamily({patterns:halftoneOverlayPatterns,idPrefix:"Background-HalftoneOverlay-",Template:HalftoneOverlayTemplate,schema:halftoneOverlaySchema,durationInFrames:halftoneOverlayDurationFrames})}</Folder>
-      <Folder name="GrungeOverlay">{renderPatternFamily({patterns:grungeOverlayPatterns,idPrefix:"Background-GrungeOverlay-",Template:GrungeOverlayTemplate,schema:grungeOverlaySchema,durationInFrames:grungeOverlayDurationFrames})}</Folder>
-      <Folder name="GrungeSurface">{renderPatternFamily({patterns:grungeSurfacePatterns,idPrefix:"Background-GrungeSurface-",Template:GrungeSurfaceTemplate,schema:grungeSurfaceSchema,durationInFrames:grungeSurfaceDurationFrames})}</Folder>
-      <Folder name="SprayTexture">{renderPatternFamily({patterns:sprayTexturePatterns,idPrefix:"Background-SprayTexture-",Template:SprayTextureTemplate,schema:sprayTextureSchema,durationInFrames:sprayTextureDurationFrames})}</Folder>
-      <Folder name="InkTexture">{renderPatternFamily({patterns:inkTexturePatterns,idPrefix:"Background-InkTexture-",Template:InkTextureTemplate,schema:inkTextureSchema,durationInFrames:inkTextureDurationFrames})}</Folder>
-      <Folder name="HazeBloomLeak">{renderPatternFamily({patterns:hazeBloomLeakPatterns,idPrefix:"Background-HazeBloomLeak-",Template:HazeBloomLeakTemplate,schema:hazeBloomLeakSchema,durationInFrames:hazeBloomLeakDurationFrames})}{renderPatternFamily({patterns:hazeBloomLeakVerticalPatterns,idPrefix:"Background-HazeBloomLeak-",Template:HazeBloomLeakTemplate,schema:hazeBloomLeakSchema,width:1080,height:1920,durationInFrames:hazeBloomLeakDurationFrames})}</Folder>
-      <Folder name="DubEchoTrails">{renderPatternFamily({patterns:dubEchoTrailsPatterns,idPrefix:"Background-DubEchoTrails-",Template:DubEchoTrailsTemplate,schema:dubEchoTrailsSchema,durationInFrames:dubEchoTrailsDurationFrames})}{renderPatternFamily({patterns:dubEchoTrailsVerticalPatterns,idPrefix:"Background-DubEchoTrails-",Template:DubEchoTrailsTemplate,schema:dubEchoTrailsSchema,width:1080,height:1920,durationInFrames:dubEchoTrailsDurationFrames})}</Folder>
-      <Folder name="SpectralLines">{renderPatternFamily({patterns:spectralLinesPatterns,idPrefix:"Background-SpectralLines-",Template:SpectralLinesTemplate,schema:spectralLinesSchema,durationInFrames:spectralLinesDurationFrames})}{renderPatternFamily({patterns:spectralLinesVerticalPatterns,idPrefix:"Background-SpectralLines-",Template:SpectralLinesTemplate,schema:spectralLinesSchema,width:1080,height:1920,durationInFrames:spectralLinesDurationFrames})}</Folder>
-      <Folder name="LaserBeams">{renderPatternFamily({patterns:laserBeamsPatterns,idPrefix:"Background-LaserBeams-",Template:LaserBeamsTemplate,schema:laserBeamsSchema,durationInFrames:laserBeamsDurationFrames})}{renderPatternFamily({patterns:laserBeamsVerticalPatterns,idPrefix:"Background-LaserBeams-",Template:LaserBeamsTemplate,schema:laserBeamsSchema,width:1080,height:1920,durationInFrames:laserBeamsDurationFrames})}</Folder>
-      <Folder name="WaveShapes">{renderPatternFamily({patterns:waveShapesPatterns,idPrefix:"Background-WaveShapes-",Template:WaveShapesTemplate,schema:waveShapesSchema,durationInFrames:waveShapesDurationFrames})}{renderPatternFamily({patterns:waveShapesVerticalPatterns,idPrefix:"Background-WaveShapes-",Template:WaveShapesTemplate,schema:waveShapesSchema,width:1080,height:1920,durationInFrames:waveShapesDurationFrames})}</Folder>
-      <Folder name="Starfield">{renderPatternFamily({patterns:starfieldPatterns,idPrefix:"Background-Starfield-",Template:StarfieldTemplate,schema:starfieldSchema,durationInFrames:starfieldDurationFrames})}</Folder>
-      <Folder name="Kaleidoscope">{renderPatternFamily({patterns:kaleidoscopePatterns,idPrefix:"Background-Kaleidoscope-",Template:KaleidoscopeTemplate,schema:kaleidoscopeSchema,durationInFrames:kaleidoscopeDurationFrames})}</Folder>
-      <Folder name="VoronoiCells">{renderPatternFamily({patterns:voronoiCellsPatterns,idPrefix:"Background-VoronoiCells-",Template:VoronoiCellsTemplate,schema:voronoiCellsSchema,durationInFrames:voronoiCellsDurationFrames})}</Folder>
-      <Folder name="DigitalFogShader">{renderPatternFamily({patterns:digitalFogShaderPatterns,idPrefix:"Background-DigitalFogShader-",Template:DigitalFogShaderTemplate,schema:digitalFogShaderSchema,durationInFrames:digitalFogShaderDurationFrames})}</Folder>
-      <Folder name="VolumetricSmoke">{renderPatternFamily({patterns:volumetricSmokePatterns,idPrefix:"Background-VolumetricSmoke-",Template:VolumetricSmokeTemplate,schema:volumetricSmokeSchema,durationInFrames:volumetricSmokeDurationFrames})}</Folder>
 
-      <Folder name="AngstAnimation">
-        <Composition
-          id="AngstAnimation"
-          component={withCanvasPreview(
-            "AngstAnimation",
-            AngstAnimationTemplate,
-          )}
-          width={1920}
-          height={1080}
-          fps={FPS}
-          durationInFrames={minimumCompositionFrames(900, FPS)}
-          schema={angstAnimationSchema}
-          defaultProps={defaultAngstAnimationProps}
-        />
-        <Composition
-          id="AngstAnimationMultiShape"
-          component={withCanvasPreview(
-            "AngstAnimationMultiShape",
-            AngstAnimationMultiShapeTemplate,
-          )}
-          width={1920}
-          height={1080}
-          fps={FPS}
-          durationInFrames={minimumCompositionFrames(900, FPS)}
-          schema={angstAnimationMultiShapeSchema}
-          defaultProps={defaultAngstAnimationMultiShapeProps}
-        />
+        <Folder name="Frame">{renderPatternFamily({patterns:geometricFramePatterns,idPrefix:"Background-Geometric-",Template:GeometricTemplate,schema:geometricSchema,durationInFrames:geometricDurationFrames})}</Folder>
+
+        <Folder name="Grid">{renderPatternFamily({patterns:geometricGridPatterns,idPrefix:"Background-Geometric-",Template:GeometricTemplate,schema:geometricSchema,durationInFrames:geometricDurationFrames})}</Folder>
+
+        <Folder name="Kaleidoscope">{renderPatternFamily({patterns:kaleidoscopePatterns,idPrefix:"Background-Kaleidoscope-",Template:KaleidoscopeTemplate,schema:kaleidoscopeSchema,durationInFrames:kaleidoscopeDurationFrames})}</Folder>
+
+        <Folder name="Memphis">{renderPatternFamily({patterns:geometricMemphisPatterns,idPrefix:"Background-Geometric-",Template:GeometricTemplate,schema:geometricSchema,durationInFrames:geometricDurationFrames})}</Folder>
+
+        <Folder name="Orbit">{renderPatternFamily({patterns:geometricOrbitPatterns,idPrefix:"Background-Geometric-",Template:GeometricTemplate,schema:geometricSchema,durationInFrames:geometricDurationFrames})}</Folder>
+
+        <Folder name="Stripe">{renderPatternFamily({patterns:geometricStripePatterns,idPrefix:"Background-Geometric-",Template:GeometricTemplate,schema:geometricSchema,durationInFrames:geometricDurationFrames})}</Folder>
+
+        <Folder name="VoronoiCells">{renderPatternFamily({patterns:voronoiCellsPatterns,idPrefix:"Background-VoronoiCells-",Template:VoronoiCellsTemplate,schema:voronoiCellsSchema,durationInFrames:voronoiCellsDurationFrames})}</Folder>
+
+        <Folder name="WaveShapes">{renderPatternFamily({patterns:waveShapesPatterns,idPrefix:"Background-WaveShapes-",Template:WaveShapesTemplate,schema:waveShapesSchema,durationInFrames:waveShapesDurationFrames})}{renderPatternFamily({patterns:waveShapesVerticalPatterns,idPrefix:"Background-WaveShapes-",Template:WaveShapesTemplate,schema:waveShapesSchema,width:1080,height:1920,durationInFrames:waveShapesDurationFrames})}</Folder>
       </Folder>
-      <Folder name="LidarPointCloud">{renderPatternFamily({patterns:lidarPointCloudPatterns,idPrefix:"Background-LidarPointCloud-",Template:LidarPointCloudTemplate,schema:lidarPointCloudSchema,durationInFrames:lidarPointCloudDurationFrames})}</Folder>
-      <Folder name="SceneUnderstanding">{renderPatternFamily({patterns:sceneUnderstandingPatterns,idPrefix:"Background-SceneUnderstanding-",Template:SceneUnderstandingTemplate,schema:sceneUnderstandingSchema,durationInFrames:sceneUnderstandingDurationFrames})}</Folder>
-      <Folder name="OpticalFlow">{renderPatternFamily({patterns:opticalFlowPatterns,idPrefix:"Background-OpticalFlow-",Template:OpticalFlowTemplate,schema:opticalFlowSchema,durationInFrames:opticalFlowDurationFrames})}</Folder>
-      <Folder name="ThermalDrone">{renderPatternFamily({patterns:thermalDronePatterns,idPrefix:"Background-ThermalDrone-",Template:ThermalDroneTemplate,schema:thermalDroneSchema,durationInFrames:thermalDroneDurationFrames})}</Folder>
-      <Folder name="PoseEstimation">{renderPatternFamily({patterns:poseEstimationPatterns,idPrefix:"Background-PoseEstimation-",Template:PoseEstimationTemplate,schema:poseEstimationSchema,durationInFrames:poseEstimationDurationFrames})}</Folder>
+
+      <Folder name="Gradient">
+        <Folder name="Aurora">{renderPatternFamily({patterns:auroraPatterns,idPrefix:"Background-Aurora-",Template:AuroraTemplate,schema:auroraSchema,durationInFrames:auroraDurationFrames})}</Folder>
+
+        <Folder name="Linear">{renderPatternFamily({patterns:gradientLinearPatterns,idPrefix:"Background-Gradient-",Template:GradientTemplate,schema:gradientSchema,durationInFrames:gradientDurationFrames})}</Folder>
+
+        <Folder name="Marble">{renderPatternFamily({patterns:gradientMarblePatterns,idPrefix:"Background-Gradient-",Template:GradientTemplate,schema:gradientSchema,durationInFrames:gradientDurationFrames})}</Folder>
+
+        <Folder name="MarbleFlow">{renderPatternFamily({patterns:marbleFlowPatterns,idPrefix:"Background-MarbleFlow-",Template:MarbleFlowTemplate,schema:marbleFlowSchema,durationInFrames:marbleFlowDurationFrames})}</Folder>
+
+        <Folder name="Mesh">{renderPatternFamily({patterns:gradientMeshPatterns,idPrefix:"Background-Gradient-",Template:GradientTemplate,schema:gradientSchema,durationInFrames:gradientDurationFrames})}</Folder>
+
+        <Folder name="Scoop">{renderPatternFamily({patterns:gradientScoopPatterns,idPrefix:"Background-Gradient-",Template:GradientTemplate,schema:gradientSchema,durationInFrames:gradientDurationFrames})}</Folder>
+
+        <Folder name="Waves">{renderPatternFamily({patterns:gradientWavesPatterns,idPrefix:"Background-Gradient-",Template:GradientTemplate,schema:gradientSchema,durationInFrames:gradientDurationFrames})}</Folder>
+      </Folder>
+
+      <Folder name="Lines">
+        <Folder name="AngstAnimation">
+          <Composition
+            id="AngstAnimation"
+            component={withCanvasPreview(
+              "AngstAnimation",
+              AngstAnimationTemplate,
+            )}
+            width={1920}
+            height={1080}
+            fps={FPS}
+            durationInFrames={minimumCompositionFrames(900, FPS)}
+            schema={angstAnimationSchema}
+            defaultProps={defaultAngstAnimationProps}
+          />
+          <Composition
+            id="AngstAnimationMultiShape"
+            component={withCanvasPreview(
+              "AngstAnimationMultiShape",
+              AngstAnimationMultiShapeTemplate,
+            )}
+            width={1920}
+            height={1080}
+            fps={FPS}
+            durationInFrames={minimumCompositionFrames(900, FPS)}
+            schema={angstAnimationMultiShapeSchema}
+            defaultProps={defaultAngstAnimationMultiShapeProps}
+          />
+        </Folder>
+
+        <Folder name="LaserBeams">{renderPatternFamily({patterns:laserBeamsPatterns,idPrefix:"Background-LaserBeams-",Template:LaserBeamsTemplate,schema:laserBeamsSchema,durationInFrames:laserBeamsDurationFrames})}{renderPatternFamily({patterns:laserBeamsVerticalPatterns,idPrefix:"Background-LaserBeams-",Template:LaserBeamsTemplate,schema:laserBeamsSchema,width:1080,height:1920,durationInFrames:laserBeamsDurationFrames})}</Folder>
+
+        <Folder name="RandomLines">
+          {Object.entries(mergedRandomLinesPatterns).map(
+            ([patternName, props]) => (
+              <Composition
+                key={`RandomLinesBackground-${patternName}`}
+                id={`RandomLinesBackground-${patternName}`}
+                component={withCanvasPreview(
+                  `RandomLinesBackground-${patternName}`,
+                  RandomLinesBackground
+                )}
+                width={1920}
+                height={1080}
+                fps={FPS}
+                durationInFrames={minimumCompositionFrames(randomLinesDurationFrames, FPS)}
+                schema={randomLinesSchema}
+                defaultProps={props}
+              />
+            )
+          )}
+        </Folder>
+
+        <Folder name="RippleRings">{renderPatternFamily({patterns:rippleRingsPatterns,idPrefix:"Background-RippleRings-",Template:RippleRingsTemplate,schema:rippleRingsSchema,durationInFrames:rippleRingsDurationFrames})}</Folder>
+
+        <Folder name="SpectralLines">{renderPatternFamily({patterns:spectralLinesPatterns,idPrefix:"Background-SpectralLines-",Template:SpectralLinesTemplate,schema:spectralLinesSchema,durationInFrames:spectralLinesDurationFrames})}{renderPatternFamily({patterns:spectralLinesVerticalPatterns,idPrefix:"Background-SpectralLines-",Template:SpectralLinesTemplate,schema:spectralLinesSchema,width:1080,height:1920,durationInFrames:spectralLinesDurationFrames})}</Folder>
+
+        <Folder name="SpeedLines">{renderPatternFamily({patterns:speedLinesPatterns,idPrefix:"Background-SpeedLines-",Template:SpeedLinesTemplate,schema:speedLinesSchema,durationInFrames:speedLinesDurationFrames})}</Folder>
+
+        <Folder name="StripeWaveField">
+          {renderPatternFamily({
+            patterns: stripeWaveFieldPatterns,
+            idPrefix: "Background-StripeWaveField-",
+            Template: StripeWaveFieldTemplate,
+            schema: stripeWaveFieldSchema,
+            durationInFrames: 200,
+          })}
+        </Folder>
+
+        <Folder name="WaveInterferenceLines">
+          {renderPatternFamily({
+            patterns: waveInterferenceLinesPatterns,
+            idPrefix: "Background-WaveInterferenceLines-",
+            Template: WaveInterferenceLinesTemplate,
+            schema: waveInterferenceLinesSchema,
+            durationInFrames: 150,
+          })}
+        </Folder>
+      </Folder>
+
+      <Folder name="Overlay">
+        <Folder name="AgedParchmentOverlay">
+          {renderPatternFamily({
+            patterns: agedParchmentOverlayPatterns,
+            idPrefix: "Background-AgedParchmentOverlay-",
+            Template: AgedParchmentOverlayTemplate,
+            schema: agedParchmentOverlaySchema,
+            durationInFrames: 150,
+          })}
+        </Folder>
+
+        <Folder name="DubEchoTrails">{renderPatternFamily({patterns:dubEchoTrailsPatterns,idPrefix:"Background-DubEchoTrails-",Template:DubEchoTrailsTemplate,schema:dubEchoTrailsSchema,durationInFrames:dubEchoTrailsDurationFrames})}{renderPatternFamily({patterns:dubEchoTrailsVerticalPatterns,idPrefix:"Background-DubEchoTrails-",Template:DubEchoTrailsTemplate,schema:dubEchoTrailsSchema,width:1080,height:1920,durationInFrames:dubEchoTrailsDurationFrames})}</Folder>
+
+        <Folder name="DuotoneGradeOverlay">
+          {renderPatternFamily({
+            patterns: duotoneGradeOverlayPatterns,
+            idPrefix: "Background-DuotoneGradeOverlay-",
+            Template: DuotoneGradeOverlayTemplate,
+            schema: duotoneGradeOverlaySchema,
+            durationInFrames: 150,
+          })}
+        </Folder>
+
+        <Folder name="EmblemMontageBlur">
+          {renderPatternFamily({
+            patterns: emblemMontageBlurPatterns,
+            idPrefix: "Background-EmblemMontageBlur-",
+            Template: EmblemMontageBlurTemplate,
+            schema: emblemMontageBlurSchema,
+            durationInFrames: 60,
+          })}
+        </Folder>
+
+        <Folder name="FilmGrainOverlay">
+          {renderPatternFamily({
+            patterns: filmGrainOverlayPatterns,
+            idPrefix: "Background-FilmGrainOverlay-",
+            Template: FilmGrainOverlayTemplate,
+            schema: filmGrainOverlaySchema,
+            durationInFrames: 150,
+          })}
+        </Folder>
+
+        <Folder name="HazeBloomLeak">{renderPatternFamily({patterns:hazeBloomLeakPatterns,idPrefix:"Background-HazeBloomLeak-",Template:HazeBloomLeakTemplate,schema:hazeBloomLeakSchema,durationInFrames:hazeBloomLeakDurationFrames})}{renderPatternFamily({patterns:hazeBloomLeakVerticalPatterns,idPrefix:"Background-HazeBloomLeak-",Template:HazeBloomLeakTemplate,schema:hazeBloomLeakSchema,width:1080,height:1920,durationInFrames:hazeBloomLeakDurationFrames})}</Folder>
+
+        <Folder name="InterlaceGlowBand">
+          {renderPatternFamily({
+            patterns: interlaceGlowBandPatterns,
+            idPrefix: "Background-InterlaceGlowBand-",
+            Template: InterlaceGlowBandTemplate,
+            schema: interlaceGlowBandSchema,
+            durationInFrames: 150,
+          })}
+        </Folder>
+
+        <Folder name="LetterboxOverlay">
+          {renderPatternFamily({
+            patterns: letterboxOverlayPatterns,
+            idPrefix: "Background-LetterboxOverlay-",
+            Template: LetterboxOverlayTemplate,
+            schema: letterboxOverlaySchema,
+            durationInFrames: 90,
+          })}
+        </Folder>
+
+        <Folder name="PosterizeGradeOverlay">
+          {renderPatternFamily({
+            patterns: posterizeGradeOverlayPatterns,
+            idPrefix: "Background-PosterizeGradeOverlay-",
+            Template: PosterizeGradeOverlayTemplate,
+            schema: posterizeGradeOverlaySchema,
+            durationInFrames: 150,
+          })}
+        </Folder>
+
+        <Folder name="ScanLine">
+          {renderPatternFamily({
+            patterns: scanLinePatterns,
+            idPrefix: "Background-ScanLine-",
+            Template: ScanLineTemplate,
+            schema: scanLineSchema,
+            durationInFrames: (patternProps) => patternProps.scanPeriodFrames,
+          })}
+        </Folder>
+
+        <Folder name="SignalInterferenceOverlay">
+          {renderPatternFamily({patterns: signalInterferenceOverlayPatterns, idPrefix: "Background-SignalInterferenceOverlay-", Template: SignalInterferenceOverlayTemplate, schema: signalInterferenceOverlaySchema, durationInFrames: signalInterferenceOverlayDurationFrames})}
+        </Folder>
+
+        <Folder name="SunsetLensFlareOverlay">
+          {renderPatternFamily({
+            patterns: sunsetLensFlareOverlayPatterns,
+            idPrefix: "Background-SunsetLensFlareOverlay-",
+            Template: SunsetLensFlareOverlayTemplate,
+            schema: sunsetLensFlareOverlaySchema,
+            durationInFrames: 60,
+          })}
+        </Folder>
+
+        <Folder name="TvStatic">{renderPatternFamily({patterns:tvStaticPatterns,idPrefix:"Background-TvStatic-",Template:TvStaticTemplate,schema:tvStaticSchema,durationInFrames:tvStaticDurationFrames})}</Folder>
+      </Folder>
+
+      <Folder name="Texture">
+        <Folder name="GrungeOverlay">{renderPatternFamily({patterns:grungeOverlayPatterns,idPrefix:"Background-GrungeOverlay-",Template:GrungeOverlayTemplate,schema:grungeOverlaySchema,durationInFrames:grungeOverlayDurationFrames})}</Folder>
+
+        <Folder name="GrungeSurface">{renderPatternFamily({patterns:grungeSurfacePatterns,idPrefix:"Background-GrungeSurface-",Template:GrungeSurfaceTemplate,schema:grungeSurfaceSchema,durationInFrames:grungeSurfaceDurationFrames})}</Folder>
+
+        <Folder name="HalftoneDots">{renderPatternFamily({patterns:mergedHalftoneDotsPatterns,idPrefix:"Background-HalftoneDots-",Template:HalftoneDotsTemplate,schema:halftoneDotsSchema,durationInFrames:halftoneDotsDurationFrames})}</Folder>
+
+        <Folder name="HalftoneOverlay">{renderPatternFamily({patterns:halftoneOverlayPatterns,idPrefix:"Background-HalftoneOverlay-",Template:HalftoneOverlayTemplate,schema:halftoneOverlaySchema,durationInFrames:halftoneOverlayDurationFrames})}</Folder>
+
+        <Folder name="HalftoneWaveform">
+          {renderPatternFamily({
+            patterns: halftoneWaveformPatterns,
+            idPrefix: "Background-HalftoneWaveform-",
+            Template: HalftoneWaveformTemplate,
+            schema: halftoneWaveformSchema,
+            durationInFrames: 150,
+          })}
+        </Folder>
+
+        <Folder name="InkTexture">{renderPatternFamily({patterns:inkTexturePatterns,idPrefix:"Background-InkTexture-",Template:InkTextureTemplate,schema:inkTextureSchema,durationInFrames:inkTextureDurationFrames})}</Folder>
+
+        <Folder name="SprayTexture">{renderPatternFamily({patterns:sprayTexturePatterns,idPrefix:"Background-SprayTexture-",Template:SprayTextureTemplate,schema:sprayTextureSchema,durationInFrames:sprayTextureDurationFrames})}</Folder>
+      </Folder>
+
+      <Folder name="Vision">
+        <Folder name="LidarPointCloud">{renderPatternFamily({patterns:lidarPointCloudPatterns,idPrefix:"Background-LidarPointCloud-",Template:LidarPointCloudTemplate,schema:lidarPointCloudSchema,durationInFrames:lidarPointCloudDurationFrames})}</Folder>
+
+        <Folder name="OpticalFlow">{renderPatternFamily({patterns:opticalFlowPatterns,idPrefix:"Background-OpticalFlow-",Template:OpticalFlowTemplate,schema:opticalFlowSchema,durationInFrames:opticalFlowDurationFrames})}</Folder>
+
+        <Folder name="PoseEstimation">{renderPatternFamily({patterns:poseEstimationPatterns,idPrefix:"Background-PoseEstimation-",Template:PoseEstimationTemplate,schema:poseEstimationSchema,durationInFrames:poseEstimationDurationFrames})}</Folder>
+
+        <Folder name="SceneUnderstanding">{renderPatternFamily({patterns:sceneUnderstandingPatterns,idPrefix:"Background-SceneUnderstanding-",Template:SceneUnderstandingTemplate,schema:sceneUnderstandingSchema,durationInFrames:sceneUnderstandingDurationFrames})}</Folder>
+
+        <Folder name="ThermalDrone">{renderPatternFamily({patterns:thermalDronePatterns,idPrefix:"Background-ThermalDrone-",Template:ThermalDroneTemplate,schema:thermalDroneSchema,durationInFrames:thermalDroneDurationFrames})}</Folder>
+      </Folder>
     </Folder>
   );
 }

@@ -43,7 +43,8 @@
     "loop:validate": "node scripts/loop/validate-goal.cjs",
     "loop:verify": "node scripts/loop/run.cjs --verify-only",
     "loop:run": "node scripts/loop/run.cjs",
-    "loop:test": "node scripts/loop/test-runner.cjs"
+    "loop:test": "node scripts/loop/test-runner.cjs",
+    "check:layout": "node scripts/check-composition-layout.cjs"
   },
   "sideEffects": [
     "*.css"

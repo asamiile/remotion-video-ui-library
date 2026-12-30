@@ -7,7 +7,7 @@
 // Disable: REMOTION_UPLOAD=0 (outputs then stay in the output folder)
 // Tuning:  REMOTION_UPLOAD_TRANSFERS (parallel uploads, default 8),
 //          REMOTION_UPLOAD_CHUNK_SIZE (Drive upload chunk, default 64M)
-// Setup:   see README.md (Render > "Google Driveへの自動アップロード").
+// Setup:   see README.md ("Setup").
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -197,6 +197,7 @@ function removeEmptyDirectories(dir) {
 module.exports = {
   outDir,
   remote,
+  rclone,
   isEnabled,
   listRemote,
   outputExists,

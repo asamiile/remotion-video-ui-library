@@ -46,98 +46,6 @@ const FPS = 30;
 export function OtherFolder() {
   return (
     <>
-      <Folder name="Loading">
-        {renderPatternFamily({
-          patterns: mergedLoadingIconPatterns,
-          idPrefix: "LoadingIcon-",
-          Template: LoadingIconTemplate,
-          schema: loadingIconSchema,
-          durationInFrames: 300,
-        })}
-
-        <Folder name="DotsLoader">
-          {renderPatternFamily({
-            patterns: mergedDotsLoaderPatterns,
-            idPrefix: "DotsLoader-",
-            Template: DotsLoaderTemplate,
-            schema: dotsLoaderSchema,
-            durationInFrames: dotsLoaderDurationFrames,
-          })}
-        </Folder>
-
-        <Folder name="ProgressBar">
-          {renderPatternFamily({
-            patterns: mergedProgressBarPatterns,
-            idPrefix: "ProgressBar-",
-            Template: ProgressBarTemplate,
-            schema: progressBarSchema,
-            durationInFrames: progressBarDurationFrames,
-          })}
-        </Folder>
-
-        <Folder name="PulseCircle">
-          {renderPatternFamily({
-            patterns: mergedPulseCirclePatterns,
-            idPrefix: "PulseCircle-",
-            Template: PulseCircleTemplate,
-            schema: pulseCircleSchema,
-            durationInFrames: pulseCircleDurationFrames,
-          })}
-        </Folder>
-
-        <Folder name="SkeletonScreen">
-          {renderPatternFamily({
-            patterns: mergedSkeletonScreenPatterns,
-            idPrefix: "SkeletonScreen-",
-            Template: SkeletonScreenTemplate,
-            schema: skeletonScreenSchema,
-            durationInFrames: skeletonScreenDurationFrames,
-          })}
-        </Folder>
-
-        <Folder name="RadialSpinner">
-          {renderPatternFamily({
-            patterns: mergedRadialSpinnerPatterns,
-            idPrefix: "RadialSpinner-",
-            Template: RadialSpinnerTemplate,
-            schema: radialSpinnerSchema,
-            durationInFrames: radialSpinnerDurationFrames,
-          })}
-        </Folder>
-
-        <Folder name="RadialGlowSpinner">
-          {renderPatternFamily({
-            patterns: mergedRadialGlowSpinnerPatterns,
-            idPrefix: "RadialGlowSpinner-",
-            Template: RadialGlowSpinnerTemplate,
-            schema: radialGlowSpinnerSchema,
-            durationInFrames: radialGlowSpinnerDurationFrames,
-          })}
-        </Folder>
-      </Folder>
-
-      <Folder name="Map">
-        {mergedMapLocationPoints.map((locationPoint) => (
-          <Composition
-            key={locationPoint.id}
-            id={`MiniMap-${locationPoint.id}`}
-            component={withCanvasPreview(
-              `MiniMap-${locationPoint.id}`,
-              MiniMapTemplate,
-            )}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(1800, FPS)}
-            schema={miniMapSchema}
-            defaultProps={{
-              ...defaultMiniMapProps,
-              mapLocationId: locationPoint.id,
-            }}
-          />
-        ))}
-      </Folder>
-
       <Folder name="Audio">
         <Folder name="AudioSpectrum">
           <Folder name="Presets">
@@ -177,6 +85,98 @@ export function OtherFolder() {
         />
       </Folder>
 
+      <Folder name="Loading">
+        {renderPatternFamily({
+          patterns: mergedLoadingIconPatterns,
+          idPrefix: "LoadingIcon-",
+          Template: LoadingIconTemplate,
+          schema: loadingIconSchema,
+          durationInFrames: 300,
+        })}
+
+        <Folder name="DotsLoader">
+          {renderPatternFamily({
+            patterns: mergedDotsLoaderPatterns,
+            idPrefix: "DotsLoader-",
+            Template: DotsLoaderTemplate,
+            schema: dotsLoaderSchema,
+            durationInFrames: dotsLoaderDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="ProgressBar">
+          {renderPatternFamily({
+            patterns: mergedProgressBarPatterns,
+            idPrefix: "ProgressBar-",
+            Template: ProgressBarTemplate,
+            schema: progressBarSchema,
+            durationInFrames: progressBarDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="PulseCircle">
+          {renderPatternFamily({
+            patterns: mergedPulseCirclePatterns,
+            idPrefix: "PulseCircle-",
+            Template: PulseCircleTemplate,
+            schema: pulseCircleSchema,
+            durationInFrames: pulseCircleDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="RadialGlowSpinner">
+          {renderPatternFamily({
+            patterns: mergedRadialGlowSpinnerPatterns,
+            idPrefix: "RadialGlowSpinner-",
+            Template: RadialGlowSpinnerTemplate,
+            schema: radialGlowSpinnerSchema,
+            durationInFrames: radialGlowSpinnerDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="RadialSpinner">
+          {renderPatternFamily({
+            patterns: mergedRadialSpinnerPatterns,
+            idPrefix: "RadialSpinner-",
+            Template: RadialSpinnerTemplate,
+            schema: radialSpinnerSchema,
+            durationInFrames: radialSpinnerDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="SkeletonScreen">
+          {renderPatternFamily({
+            patterns: mergedSkeletonScreenPatterns,
+            idPrefix: "SkeletonScreen-",
+            Template: SkeletonScreenTemplate,
+            schema: skeletonScreenSchema,
+            durationInFrames: skeletonScreenDurationFrames,
+          })}
+        </Folder>
+      </Folder>
+
+      <Folder name="Map">
+        {mergedMapLocationPoints.map((locationPoint) => (
+          <Composition
+            key={locationPoint.id}
+            id={`MiniMap-${locationPoint.id}`}
+            component={withCanvasPreview(
+              `MiniMap-${locationPoint.id}`,
+              MiniMapTemplate,
+            )}
+            width={1920}
+            height={1080}
+            fps={FPS}
+            durationInFrames={minimumCompositionFrames(1800, FPS)}
+            schema={miniMapSchema}
+            defaultProps={{
+              ...defaultMiniMapProps,
+              mapLocationId: locationPoint.id,
+            }}
+          />
+        ))}
+      </Folder>
+
       <Folder name="Placeholder">
         <Composition
           id="PlaceholderImage"
@@ -187,7 +187,6 @@ export function OtherFolder() {
           durationInFrames={minimumCompositionFrames(1, FPS)}
         />
       </Folder>
-
     </>
   );
 }
