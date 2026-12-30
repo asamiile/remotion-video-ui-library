@@ -22,10 +22,11 @@ Apply this rule when changing a Composition's duration or exporting MP4, MOV, or
 
 ## Export and output location
 
-- Use `render.sh` for exports. See `./render.sh help` for the latest formats, options, and batch export usage.
+- Use `render.sh` for exports. Every command goes through `scripts/render-all.cjs` (one bundle, verified outputs). See `./render.sh help` for formats, groups, and `select` specs.
+- Rendering specific IDs, a group, or a `select` skips an MP4 that already exists in the output folder or on Drive; pass `--force` to re-render it. Transparent MOVs and PNG sequences are always re-rendered.
 - For base-duration transparent MOVs meant for overlaying, use `./render.sh --alpha <CompositionId...>`. It outputs ProRes 4444 with PNG intermediate frames, an alpha-capable pixel format, and no audio.
 - For batch export of overlay assets, use `./render.sh --alpha overlays`. Include both base-duration and `-5s` versions, and confirm that frames with drawn content contain transparent areas. Exclude assets that are fully opaque or whose drawn content cannot be confirmed, and record the reason. Do not move existing MP4s; add `-alpha.mov` to the same Composition folder.
-- If `<CompositionId>-alpha.mov` already exists in the same Composition folder, do not export that Composition's mp4 because it would be a duplicate (`render_one` in `render.sh` and `render-all.cjs` skip it automatically). Compositions whose transparency cannot be confirmed and have no `-alpha.mov`, and non-overlay Compositions such as Intro/Placeholder/Motion, still export mp4 as before.
+- If `<CompositionId>-alpha.mov` already exists in the same Composition folder, do not export that Composition's mp4 because it would be a duplicate (`scripts/render-all.cjs` skips it automatically). Compositions whose transparency cannot be confirmed and have no `-alpha.mov`, and non-overlay Compositions such as Intro/Placeholder/Motion, still export mp4 as before.
 - To make a Composition's own background transparent, use `--transparent-bg`. Keep it distinct from `--with-canvas-bg`, which includes the preview background.
 - When a PNG sequence is requested, export with `--png-sequence`. Also pass `--transparent-bg` for transparent assets.
 - Match the output location to the Studio Folder hierarchy and group outputs into one folder per Composition ID. Do not put videos directly in category folders.
@@ -39,9 +40,9 @@ Apply this rule when changing a Composition's duration or exporting MP4, MOV, or
   out/<Studio Folder>/<BaseId>/png-5s/*.png
   ```
 - The output folder can be changed with the `REMOTION_OUTPUT_DIR` environment variable (defaults to the repository's `out/` when unset; resolution is shared by `scripts/lib/output-dir.cjs` and `render.sh`). `out/` below refers to the output folder.
-- Exported videos are automatically moved to the Google Drive folder specified by `REMOTION_UPLOAD_REMOTE` (same hierarchy as `out/`). No upload happens when it is unset. Do not hardcode the path in code or docs (`scripts/lib/drive-upload.cjs`, rclone). Only outputs that fail verification or upload remain in `out/`. Outputs already on Drive are treated as existing and are not re-exported. Disable with `REMOTION_UPLOAD=0`; move existing `out/` contents in bulk with `./render.sh upload`. See the README for setup.
+- Exported videos are automatically moved to the Google Drive folder specified by `REMOTION_UPLOAD_REMOTE` (same hierarchy as `out/`). No upload happens when it is unset. Do not hardcode the path in code or docs (`scripts/lib/drive-upload.cjs`, rclone). Only outputs that fail verification or upload remain in `out/`. Outputs already on Drive count as existing (see the skip rule above). Disable with `REMOTION_UPLOAD=0`; move existing `out/` contents in bulk with `./render.sh upload`. See the README for setup.
 - Run `ffprobe` verification after export, before the upload removes files from `out/` (export with `REMOTION_UPLOAD=0`, or fetch the file from Drive with `rclone copy` and verify it).
-- Keep the registration hierarchy in sync with `resolve_output_subdir()` in `render.sh`, and save videos and PNG sequences under the same Composition folder.
+- Output folders come from the Studio `<Folder>` tree at render time; there is no separate mapping to maintain. After moving a family to another Studio folder, run `./render.sh migrate-layout` (dry run) and, with the user's approval, `--apply` to move existing renders locally and on Drive.
 - Series-level exports and `all` include both base-duration and 5-second versions.
 
 ```sh
@@ -51,12 +52,12 @@ Apply this rule when changing a Composition's duration or exporting MP4, MOV, or
 
 ## Checks before and after running
 
-- Run full renders only after the user has explicitly requested or approved the export.
+- Run `render.sh` with a composition ID, group, `select`, `list`, `all`, or `overlays` only when the user's message asks for that render or export. `help`, `check`, `manifest`, and `migrate-layout` without `--apply` are always allowed.
 - Before rendering videos, pass `npm run lint`, `npm run build`, `./render.sh check`, and `git diff --check`.
 - After rendering, use `ffprobe` on each target video to confirm that duration, resolution, fps, codec, and pixel format match the specification. 5-second versions must be `5.000000` seconds.
 - Confirm that transparent MOVs are `prores` / `4444` / `yuva*`.
 - Confirm that the number of target Compositions matches the number of output files. For PNG sequences, also confirm that all frames in the specified range are present.
-- Do not ignore warnings during rendering; judge whether they affect the target Composition's image or processing, and report the result.
+- List every warning printed during the render in the report, each marked "affects output" (with the affected IDs) or "harmless" (with the reason).
 
 ### Verifying duration variants
 
@@ -78,7 +79,7 @@ node scripts/verify-duration-variants.cjs
 
 ## Implementation locations
 
-- Export flags, codecs, output location: `render.sh`
+- Export commands and flags: `render.sh`; codecs, output paths, verification, upload: `scripts/render-all.cjs`
 - Bundle injection of environment variables: `remotion.config.ts`
 - Duration variants: `src/composition/duration-variants.json`, `src/composition/duration-variants.ts`
 - Composition registration: `src/root-*.tsx`, `src/helpers/duration-variant-compositions.tsx`

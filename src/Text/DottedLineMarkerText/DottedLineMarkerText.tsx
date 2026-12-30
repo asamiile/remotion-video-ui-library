@@ -28,17 +28,17 @@ export const DottedLineRow: React.FC<{
   const frame = useCurrentFrame();
 
   const containerWidth = 1610;
-  // 各要素の幅を計算
-  const marginPx = 40; // 左右余白
-  const rightTextWidth = 60; // 右テキスト（数字）の固定幅
-  const leftTextWidthEstimate = leftText.length * (fontSize * 0.5); // 左テキストの概算幅
+  // widths of each element
+  const marginPx = 40; // left/right margin
+  const rightTextWidth = 60; // fixed width of the right text (number)
+  const leftTextWidthEstimate = leftText.length * (fontSize * 0.5); // estimated width of the left text
 
-  // 破線アニメーション - 1秒で1文字分左に移動＋点滅
-  // 1秒 = 30フレーム（30fps）
-  const charWidth = fontSize * 0.5; // 1文字分の幅
-  const dotScrollDurationFrames = 30; // 1秒で1文字分移動
+  // dashed line: moves one character left per second and blinks
+  // 1 second = 30 frames (30fps)
+  const charWidth = fontSize * 0.5; // width of one character
+  const dotScrollDurationFrames = 30; // one character per second
 
-  // スクロール移動
+  // scroll offset
   const dotScrollOffset = interpolate(
     frame % dotScrollDurationFrames,
     [0, dotScrollDurationFrames],
@@ -46,8 +46,8 @@ export const DottedLineRow: React.FC<{
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
 
-  // 点滅（0.3秒周期）
-  const blinkDuration = 9; // 0.3秒 = 9フレーム（30fps）
+  // blink (0.3s period)
+  const blinkDuration = 9; // 0.3s = 9 frames (30fps)
   const blinkPhase = frame % blinkDuration;
   const dotOpacity = interpolate(
     blinkPhase,
@@ -56,10 +56,10 @@ export const DottedLineRow: React.FC<{
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
 
-  // 破線の動的な長さ
-  const availableWidth = containerWidth - marginPx * 2 - leftTextWidthEstimate - rightTextWidth - 40; // 40px は左右テキスト間の余白
+  // dashed line length depends on the available width
+  const availableWidth = containerWidth - marginPx * 2 - leftTextWidthEstimate - rightTextWidth - 40; // 40px: gaps beside the dashes
 
-  // 破線文字列を生成（幅に応じて）
+  // build the dash string for that width
   const dotsCount = Math.max(
     Math.floor(availableWidth / (fontSize * 0.5)),
     10
@@ -82,10 +82,10 @@ export const DottedLineRow: React.FC<{
         overflow: "hidden",
       }}
     >
-      {/* 左マージン */}
+      {/* left margin */}
       <div style={{ width: `${marginPx}px`, flexShrink: 0 }} />
 
-      {/* 左テキスト */}
+      {/* left text */}
       <div
         style={{
           flexShrink: 0,
@@ -94,10 +94,10 @@ export const DottedLineRow: React.FC<{
         {leftContent ?? leftText}
       </div>
 
-      {/* 左テキストと破線の間の余白 */}
+      {/* gap between left text and dashes */}
       <div style={{ width: "20px", flexShrink: 0 }} />
 
-      {/* 破線部分 - 点滅＋スクロールアニメーション */}
+      {/* dashes: blink + scroll */}
       <div
         style={{
           flex: "1 1 auto",
@@ -118,10 +118,10 @@ export const DottedLineRow: React.FC<{
         </div>
       </div>
 
-      {/* 破線と右テキストの間の余白 */}
+      {/* gap between dashes and right text */}
       <div style={{ width: "20px", flexShrink: 0 }} />
 
-      {/* 右テキスト - 固定幅 */}
+      {/* right text, fixed width */}
       <div
         style={{
           flexShrink: 0,
@@ -132,7 +132,7 @@ export const DottedLineRow: React.FC<{
         {rightContent ?? rightText}
       </div>
 
-      {/* 右マージン */}
+      {/* right margin */}
       <div style={{ width: `${marginPx}px`, flexShrink: 0 }} />
     </div>
   );
@@ -166,7 +166,7 @@ export const DottedLineMarkerText: React.FC<DottedLineMarkerTextSchemaType> =
             gap: "40px",
           }}
         >
-          {/* 設定したアイテムのみ表示 */}
+          {/* only the configured items */}
           {items.map((item, itemIndex) => (
             <DottedLineRow
               key={`item-${itemIndex}`}

@@ -4,7 +4,7 @@ This directory defines a bounded autonomous engineering loop for this Remotion r
 
 ## Request templates
 
-Copy the relevant Japanese prompt template, fill in its blanks, and give it to Codex, Claude, or GitHub Copilot. Each template asks the agent to convert the request into the shared Loop Engineering goal contract.
+Copy the relevant prompt template, fill in its blanks, and give it to Codex, Claude, or GitHub Copilot. Each template asks the agent to convert the request into the shared Loop Engineering goal contract.
 
 - [`templates/feature-request.md`](./templates/feature-request.md): general feature work
 - [`templates/composition-request.md`](./templates/composition-request.md): Remotion Composition additions

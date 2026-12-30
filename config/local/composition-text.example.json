@@ -7513,7 +7513,7 @@
     "largeWithText": { "text": "Loading …" }
   },
   "slideInCaptionPatterns": {
-    "refWhite": { "text": "2025/06/19 Electronics with Arduino UNO" },
+    "refWhite": { "text": "2025/06/19 Electronics Workshop Notes" },
     "refWhiteJp": { "text": "サンプル キャプション" }
   },
   "neonTextPatterns": {
@@ -7620,32 +7620,26 @@
     "wallGraffitiJp": { "text": "サンプル" }
   },
   "stampTextPatterns": {
-    "approved": { "text": "APPROVED" },
-    "confidential": { "text": "CONFIDENTIAL", "subText": "FILE NO. 0427" },
-    "soldOut": { "text": "SOLD OUT" },
-    "approvedTransparent": { "text": "APPROVED" },
-    "approvedJp": { "text": "検印済" }
+    "rectangle": { "text": "APPROVED" },
+    "rectangleDouble": { "text": "CONFIDENTIAL", "subText": "FILE NO. 0427" },
+    "circle": { "text": "SOLD OUT" },
+    "rectangleTransparent": { "text": "APPROVED" },
+    "rectangleJp": { "text": "検印済" }
   },
   "grungeTextPatterns": {
     "stencilSpray": { "text": "NO ENTRY" },
     "stencilSprayJp": { "text": "立入禁止" },
     "ransomNote": { "text": "LISTEN UP" },
     "typewriterMemo": { "text": "CASE FILE 0427", "subText": "SUBJECT: UNKNOWN" },
+    "typewriterMemoTransparent": { "text": "CASE FILE 0427", "subText": "SUBJECT: UNKNOWN" },
     "tapeLabel": { "text": "DEMO TAPE VOL.2" },
     "burnTitle": { "text": "OUTLAW" },
-    "grungeLowerThird": { "text": "ASAMI TOKYO", "subText": "SOUND DESIGNER" },
+    "grungeLowerThird": { "text": "NORTH HARBOR", "subText": "SOUND DESIGNER" },
     "markupCircle": { "text": "LOOK HERE" }
   },
-  "oneTakeLogoText": {
-    "eyebrowText": "DAW Remote Controller",
-    "titleText": "OneTake - Remote Control",
-    "eyebrowFontSize": 24,
-    "titleFontSize": 48,
-    "gapPx": 20,
-    "eyebrowColor": "#37E9FF",
-    "titleColor": "#EEF1FC",
-    "backgroundColor": "#060810",
-    "flickerTriggerFrame": 15
+  "flickerTitlePatterns": {
+    "default": { "eyebrowText": "EYEBROW LABEL", "titleText": "Your Title Here" },
+    "cyanGlow": { "eyebrowText": "EYEBROW LABEL", "titleText": "Your Title Here" }
   },
   "codeStreamPatterns": {
     "horizontal": {
@@ -7712,6 +7706,36 @@
     "redBlack": { "text": "SAMPLE CALLOUT" },
     "redBlackJp": { "text": "サンプルコールアウト" },
     "oneTakeBrand": { "text": "SAMPLE SKILL" }
+  },
+  "dotMatrixSubtitlePatterns": {
+    "white": {"sentences": ["THE TRANSLATION LAYER IS NOW READING EVERY SENTENCE BEFORE YOU DO", "YOUR LAST THREE SEARCHES HAVE BEEN FILED UNDER INTEREST"]},
+    "amberBoard": {"sentences": ["THE TRANSLATION LAYER IS NOW READING EVERY SENTENCE BEFORE YOU DO", "YOUR LAST THREE SEARCHES HAVE BEEN FILED UNDER INTEREST"]}
+  },
+  "headlineCounterPatterns": {
+    "tally": {"headline": "SINCE THIS SET BEGAN, THE NETWORK HAS LOGGED"},
+    "amberClimb": {"headline": "PACKETS ROUTED THROUGH THIS VENUE TONIGHT"}
+  },
+  "wordSwapCardPatterns": {
+    "orange": {"words": ["LOOK", "AWAY", "NOW", "STILL", "HERE", "LISTEN"]},
+    "monoInvert": {"words": ["LOOK", "AWAY", "NOW", "STILL", "HERE", "LISTEN"]},
+    "redJitter": {"words": ["LOOK", "AWAY", "NOW", "STILL", "HERE", "LISTEN"]}
+  },
+  "sparseGlyphFieldPatterns": {
+    "redHex": {"glyphs": "0123456789ABCDEF"},
+    "amberDense": {"glyphs": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/:."},
+    "whiteBinary": {"glyphs": "01"}
+  },
+  "watchlistMatrixPanelPatterns": {
+    "red": {"title": "CROSSREF ENGINE 3", "pendingStatus": "INITIALIZING", "chains": [{"header": "IDENTITY CHAIN", "matched": 141, "watchlist": 993, "confidence": 57.6, "agent": "ID_OP-AGENT", "status": "COMPLETE", "log": "MATCHING IDENTITY TO MAIDEN NAME RECORDS", "model": "PRED-7"}, {"header": "BEHAVIOURAL CHAIN", "matched": 474, "watchlist": 69, "confidence": 14.1, "agent": "BH_TGT-SCAN", "status": "FLAGGED", "log": "LOGGING DAYS SINCE SUBJECT LAST SMILED AT A CAMERA", "model": "NEURAL-V4.2"}, {"header": "MOVEMENT CHAIN", "matched": 734, "watchlist": 28, "confidence": 28.5, "agent": "MV_SIG-INT", "status": "IDENTIFIED", "log": "LOGGING CHANGE IN COMMUTE ORIGIN OVER 90 DAYS", "model": "NEURAL-V4.2"}]},
+    "white": {"title": "CROSSREF ENGINE 3", "pendingStatus": "INITIALIZING", "chains": [{"header": "IDENTITY CHAIN", "matched": 141, "watchlist": 993, "confidence": 57.6, "agent": "ID_OP-AGENT", "status": "COMPLETE", "log": "MATCHING IDENTITY TO MAIDEN NAME RECORDS", "model": "PRED-7"}, {"header": "BEHAVIOURAL CHAIN", "matched": 474, "watchlist": 69, "confidence": 14.1, "agent": "BH_TGT-SCAN", "status": "FLAGGED", "log": "LOGGING DAYS SINCE SUBJECT LAST SMILED AT A CAMERA", "model": "NEURAL-V4.2"}, {"header": "MOVEMENT CHAIN", "matched": 734, "watchlist": 28, "confidence": 28.5, "agent": "MV_SIG-INT", "status": "IDENTIFIED", "log": "LOGGING CHANGE IN COMMUTE ORIGIN OVER 90 DAYS", "model": "NEURAL-V4.2"}]},
+    "amber": {"title": "CROSSREF ENGINE 3", "pendingStatus": "INITIALIZING", "chains": [{"header": "IDENTITY CHAIN", "matched": 141, "watchlist": 993, "confidence": 57.6, "agent": "ID_OP-AGENT", "status": "COMPLETE", "log": "MATCHING IDENTITY TO MAIDEN NAME RECORDS", "model": "PRED-7"}, {"header": "BEHAVIOURAL CHAIN", "matched": 474, "watchlist": 69, "confidence": 14.1, "agent": "BH_TGT-SCAN", "status": "FLAGGED", "log": "LOGGING DAYS SINCE SUBJECT LAST SMILED AT A CAMERA", "model": "NEURAL-V4.2"}, {"header": "MOVEMENT CHAIN", "matched": 734, "watchlist": 28, "confidence": 28.5, "agent": "MV_SIG-INT", "status": "IDENTIFIED", "log": "LOGGING CHANGE IN COMMUTE ORIGIN OVER 90 DAYS", "model": "NEURAL-V4.2"}]},
+    "greenOverlay": {"title": "SIGNAL AUDIT", "pendingStatus": "INITIALIZING", "chains": [{"header": "DEVICE CHAIN", "matched": 2210, "watchlist": 37, "confidence": 81.2, "agent": "DV_MESH-TRACE", "status": "LOCATED", "log": "PAIRING HANDSET TO HOME ROUTER BY SLEEP PATTERN", "model": "GRAPH-2.0"}, {"header": "SPEECH CHAIN", "matched": 96, "watchlist": 12, "confidence": 43.9, "agent": "SP_KEY-WORD", "status": "ARCHIVED", "log": "TRANSCRIBING AMBIENT AUDIO NEAR SMART SPEAKER", "model": "ASR-11"}]}
+  },
+  "segmentCounterWallPatterns": {
+    "redLedger": {"captions": ["UNITS LOGGED SINCE MIDNIGHT", "SIGNALS INTERCEPTED THIS HOUR", "PROFILES MATCHED", "TRANSACTIONS FLAGGED", "PACKETS ROUTED OFFSHORE", "SENSORS ONLINE", "IMPRESSIONS SERVED", "QUERIES ANSWERED BY MODEL", "CAMERAS IN RANGE", "RECORDS RETAINED", "LITRES OF COOLING WATER", "KILOWATT HOURS DRAWN"]},
+    "amberLedger": {"captions": ["UNITS LOGGED SINCE MIDNIGHT", "SIGNALS INTERCEPTED THIS HOUR", "PROFILES MATCHED", "TRANSACTIONS FLAGGED", "PACKETS ROUTED OFFSHORE", "SENSORS ONLINE", "IMPRESSIONS SERVED", "QUERIES ANSWERED BY MODEL", "CAMERAS IN RANGE", "RECORDS RETAINED", "LITRES OF COOLING WATER", "KILOWATT HOURS DRAWN"]},
+    "whiteLedger": {"captions": ["UNITS LOGGED SINCE MIDNIGHT", "SIGNALS INTERCEPTED THIS HOUR", "PROFILES MATCHED", "TRANSACTIONS FLAGGED", "PACKETS ROUTED OFFSHORE", "SENSORS ONLINE", "IMPRESSIONS SERVED", "QUERIES ANSWERED BY MODEL", "CAMERAS IN RANGE", "RECORDS RETAINED", "LITRES OF COOLING WATER", "KILOWATT HOURS DRAWN"]},
+    "sparseTilt": {"captions": ["UNITS LOGGED SINCE MIDNIGHT", "SIGNALS INTERCEPTED THIS HOUR", "PROFILES MATCHED", "TRANSACTIONS FLAGGED", "PACKETS ROUTED OFFSHORE", "SENSORS ONLINE", "IMPRESSIONS SERVED", "QUERIES ANSWERED BY MODEL", "CAMERAS IN RANGE", "RECORDS RETAINED", "LITRES OF COOLING WATER", "KILOWATT HOURS DRAWN"]}
   },
   "asymmetricStatusPanelPatterns": {
     "redBlack": { "characterName": "SAMPLE", "subtitleText": "SAMPLE GUARDIAN" },
@@ -7789,6 +7813,7 @@
   },
   "kerningRevealCreditPatterns": {
     "trackingConverge": { "text": "A SAMPLE FILM" },
+    "trackingConvergeTransparent": { "text": "A SAMPLE FILM" },
     "trackingConvergeJp": { "text": "サンプル映画" }
   },
   "featherWipeCreditPatterns": {
@@ -7797,6 +7822,7 @@
   },
   "exposureFlashCreditPatterns": {
     "projectorFlash": { "text": "DIRECTED BY SAMPLE NAME" },
+    "projectorFlashTransparent": { "text": "DIRECTED BY SAMPLE NAME" },
     "projectorFlashJp": { "text": "監督 サンプル ネーム" }
   },
   "depthDollyCreditPatterns": {
@@ -7806,6 +7832,72 @@
   "signalLockCreditPatterns": {
     "channelLock": { "text": "STARRING SAMPLE CAST" },
     "channelLockJp": { "text": "出演 サンプルキャスト" }
+  },
+  "hazeBloomLeakTextPatterns": {
+    "edgeMono": { "text": "Sample Text" },
+    "edgeWarm": { "text": "Sample Text" },
+    "sweepDuo": { "text": "Sample Text" },
+    "sweepDuoJa": { "text": "サンプルテキスト" },
+    "topMono": { "text": "Sample Text" },
+    "sectionBuild": { "text": "Sample Text" },
+    "sectionDrop": { "text": "Sample Text" },
+    "sectionBreakdown": { "text": "Sample Text" }
+  },
+  "halftoneDotsTextPatterns": {
+    "coral": { "text": "Sample Text" },
+    "sky": { "text": "Sample Text" },
+    "white": { "text": "Sample Text" }
+  },
+  "textGridPatterns": {
+    "grid3x2": { "texts": ["Text 01", "Text 02", "Text 03", "Text 04", "Text 05", "Text 06"] },
+    "grid3x2Flicker": { "texts": ["Text 01", "Text 02", "Text 03", "Text 04", "Text 05", "Text 06"] },
+    "grid3x2Glitch": { "texts": ["Text 01", "Text 02", "Text 03", "Text 04", "Text 05", "Text 06"] }
+  },
+  "punchCardPatterns": {
+    "white": {
+      "lines": [
+        "      PROGRAM HELLO",
+        "      DO 10 I = 1, 5",
+        "      PRINT *, 'HELLO, WORLD', I",
+        "   10 CONTINUE",
+        "      END"
+      ]
+    },
+    "blue": {
+      "lines": [
+        "      PROGRAM HELLO",
+        "      DO 10 I = 1, 5",
+        "      PRINT *, 'HELLO, WORLD', I",
+        "   10 CONTINUE",
+        "      END"
+      ]
+    }
+  },
+  "retroTvTextPatterns": {
+    "walnut": { "text": "NOW ON AIR", "subText": "CHANNEL 7" },
+    "walnutJp": { "text": "放送開始", "subText": "チャンネル 7" }
+  },
+  "tvScreenTextPatterns": {
+    "crt": { "text": "NOW ON AIR", "subText": "CHANNEL 7" },
+    "vhs": { "text": "HOME VIDEO", "subText": "SUMMER 1989", "osdText": "PLAY ▶" },
+    "digital": { "text": "LIVE BROADCAST", "subText": "CH 07 HD" },
+    "mono": { "text": "SYSTEM READY", "subText": "> AWAITING INPUT" }
+  },
+  "kineticTypePatterns": {
+    "wave": { "text": "KINETIC" },
+    "tunnel": { "text": "MOTION" },
+    "sphere": { "text": "TYPE" },
+    "stack": { "text": "TYPE IN MOTION" },
+    "fold": { "text": "KINETIC" },
+    "ribbons": { "text": "TYPOGRAPHY", "subText": "ANIMATION" },
+    "liquid": { "text": "LIQUID" },
+    "boxTunnel": { "text": "TYPOGRAPHY", "subText": "ANIMATION" },
+    "cloth": { "text": "WORLD WAVE" },
+    "textMask": { "text": "MOTION", "subText": "KINETIC TYPOGRAPHY" },
+    "zoom": { "text": "INFINITE", "subText": "LOOP" },
+    "vortex": { "text": "VORTEX" },
+    "pillar": { "text": "KINETIC" },
+    "ripple": { "text": "RIPPLE" }
   },
   "distressTransitionPatterns": {
     "dryBrushMono": {

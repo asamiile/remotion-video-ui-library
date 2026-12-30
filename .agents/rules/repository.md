@@ -1,88 +1,78 @@
 # Repository Structure
 
-## Directory Layout (Overview)
+## Directory layout
 
 ```
 /src
-  Root.tsx              … Registers every composition (Composition ID, schema, defaultProps)
-  <standalone feature>/  … Intro, Map, Audio, Placeholder, etc.
-  Text/                  … Category for text effects (LedText, NeonText, GlitchText, etc.)
-  Loading/                … Category for loading indicators
-  Effect/                … Category for scene-transition / production effects (GlitchTransitionBridge, etc.)
-  Background/            … Category for ambient decoration parts layered over video backgrounds
-  OneTake/                … OneTake-brand-specific assets (Onboarding / Logo)
-  composition/            … Shared composition infrastructure (see below)
+  Root.tsx               … Imports the per-category registration files below
+  root-<category>.tsx    … Registers compositions and the Studio <Folder> tree (text, background, effect, ui, other, onetake)
+  Text/ Background/ Effects/ UI/ Loading/ Audio/ Map/ Intro/ Placeholder/ OneTake/ Logo/
+                         … One folder per composition family: src/<Category>/<Family>/
+  composition/           … Shared composition infrastructure (merging, duration variants, preview canvas)
+  helpers/               … Shared utilities (fonts, shaders, text layers, registration helpers)
   config/                … Preview-canvas backdrop settings
-  helpers/                … Shared utilities: font loading, ms→frame conversion, etc.
-/config/local/          … composition-text content (see "Development notes" below)
-/scripts                … Composition ID enumeration for render.sh (reads *-config.ts via AST)
-/loaders                … Webpack loaders (injects config/local content)
-/public                 … Static assets (audio, images, etc.)
-render.sh                … Batch rendering script (see README.md for details)
-remotion.config.ts        … Build configuration
+/config/local            … Composition copy: example (committed) and local (personal); see config-local.md
+/scripts                 … Render, merge-generation, check, and verify scripts
+/loaders                 … Webpack loader that injects config/local copy at build time
+/public                  … Static assets (audio, images)
+render.sh                … Render entry point (see ./render.sh help)
+remotion.config.ts       … Build configuration
 ```
 
-**Core principle**: the directory hierarchy under `src/` must always match `Root.tsx`'s `<Folder>` nesting exactly. Looking at Studio's sidebar (Compositions panel) should tell you the corresponding `src/` path directly.
+## Studio folders and source folders
 
-## Structure of a Single Composition
+- Studio folders are declared in `src/root-<category>.tsx` and are at most 3 levels deep: `<Category>/<Group>/<Family>` (e.g. `Text/Glow/NeonText`, `Effect/Transition/ScanEchoTransition`). `npm run check:layout` enforces the depth and alphabetical order of sibling folders.
+- Source folders are `src/<Category>/<Family>/`. The `<Group>` level (Glow, Glitch, Overlay, …) exists only in Studio. To find a family's source, search for its name under `src/`.
+- Output folders follow the Studio tree automatically (`scripts/render-all.cjs` reads it at runtime). Moving a family to another Studio folder changes its output path; run `./render.sh migrate-layout` (dry run) and then `--apply` with the user's approval to move existing renders.
+- Never change a Composition ID when reorganizing folders.
 
-The leaf of each feature folder normally contains three files (no version suffix folder needed).
+## Files of one family
 
 ```
-<Feature>/
-  <Feature>Template.tsx     … The Remotion component itself
-  <feature>.schema.ts       … zod prop type definitions
-  <feature>.config.ts       … defaultProps and `*Patterns` (canonical default copy / look)
+src/<Category>/<Family>/
+  <Family>Template.tsx      … The Remotion component
+  <family>.schema.ts        … zod schema, defaults, *Patterns, *DurationFrames (see composition-schema-unification.md)
 ```
 
-Keep the responsibilities split across `Template`, `schema`, and `config` files instead of inlining defaults or prop types into `Root.tsx`. Type names and folder names follow a unified naming convention without version suffixes.
+## Where a new family goes
 
-## The Four Places Under `src/`
-
-When adding a new composition, decide where to put the `<Feature>/` folder using the following criteria (version info stays in type names, not folder structure).
-
-| Location | Criteria | Current examples |
+| Location | Use for | Examples |
 |---|---|---|
-| `src/<Feature>/` (top-level) | A standalone feature with no planned siblings | `Intro/`, `Map/`, `Audio/`, `Placeholder/` |
-| `src/<Category>/<Feature>/` | One member of a category bundling multiple variations of the same role | `Text/LedText/`, `Text/NeonText/`, `Effect/GlitchTransitionBridge/` |
-| `src/<Category>/<Feature>/` (flat) | A category member with a single composition (no pattern family), or a category whose members are always browsed flat in Studio | `Background/AmbientBlurOrbs/`, `Background/ScanLine/`, `Text/FlickerTitle/` |
-| `src/<ClientName>/<Role>/<Feature>/` | A full set of brand assets specific to one client/product | `OneTake/Onboarding/`, `OneTake/Logo/` |
-| `src/composition/`, `src/config/`, `src/helpers/` | Shared infrastructure not tied to a specific composition | Font loaders, preview backdrop settings, etc. |
+| `src/Text/<Family>/` | Text looks and text animation | `Text/NeonText/` |
+| `src/Background/<Family>/` | Full-frame backgrounds, textures, overlays layered over footage | `Background/ScanLine/` |
+| `src/Effects/<Group>/<Family>/` | Transitions and production effects | `Effects/Transition/ScanEchoTransition/` |
+| `src/UI/<Family>/` | UI chrome mockups (panels, banners, frames) | `UI/WatchlistMatrixPanel/` |
+| `src/Loading/<Family>/` | Loading indicators | `Loading/LoadingIcon/` |
+| `src/<Feature>/` | A standalone feature with no siblings | `Intro/`, `Map/`, `Audio/` |
+| `src/OneTake/`, `src/Logo/OneTake/` | Assets for the OneTake product only | `OneTake/Onboarding/` |
 
-How to decide when it's unclear:
+- If nothing fits, create a new category folder in both `src/` and the matching `root-<category>.tsx`; keep category names short and singular.
+- Put anything generally reusable in a generic category, even if a client project was the trigger.
+- `src/composition/` is shared infrastructure, not a place for compositions.
+- Choose the Studio `<Group>` from the existing groups of that category; add a new group only when at least 3 families share it.
 
-- **Ask first: "does this belong to an existing category (`Text`/`Loading`/`Effect`/`Background`)?"** A variation on text look/animation goes in `Text/`, a loading expression goes in `Loading/`, a scene-transition/production effect goes in `Effect/`, and an ambient decoration layered over a video background goes in `Background/`.
-- **If a new role emerges that doesn't fit any existing category**, it's fine to create a new category folder (`Text/` and `Effect/` themselves started as single-feature standalone folders and were promoted to categories once a second member showed up). Promoting to a category early is clearer than letting a standalone folder accumulate 2-3 features.
-- **A folder named after a specific client (e.g. OneTake) should only hold that brand's dedicated assets.** If something you build turns out to be generally reusable, put it in the generic category even if the client project was the original trigger (e.g. the flicker-on effect from the OneTakeLogo composition was generalized and placed in `Text/FlickerTitle/`, not `OneTake/`. Similarly, the video-background decoration parts that originally lived in `OneTake/Background/` were promoted to a top-level `Background/`, since they're generally usable rather than OneTake-specific).
-- Whenever you create a new category or client folder, **make sure `Root.tsx`'s `<Folder>` nesting matches it exactly**. Never leave the two out of sync by updating only one side. This also governs whether a feature gets its own middle folder: if `Root.tsx` wraps it in a per-feature `<Folder>` (because Studio browsability benefits from grouping its pattern variants), `src/` uses the nested structure `<Category>/<Feature>/`; if the composition(s) sit directly under the category's `<Folder>` with no per-feature sub-`<Folder>` (as in `Background/`, or a single-composition feature like `FlickerTitle/`), `src/` stays flat at `<Category>/<Feature>/`. `Background/` established the flat convention because none of its parts have enough pattern variants to warrant per-feature grouping in Studio; `Text/` mostly uses the nested convention because most of its families do.
-- **Keep category names short and singular** (`Text`, `Effect`, `Background`). Only keep the original name where an abbreviation would be confusing (e.g. `AudioSpectrum` was shortened to `Audio`, and `PlaceholderImage` to `Placeholder`). Folder names follow this same convention—no version suffix in folder structure, only in type names.
+## Development notes
 
-## Development Notes
-
-- **Write everything in the repository in English**: code, comments, identifiers, docs, rules, skills, templates, commit messages, `.env.example`, and sample copy. The only exception is sample text whose purpose is to exercise Japanese typesetting (`*Jp` / `jp*` pattern entries and ruby patterns such as `rubyWordplayTextPatterns` in `config/local/composition-text.example.json`). Personal `config/local/*.local.json` files are out of scope.
-- **Do not use copyright-related notices or markings**, including copyright statements, © symbols, or attribution lines.
-- **Do not reference external sources in code**, such as comments indicating which video, article, tutorial, or project the composition was based on. Keep code self-contained without external attribution.
-- **`config/local/*.local.json` is for personal, uncommitted, per-user settings.** See [.agents/rules/composition-text-local.md](../.agents/rules/composition-text-local.md) for the read-only policy and the narrow exception.
-- **`config/local/*.local.json` is for personal, uncommitted, per-user settings.** Agents must treat these as read-only unless the user explicitly names a local target path and asks for that change in chat. Sample copy lives in `config/local/composition-text.example.json`; edit the committed types/merge logic under `src/composition/` instead. See [.agents/rules/composition-text-local.md](../.agents/rules/composition-text-local.md) for details.
-- **The procedure for adding a new composition/pattern** (adding to an existing family / adding a new family / the location, LoadingIcon, and AudioSpectrum enumeration mechanics) follows the runbook at [.agents/rules/composition-update-runbook.mdc](../.agents/rules/composition-update-runbook.mdc).
-- **The layout of `config/local` and how it's injected at build time** (`remotion.config.ts` reads `composition-text.local.json` and injects it as `__COMPOSITION_TEXT_LOCAL__`) is documented in [.agents/config-local-layout/SKILL.md](../.agents/config-local-layout/SKILL.md).
-- **The contents of `src/composition/` are "shared infrastructure"**, distinct from the "feature categories" like `src/Text/` (the similar naming is easy to confuse). It is not a place to add individual compositions.
-- **Never move `.cursor/rules/` or `.agents/skills/` under `.agents/`.** These are fixed, repo-root-relative paths that the Cursor editor auto-detects — not a naming convention specific to this repository. Moving them would break rule/skill loading for anyone using Cursor.
+- Language: see AGENTS.md ("Language").
+- Committed files must not contain copyright notices or markings (`©`, "Copyright", "All rights reserved", attribution lines), and code must not reference the work, video, article, tutorial, or project a composition was modeled on.
+- On-screen copy rules (sample copy vs personal copy) are in [config-local.md](./config-local.md).
+- The procedure for adding a composition or pattern is in [composition-update-runbook.md](./composition-update-runbook.md).
+- **Still text over an animated background** (e.g. `Text/HazeBloomLeak/`, `Text/HalftoneDots/`) uses the shared text layer in `src/helpers/centered-text-layer.tsx`: spread `centeredTextFields` into the schema and `defaultCenteredTextProps` into the defaults, then render `<CenteredTextLayer {...textProps} />` above the background. Add new text options there, not in one composition. Text effects whose look comes from how the text itself is drawn (LedText, NeonText, TypewriterText, …) keep their own text props.
+- `.claude/skills/<name>` are symlinks to `.agents/skills/<name>`; do not move either.
 
 ## WebGL / shader compositions
 
 - Shader-based work uses three.js via `@remotion/three`. Draw full-frame fragment shaders with `ShaderCanvas` from `src/helpers/shader/` (auto-injects `uResolution` / `uTime` / `uFrame` / `vUv`); share GLSL snippets from `src/helpers/shader/glsl/`.
 - Derive all animation from `useCurrentFrame()` and pass it as uniforms. Never use react-three-fiber's `useFrame`, or renders flicker.
-- Transitions with padded (`-5s`) variants must pass time measured from the animation start (e.g. `animationFrame / fps`), not the built-in `uTime` (seconds since frame 0), or the base and `-5s` versions render different frames. Loops should derive motion from `frame / durationInFrames` with `loopOffset` (`src/helpers/shader/glsl/noise.ts`).
-- Clip-to-clip (blend) transitions take `fromSrc`/`toSrc` (path under `public/`, URL, or `""` for a built-in placeholder) via `mediaBlendFields` and render with `BlendShaderCanvas` (`src/helpers/shader/BlendShaderCanvas.tsx`); sample them in GLSL with `mediaSamplingGlsl`. Video frames are fetched per frame while rendering, so output stays frame-accurate. Use `useCenteredTransition` for timing.
+- Transitions with padded (`-5s`) variants must pass time measured from the animation start (e.g. `animationFrame / fps`), not the built-in `uTime` (seconds since frame 0), or the base and `-5s` versions render different frames. Loops derive motion from `frame / durationInFrames` with `loopOffset` (`src/helpers/shader/glsl/noise.ts`).
+- Clip-to-clip (blend) transitions take `fromSrc`/`toSrc` (path under `public/`, URL, or `""` for a built-in placeholder) via `mediaBlendFields` and render with `BlendShaderCanvas` (`src/helpers/shader/BlendShaderCanvas.tsx`); sample them in GLSL with `mediaSamplingGlsl`. Use `useCenteredTransition` for timing.
 - Output premultiplied RGBA so `--alpha` / `--transparent-bg` exports keep transparency.
-- CLI renders need `--gl=angle`. When adding a shader composition, add its ID pattern to `requires_webgl()` in `render.sh`. `scripts/render-all.cjs` and `scripts/verify-duration-variants.cjs` already launch Chrome with ANGLE.
+- Renders always launch Chrome with `--gl=angle` (`scripts/lib/runtime-compositions.cjs`); nothing needs to be registered per shader composition.
 
-## Composition duration and folder limits
+## Composition duration
 
-- For videos whose animation is shorter than 5 seconds, such as short transitions, add a 5-second Composition in addition to the base-duration Composition (targets are listed in `src/composition/duration-variants.json`; seconds and suffix are in `src/composition/duration-variant-config.json`).
-- The base-duration Composition keeps its original duration and unsuffixed ID. Always append `-5s` to the 5-second version's ID (e.g. `ScanEchoTransition-CyanSweep` / `ScanEchoTransition-CyanSweep-5s`).
-- Make the 5-second version exactly 5 seconds (150 frames at 30fps). Keep the animation within 5 seconds. Do not forcibly extend the base duration.
-- Register the base and 5-second versions in the same Folder. Distinguish animation duration from output duration; the 5-second version of a short transition keeps the animation speed and may be extended by centering it with transparent editing margins.
-- When props change the duration, compute both versions' durations correctly in `calculateMetadata` as well. Include both versions in enumeration, export, and verification. See `src/composition/duration-variants.json` and `duration-variants.ts` for the existing duration-variant implementation.
-- Studio Folders are at most 3 levels deep (excluding the Composition ID itself), e.g. `Effect/Transition/ScanEchoTransition`. Keep the source layout and `render.sh` output location aligned, and do not change Composition IDs when reorganizing.
+- An animation shorter than 5 seconds (e.g. a short transition) gets two Compositions: the base-duration one with the unsuffixed ID, and an exactly-5-second one with `-5s` appended (150 frames at 30fps), e.g. `ScanEchoTransition-CyanSweep` / `ScanEchoTransition-CyanSweep-5s`. List the base ID or prefix in `src/composition/duration-variants.json`; `renderPatternFamily` / `renderComposition` then register both. Seconds and suffix are in `src/composition/duration-variant-config.json`.
+- Keep the base duration as is; never extend it to reach 5 seconds. The `-5s` version keeps the animation speed and centers it with transparent margins.
+- Both versions live in the same Studio folder and the same output folder.
+- When props change the duration, `calculateMetadata` computes both durations (`src/helpers/duration-variant-compositions.tsx`).
+- Every other Composition is at least 10 seconds long (`scripts/verify-duration-variants.cjs`).

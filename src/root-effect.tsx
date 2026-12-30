@@ -1,15 +1,27 @@
 import { ObjectDetectionOverlayTemplate } from "./Effects/Overlay/ObjectDetectionOverlay/ObjectDetectionOverlayTemplate";
-import { objectDetectionOverlayDurationFrames, objectDetectionOverlayPatterns, objectDetectionOverlaySchema } from "./Effects/Overlay/ObjectDetectionOverlay/object-detection-overlay.schema";
+import {
+  objectDetectionOverlayDurationFrames,
+  objectDetectionOverlayPatterns,
+  objectDetectionOverlaySchema,
+} from "./Effects/Overlay/ObjectDetectionOverlay/object-detection-overlay.schema";
 import { CompositionGuideTemplate } from "./Effects/Overlay/CompositionGuide/CompositionGuideTemplate";
-import { compositionGuideDurationFrames, compositionGuidePatterns, compositionGuideSchema } from "./Effects/Overlay/CompositionGuide/composition-guide.schema";
+import {
+  compositionGuideDurationFrames,
+  compositionGuidePatterns,
+  compositionGuideSchema,
+} from "./Effects/Overlay/CompositionGuide/composition-guide.schema";
 import { FootagePassTemplate } from "./Effects/Stylize/FootagePass/FootagePassTemplate";
-import { footagePassDurationFrames, footagePassPatterns, footagePassSchema } from "./Effects/Stylize/FootagePass/footage-pass.schema";
+import {
+  footagePassDurationFrames,
+  footagePassPatterns,
+  footagePassSchema,
+} from "./Effects/Stylize/FootagePass/footage-pass.schema";
 import { DistressTransitionTemplate } from "./Effects/Transition/DistressTransition/DistressTransitionTemplate";
 import { distressTransitionSchema } from "./Effects/Transition/DistressTransition/distress-transition.schema";
 import { mergedDistressTransitionPatterns } from "./composition/composition-merged-other";
 import { renderDurationVariantCompositions } from "./helpers/duration-variant-compositions";
 import { minimumCompositionFrames } from "./composition/composition-duration";
-import { Composition, Folder } from "remotion";
+import { Folder } from "remotion";
 import { GlitchTransitionBridgeTemplate } from "./Effects/Transition/GlitchTransitionBridge/GlitchTransitionBridgeTemplate";
 import { glitchTransitionBridgeSchema } from "./Effects/Transition/GlitchTransitionBridge/glitch-transition-bridge.schema";
 import {
@@ -119,8 +131,8 @@ import {
   zoomBlurTransitionAnimationDurationFrames,
 } from "./Effects/Transition/ZoomBlurTransition/zoom-blur-transition.schema";
 import {
+  renderComposition,
   renderPatternFamily,
-  withCanvasPreview,
 } from "./helpers/composition-helpers";
 import { SignalSliceTransitionTemplate } from "./Effects/Transition/SignalSliceTransition/SignalSliceTransitionTemplate";
 import {
@@ -185,94 +197,101 @@ const FPS = 30;
 export function EffectFolder() {
   return (
     <Folder name="Effect">
-      <Folder name="Transition">
-        <Folder name="DistressTransition">
+      <Folder name="Overlay">
+        <Folder name="CompositionGuide">
           {renderPatternFamily({
-            patterns: mergedDistressTransitionPatterns,
-            idPrefix: "DistressTransition-",
-            Template: DistressTransitionTemplate,
-            schema: distressTransitionSchema,
-            durationInFrames: (props) => props.durationFrames,
+            patterns: compositionGuidePatterns,
+            idPrefix: "CompositionGuide-",
+            Template: CompositionGuideTemplate,
+            schema: compositionGuideSchema,
+            durationInFrames: compositionGuideDurationFrames,
           })}
-        </Folder>
-        <Folder name="ScanEchoTransition">
-          {Object.entries(mergedScanEchoTransitionPatterns).map(
-            ([key, props]) => {
-              const id = `ScanEchoTransition-${key.charAt(0).toUpperCase()}${key.slice(1)}`;
-              return renderDurationVariantCompositions({
-                id: id,
-                Template: ScanEchoTransitionTemplate,
-                schema: scanEchoTransitionSchema,
-                props: props,
-                durationInFrames: (input) => input.durationFrames,
-              });
-            },
-          )}
         </Folder>
 
-        <Folder name="GlitchTransitionBridge">
-          <Composition
-            id="GlitchTransitionBridge"
-            component={withCanvasPreview(
-              "GlitchTransitionBridge",
-              GlitchTransitionBridgeTemplate,
-            )}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(
-              glitchTransitionBridgeDurationFrames,
-              FPS,
-            )}
-            schema={glitchTransitionBridgeSchema}
-            defaultProps={{ ...defaultGlitchTransitionBridgeProps }}
-          />
-        </Folder>
-        <Folder name="SignalSliceTransition">
+        <Folder name="ObjectDetectionOverlay">
           {renderPatternFamily({
-            patterns: signalSliceTransitionPatterns,
-            idPrefix: "SignalSliceTransition-",
-            Template: SignalSliceTransitionTemplate,
-            schema: signalSliceTransitionSchema,
-            durationInFrames: signalSliceTransitionDurationFrames,
+            patterns: objectDetectionOverlayPatterns,
+            idPrefix: "ObjectDetectionOverlay-",
+            Template: ObjectDetectionOverlayTemplate,
+            schema: objectDetectionOverlaySchema,
+            durationInFrames: objectDetectionOverlayDurationFrames,
           })}
         </Folder>
-        <Folder name="GlitchSignal">
+
+        <Folder name="SciFi">
           {renderPatternFamily({
-            patterns: glitchSignalTransitionPatterns,
+            patterns: sciFiOverlayPatterns,
             idPrefix: "",
-            Template: SciFiTransitionsTemplate,
-            schema: sciFiTransitionsSchema,
-            durationInFrames: sciFiTransitionsDurationFrames,
+            Template: SciFiOverlayTemplate,
+            schema: sciFiOverlaySchema,
+            durationInFrames: sciFiOverlayDurationFrames,
           })}
         </Folder>
-        <Folder name="ScanControl">
+
+        <Folder name="ShaderSciFi">
           {renderPatternFamily({
-            patterns: scanControlTransitionPatterns,
+            patterns: shaderSciFiOverlayPatterns,
             idPrefix: "",
-            Template: SciFiTransitionsTemplate,
-            schema: sciFiTransitionsSchema,
-            durationInFrames: sciFiTransitionsDurationFrames,
+            Template: ShaderSciFiOverlayTemplate,
+            schema: shaderSciFiOverlaySchema,
+            durationInFrames: shaderSciFiOverlayDurationFrames,
           })}
         </Folder>
-        <Folder name="HologramFragmentTransition">
+
+        <Folder name="TextlessSciFi">
           {renderPatternFamily({
-            patterns: hologramFragmentTransitionPatterns,
-            idPrefix: "HologramFragmentTransition-",
-            Template: HologramFragmentTransitionTemplate,
-            schema: hologramFragmentTransitionSchema,
-            durationInFrames: hologramFragmentTransitionAnimationDurationFrames,
-          })}
-        </Folder>
-        <Folder name="HologramParticle">
-          {renderPatternFamily({
-            patterns: hologramParticleTransitionPatterns,
+            patterns: textlessSciFiOverlayPatterns,
             idPrefix: "",
-            Template: SciFiTransitionsTemplate,
-            schema: sciFiTransitionsSchema,
-            durationInFrames: sciFiTransitionsDurationFrames,
+            Template: TextlessSciFiOverlayTemplate,
+            schema: textlessSciFiOverlaySchema,
+            durationInFrames: textlessSciFiOverlayDurationFrames,
           })}
         </Folder>
+      </Folder>
+
+      <Folder name="Stylize">
+        <Folder name="Burst">
+          {renderComposition({
+            id: "Burst",
+            Template: BurstTemplate,
+            schema: burstSchema,
+            props: { ...defaultBurstProps },
+            durationInFrames: burstDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="FootagePass">
+          {renderPatternFamily({
+            patterns: footagePassPatterns,
+            idPrefix: "FootagePass-",
+            Template: FootagePassTemplate,
+            schema: footagePassSchema,
+            durationInFrames: footagePassDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="Mirror">
+          {renderPatternFamily({
+            patterns: kaleidoscopeMirrorPatterns,
+            idPrefix: "KaleidoscopeMirror-",
+            Template: KaleidoscopeMirrorTemplate,
+            schema: kaleidoscopeMirrorSchema,
+            durationInFrames: kaleidoscopeMirrorDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="Trail">
+          {renderPatternFamily({
+            patterns: delayTrailPatterns,
+            idPrefix: "DelayTrail-",
+            Template: DelayTrailTemplate,
+            schema: delayTrailSchema,
+            durationInFrames: delayTrailDurationFrames,
+          })}
+        </Folder>
+      </Folder>
+
+      <Folder name="Transition">
         <Folder name="BloomFlashTransition">
           {renderPatternFamily({
             patterns: bloomFlashTransitionPatterns,
@@ -282,6 +301,165 @@ export function EffectFolder() {
             durationInFrames: bloomFlashTransitionDurationFrames,
           })}
         </Folder>
+
+        <Folder name="CodecCorruptTransition">
+          {renderPatternFamily({
+            patterns: codecCorruptTransitionPatterns,
+            idPrefix: "CodecCorruptTransition-",
+            Template: CodecCorruptTransitionTemplate,
+            schema: codecCorruptTransitionSchema,
+            durationInFrames: minimumCompositionFrames(
+              codecCorruptTransitionAnimationDurationFrames,
+              FPS,
+            ),
+          })}
+        </Folder>
+
+        <Folder name="CrtPowerOffTransition">
+          {renderPatternFamily({
+            patterns: crtPowerOffTransitionPatterns,
+            idPrefix: "CrtPowerOffTransition-",
+            Template: CrtPowerOffTransitionTemplate,
+            schema: crtPowerOffTransitionSchema,
+            durationInFrames: minimumCompositionFrames(
+              crtPowerOffTransitionAnimationDurationFrames,
+              FPS,
+            ),
+          })}
+        </Folder>
+
+        <Folder name="DataUI">
+          {renderPatternFamily({
+            patterns: dataUiTransitionPatterns,
+            idPrefix: "",
+            Template: SciFiTransitionsTemplate,
+            schema: sciFiTransitionsSchema,
+            durationInFrames: sciFiTransitionsDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="DistressTransition">
+          {renderPatternFamily({
+            patterns: mergedDistressTransitionPatterns,
+            idPrefix: "DistressTransition-",
+            Template: DistressTransitionTemplate,
+            schema: distressTransitionSchema,
+            durationInFrames: (props) => props.durationFrames,
+          })}
+        </Folder>
+
+        <Folder name="DryBrushTransition">
+          {renderPatternFamily({
+            patterns: dryBrushTransitionPatterns,
+            idPrefix: "DryBrushTransition-",
+            Template: DryBrushTransitionTemplate,
+            schema: dryBrushTransitionSchema,
+            durationInFrames: minimumCompositionFrames(
+              dryBrushTransitionAnimationDurationFrames,
+              FPS,
+            ),
+          })}
+        </Folder>
+
+        <Folder name="GlitchSignal">
+          {renderPatternFamily({
+            patterns: glitchSignalTransitionPatterns,
+            idPrefix: "",
+            Template: SciFiTransitionsTemplate,
+            schema: sciFiTransitionsSchema,
+            durationInFrames: sciFiTransitionsDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="GlitchTransitionBridge">
+          {renderComposition({
+            id: "GlitchTransitionBridge",
+            Template: GlitchTransitionBridgeTemplate,
+            schema: glitchTransitionBridgeSchema,
+            props: { ...defaultGlitchTransitionBridgeProps },
+            durationInFrames: glitchTransitionBridgeDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="GrungeTransition">
+          {renderPatternFamily({
+            patterns: grungeTransitionPatterns,
+            idPrefix: "GrungeTransition-",
+            Template: GrungeTransitionTemplate,
+            schema: grungeTransitionSchema,
+            durationInFrames: minimumCompositionFrames(
+              grungeTransitionAnimationDurationFrames,
+              FPS,
+            ),
+          })}
+        </Folder>
+
+        <Folder name="HologramFragmentTransition">
+          {renderPatternFamily({
+            patterns: hologramFragmentTransitionPatterns,
+            idPrefix: "HologramFragmentTransition-",
+            Template: HologramFragmentTransitionTemplate,
+            schema: hologramFragmentTransitionSchema,
+            durationInFrames: hologramFragmentTransitionAnimationDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="HologramParticle">
+          {renderPatternFamily({
+            patterns: hologramParticleTransitionPatterns,
+            idPrefix: "",
+            Template: SciFiTransitionsTemplate,
+            schema: sciFiTransitionsSchema,
+            durationInFrames: sciFiTransitionsDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="InkBleedTransition">
+          {renderPatternFamily({
+            patterns: inkBleedTransitionPatterns,
+            idPrefix: "InkBleedTransition-",
+            Template: InkBleedTransitionTemplate,
+            schema: inkBleedTransitionSchema,
+            durationInFrames: minimumCompositionFrames(
+              inkBleedTransitionAnimationDurationFrames,
+              FPS,
+            ),
+          })}
+        </Folder>
+
+        <Folder name="InkRippleTransition">
+          {renderComposition({
+            id: "InkRippleTransition",
+            Template: InkRippleTransitionTemplate,
+            schema: inkRippleTransitionSchema,
+            props: { ...defaultInkRippleTransitionProps },
+            durationInFrames: inkRippleTransitionDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="OpticalEnergy">
+          {renderPatternFamily({
+            patterns: opticalEnergyTransitionPatterns,
+            idPrefix: "",
+            Template: SciFiTransitionsTemplate,
+            schema: sciFiTransitionsSchema,
+            durationInFrames: sciFiTransitionsDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="PixelSortTransition">
+          {renderPatternFamily({
+            patterns: pixelSortTransitionPatterns,
+            idPrefix: "PixelSortTransition-",
+            Template: PixelSortTransitionTemplate,
+            schema: pixelSortTransitionSchema,
+            durationInFrames: minimumCompositionFrames(
+              pixelSortTransitionAnimationDurationFrames,
+              FPS,
+            ),
+          })}
+        </Folder>
+
         <Folder name="RackFocusBokehTransition">
           {renderDurationVariantCompositions({
             id: "RackFocusBokehTransition",
@@ -299,63 +477,32 @@ export function EffectFolder() {
             ),
           })}
         </Folder>
-        <Folder name="OpticalEnergy">
+
+        <Folder name="ScanControl">
           {renderPatternFamily({
-            patterns: opticalEnergyTransitionPatterns,
+            patterns: scanControlTransitionPatterns,
             idPrefix: "",
             Template: SciFiTransitionsTemplate,
             schema: sciFiTransitionsSchema,
             durationInFrames: sciFiTransitionsDurationFrames,
           })}
         </Folder>
-        <Folder name="InkRippleTransition">
-          <Composition
-            id="InkRippleTransition"
-            component={withCanvasPreview(
-              "InkRippleTransition",
-              InkRippleTransitionTemplate,
-            )}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(
-              inkRippleTransitionDurationFrames,
-              FPS,
-            )}
-            schema={inkRippleTransitionSchema}
-            defaultProps={{ ...defaultInkRippleTransitionProps }}
-          />
+
+        <Folder name="ScanEchoTransition">
+          {Object.entries(mergedScanEchoTransitionPatterns).map(
+            ([key, props]) => {
+              const id = `ScanEchoTransition-${key.charAt(0).toUpperCase()}${key.slice(1)}`;
+              return renderDurationVariantCompositions({
+                id: id,
+                Template: ScanEchoTransitionTemplate,
+                schema: scanEchoTransitionSchema,
+                props: props,
+                durationInFrames: (input) => input.durationFrames,
+              });
+            },
+          )}
         </Folder>
-        <Folder name="ShatterCrackTransition">
-          <Composition
-            id="ShatterCrackTransition"
-            component={withCanvasPreview(
-              "ShatterCrackTransition",
-              ShatterCrackTransitionTemplate,
-            )}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(
-              shatterCrackTransitionDurationFrames,
-              FPS,
-            )}
-            schema={shatterCrackTransitionSchema}
-            defaultProps={{ ...defaultShatterCrackTransitionProps }}
-          />
-        </Folder>
-        <Folder name="ZoomBlurTransition">
-          {renderDurationVariantCompositions({
-            id: "ZoomBlurTransition",
-            Template: ZoomBlurTransitionTemplate,
-            schema: zoomBlurTransitionSchema,
-            props: { ...defaultZoomBlurTransitionProps },
-            durationInFrames: minimumCompositionFrames(
-              zoomBlurTransitionAnimationDurationFrames,
-              FPS,
-            ),
-          })}
-        </Folder>
+
         <Folder name="ShaderEnergy">
           {renderPatternFamily({
             patterns: shaderEnergyTransitionPatterns,
@@ -365,6 +512,37 @@ export function EffectFolder() {
             durationInFrames: shaderEnergyTransitionDurationFrames,
           })}
         </Folder>
+
+        <Folder name="ShatterCrackTransition">
+          {renderComposition({
+            id: "ShatterCrackTransition",
+            Template: ShatterCrackTransitionTemplate,
+            schema: shatterCrackTransitionSchema,
+            props: { ...defaultShatterCrackTransitionProps },
+            durationInFrames: shatterCrackTransitionDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="SignalSliceTransition">
+          {renderPatternFamily({
+            patterns: signalSliceTransitionPatterns,
+            idPrefix: "SignalSliceTransition-",
+            Template: SignalSliceTransitionTemplate,
+            schema: signalSliceTransitionSchema,
+            durationInFrames: signalSliceTransitionDurationFrames,
+          })}
+        </Folder>
+
+        <Folder name="SpatialWarp">
+          {renderPatternFamily({
+            patterns: spatialWarpTransitionPatterns,
+            idPrefix: "",
+            Template: SciFiTransitionsTemplate,
+            schema: sciFiTransitionsSchema,
+            durationInFrames: sciFiTransitionsDurationFrames,
+          })}
+        </Folder>
+
         <Folder name="SuminagashiTransition">
           {renderPatternFamily({
             patterns: suminagashiTransitionPatterns,
@@ -377,18 +555,7 @@ export function EffectFolder() {
             ),
           })}
         </Folder>
-        <Folder name="DryBrushTransition">
-          {renderPatternFamily({
-            patterns: dryBrushTransitionPatterns,
-            idPrefix: "DryBrushTransition-",
-            Template: DryBrushTransitionTemplate,
-            schema: dryBrushTransitionSchema,
-            durationInFrames: minimumCompositionFrames(
-              dryBrushTransitionAnimationDurationFrames,
-              FPS,
-            ),
-          })}
-        </Folder>
+
         <Folder name="TornPaperTransition">
           {renderPatternFamily({
             patterns: tornPaperTransitionPatterns,
@@ -401,78 +568,7 @@ export function EffectFolder() {
             ),
           })}
         </Folder>
-        <Folder name="GrungeTransition">
-          {renderPatternFamily({
-            patterns: grungeTransitionPatterns,
-            idPrefix: "GrungeTransition-",
-            Template: GrungeTransitionTemplate,
-            schema: grungeTransitionSchema,
-            durationInFrames: minimumCompositionFrames(
-              grungeTransitionAnimationDurationFrames,
-              FPS,
-            ),
-          })}
-        </Folder>
-        <Folder name="WaterRippleTransition">
-          {renderPatternFamily({
-            patterns: waterRippleTransitionPatterns,
-            idPrefix: "WaterRippleTransition-",
-            Template: WaterRippleTransitionTemplate,
-            schema: waterRippleTransitionSchema,
-            durationInFrames: minimumCompositionFrames(
-              waterRippleTransitionAnimationDurationFrames,
-              FPS,
-            ),
-          })}
-        </Folder>
-        <Folder name="CodecCorruptTransition">
-          {renderPatternFamily({
-            patterns: codecCorruptTransitionPatterns,
-            idPrefix: "CodecCorruptTransition-",
-            Template: CodecCorruptTransitionTemplate,
-            schema: codecCorruptTransitionSchema,
-            durationInFrames: minimumCompositionFrames(
-              codecCorruptTransitionAnimationDurationFrames,
-              FPS,
-            ),
-          })}
-        </Folder>
-        <Folder name="PixelSortTransition">
-          {renderPatternFamily({
-            patterns: pixelSortTransitionPatterns,
-            idPrefix: "PixelSortTransition-",
-            Template: PixelSortTransitionTemplate,
-            schema: pixelSortTransitionSchema,
-            durationInFrames: minimumCompositionFrames(
-              pixelSortTransitionAnimationDurationFrames,
-              FPS,
-            ),
-          })}
-        </Folder>
-        <Folder name="CrtPowerOffTransition">
-          {renderPatternFamily({
-            patterns: crtPowerOffTransitionPatterns,
-            idPrefix: "CrtPowerOffTransition-",
-            Template: CrtPowerOffTransitionTemplate,
-            schema: crtPowerOffTransitionSchema,
-            durationInFrames: minimumCompositionFrames(
-              crtPowerOffTransitionAnimationDurationFrames,
-              FPS,
-            ),
-          })}
-        </Folder>
-        <Folder name="InkBleedTransition">
-          {renderPatternFamily({
-            patterns: inkBleedTransitionPatterns,
-            idPrefix: "InkBleedTransition-",
-            Template: InkBleedTransitionTemplate,
-            schema: inkBleedTransitionSchema,
-            durationInFrames: minimumCompositionFrames(
-              inkBleedTransitionAnimationDurationFrames,
-              FPS,
-            ),
-          })}
-        </Folder>
+
         <Folder name="VolumetricSmokeTransition">
           {renderPatternFamily({
             patterns: volumetricSmokeTransitionPatterns,
@@ -485,113 +581,30 @@ export function EffectFolder() {
             ),
           })}
         </Folder>
-        <Folder name="SpatialWarp">
+
+        <Folder name="WaterRippleTransition">
           {renderPatternFamily({
-            patterns: spatialWarpTransitionPatterns,
-            idPrefix: "",
-            Template: SciFiTransitionsTemplate,
-            schema: sciFiTransitionsSchema,
-            durationInFrames: sciFiTransitionsDurationFrames,
-          })}
-        </Folder>
-        <Folder name="DataUI">
-          {renderPatternFamily({
-            patterns: dataUiTransitionPatterns,
-            idPrefix: "",
-            Template: SciFiTransitionsTemplate,
-            schema: sciFiTransitionsSchema,
-            durationInFrames: sciFiTransitionsDurationFrames,
-          })}
-        </Folder>
-      </Folder>
-      <Folder name="Overlay">
-        <Folder name="SciFi">
-          {renderPatternFamily({
-            patterns: sciFiOverlayPatterns,
-            idPrefix: "",
-            Template: SciFiOverlayTemplate,
-            schema: sciFiOverlaySchema,
-            durationInFrames: sciFiOverlayDurationFrames,
-          })}
-        </Folder>
-        <Folder name="TextlessSciFi">
-          {renderPatternFamily({
-            patterns: textlessSciFiOverlayPatterns,
-            idPrefix: "",
-            Template: TextlessSciFiOverlayTemplate,
-            schema: textlessSciFiOverlaySchema,
-            durationInFrames: textlessSciFiOverlayDurationFrames,
-          })}
-        </Folder>
-        <Folder name="ShaderSciFi">
-          {renderPatternFamily({
-            patterns: shaderSciFiOverlayPatterns,
-            idPrefix: "",
-            Template: ShaderSciFiOverlayTemplate,
-            schema: shaderSciFiOverlaySchema,
-            durationInFrames: shaderSciFiOverlayDurationFrames,
-          })}
-        </Folder>
-        <Folder name="ObjectDetectionOverlay">
-          {renderPatternFamily({
-            patterns: objectDetectionOverlayPatterns,
-            idPrefix: "ObjectDetectionOverlay-",
-            Template: ObjectDetectionOverlayTemplate,
-            schema: objectDetectionOverlaySchema,
-            durationInFrames: objectDetectionOverlayDurationFrames,
-          })}
-        </Folder>
-        <Folder name="CompositionGuide">
-          {renderPatternFamily({
-            patterns: compositionGuidePatterns,
-            idPrefix: "CompositionGuide-",
-            Template: CompositionGuideTemplate,
-            schema: compositionGuideSchema,
-            durationInFrames: compositionGuideDurationFrames,
-          })}
-        </Folder>
-      </Folder>
-      <Folder name="Stylize">
-        <Folder name="Burst">
-          <Composition
-            id="Burst"
-            component={withCanvasPreview("Burst", BurstTemplate)}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(
-              burstDurationFrames,
+            patterns: waterRippleTransitionPatterns,
+            idPrefix: "WaterRippleTransition-",
+            Template: WaterRippleTransitionTemplate,
+            schema: waterRippleTransitionSchema,
+            durationInFrames: minimumCompositionFrames(
+              waterRippleTransitionAnimationDurationFrames,
               FPS,
-            )}
-            schema={burstSchema}
-            defaultProps={{ ...defaultBurstProps }}
-          />
-        </Folder>
-        <Folder name="Trail">
-          {renderPatternFamily({
-            patterns: delayTrailPatterns,
-            idPrefix: "DelayTrail-",
-            Template: DelayTrailTemplate,
-            schema: delayTrailSchema,
-            durationInFrames: delayTrailDurationFrames,
+            ),
           })}
         </Folder>
-        <Folder name="Mirror">
-          {renderPatternFamily({
-            patterns: kaleidoscopeMirrorPatterns,
-            idPrefix: "KaleidoscopeMirror-",
-            Template: KaleidoscopeMirrorTemplate,
-            schema: kaleidoscopeMirrorSchema,
-            durationInFrames: kaleidoscopeMirrorDurationFrames,
-          })}
-        </Folder>
-        <Folder name="FootagePass">
-          {renderPatternFamily({
-            patterns: footagePassPatterns,
-            idPrefix: "FootagePass-",
-            Template: FootagePassTemplate,
-            schema: footagePassSchema,
-            durationInFrames: footagePassDurationFrames,
+
+        <Folder name="ZoomBlurTransition">
+          {renderDurationVariantCompositions({
+            id: "ZoomBlurTransition",
+            Template: ZoomBlurTransitionTemplate,
+            schema: zoomBlurTransitionSchema,
+            props: { ...defaultZoomBlurTransitionProps },
+            durationInFrames: minimumCompositionFrames(
+              zoomBlurTransitionAnimationDurationFrames,
+              FPS,
+            ),
           })}
         </Folder>
       </Folder>

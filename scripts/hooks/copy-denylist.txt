@@ -1,0 +1,75 @@
+# Names that must never appear in committed sample copy (case-insensitive,
+# whole words). One per line; "#" starts a comment. Add names, never remove
+# them to make a commit pass: change the copy instead.
+# Studios, franchises, and media companies
+Disney
+Pixar
+Marvel
+Avengers
+Star Wars
+Jedi
+Lucasfilm
+Warner Bros
+DC Comics
+Batman
+Superman
+Harry Potter
+Hogwarts
+Netflix
+HBO
+Ghibli
+Totoro
+Pokemon
+Pokémon
+Pikachu
+Nintendo
+Zelda
+Sega
+Sonic the Hedgehog
+Square Enix
+Final Fantasy
+Capcom
+Street Fighter
+Bandai
+Gundam
+Evangelion
+Dragon Ball
+One Piece
+Naruto
+Sailor Moon
+Doraemon
+Demon Slayer
+Attack on Titan
+Jujutsu Kaisen
+Sanrio
+Hello Kitty
+Minecraft
+Fortnite
+Lord of the Rings
+Game of Thrones
+James Bond
+Terminator
+Blade Runner
+Cyberpunk 2077
+# Consumer brands and platforms
+iPhone
+Google
+YouTube
+Instagram
+TikTok
+Twitter
+Facebook
+Microsoft
+Sony
+PlayStation
+Xbox
+Nike
+Adidas
+Coca-Cola
+Pepsi
+McDonald's
+Starbucks
+Toyota
+Honda
+Tesla
+Spotify

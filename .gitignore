@@ -9,3 +9,4 @@ config/local/*.local.json
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+.claude/settings.local.json

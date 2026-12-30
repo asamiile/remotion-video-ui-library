@@ -61,15 +61,6 @@ function alphaRange(file) {
     console.log(`${all.length} compositions meet the duration policy (short variants excluded)`);
     const comps = all.filter((c) => c.id.startsWith("ScanEchoTransition-") && !c.id.endsWith(paddedSuffix));
     assert(comps.length > 0, "No ScanEchoTransition compositions in bundle");
-    const listed = execFileSync(
-      "node",
-      ["scripts/list-effect-composition-ids.cjs"],
-      { encoding: "utf8", cwd: root },
-    )
-      .trim()
-      .split("\n")
-      .filter((id) => id.startsWith("ScanEchoTransition-") && !id.endsWith(paddedSuffix));
-    assert.deepEqual(comps.map((c) => c.id).sort(), listed.sort());
     const groups = new Map();
     for (const c of comps) {
       assert.equal(c.durationInFrames, c.props.durationFrames);

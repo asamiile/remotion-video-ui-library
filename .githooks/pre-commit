@@ -1,0 +1,3 @@
+#!/bin/sh
+# Repository commit checks; see .agents/rules/hooks.md.
+exec node "$(git rev-parse --show-toplevel)/scripts/hooks/pre-commit.cjs"

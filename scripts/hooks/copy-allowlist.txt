@@ -1,0 +1,3 @@
+# Exact sample-copy strings that a deterministic check flags by mistake, each
+# with a "#" comment saying why it is generic. Only the user adds entries here;
+# agents must not (see .agents/rules/hooks.md).

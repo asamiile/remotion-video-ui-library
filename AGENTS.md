@@ -7,18 +7,17 @@ This file is the agent-neutral source of truth for GitHub Copilot, OpenAI Codex,
 - Read these first:
 	- [.agents/rules/repository.md](.agents/rules/repository.md) - repository structure, file layout, and core conventions
 	- [.agents/rules/composition-schema-unification.md](.agents/rules/composition-schema-unification.md) - standard .schema.ts file structure (schema + defaults + types unified in one file)
-	- [.agents/rules/composition-update-runbook.md](.agents/rules/composition-update-runbook.md) - how to add or update compositions and render coverage
+	- [.agents/rules/composition-update-runbook.md](.agents/rules/composition-update-runbook.md) - how to add or update compositions, and the checks to run
 	- [.agents/rules/rendering.md](.agents/rules/rendering.md) - rendering duration, formats, output layout, and verification rules
-	- [.agents/rules/config-local-layout.md](.agents/rules/config-local-layout.md) - how `config/local` is wired and what belongs in `*.example.json` vs `*.local.json`
-	- [.agents/rules/composition-text-local.md](.agents/rules/composition-text-local.md) - read-only policy for personal `composition-text.local.json` and the few exceptions
-	- [.agents/rules/agent-tool-usage.md](.agents/rules/agent-tool-usage.md) - token-efficient Read/Edit usage guidance for AI agents
-	- [.agents/design/README.md](.agents/design/README.md) - design pattern specs (gradient, marble, halftone, infographics, grunge): approved looks, palettes, color roles, what to avoid; read the matching file before building or restyling that look
+	- [.agents/rules/config-local.md](.agents/rules/config-local.md) - sample copy vs personal copy (`config/local/*.local.json` is the user's, read-only for agents) and how copy reaches the bundle
+	- [.agents/rules/hooks.md](.agents/rules/hooks.md) - what the git and Claude Code hooks enforce, and that agents must not weaken them
+	- [.agents/design/README.md](.agents/design/README.md) - index of design pattern specs (approved looks, palettes, color roles, what to avoid); read the matching file before building or restyling that look
 	- [.loop/policies/remotion-composition.md](.loop/policies/remotion-composition.md) - autonomous-loop boundaries and human approval gates
 
 ## Language
 
 - Write all repository content in English: code, comments, docs, rules, skills, templates, commit messages, and PR descriptions. Do not add Japanese text.
-- Exception: sample copy that exists to test Japanese typesetting (`*Jp` / `jp*` entries and ruby patterns in `config/local/composition-text.example.json`) stays in Japanese. See [.agents/rules/repository.md](.agents/rules/repository.md#development-notes).
+- Exception: Japanese is allowed inside string literals that are on-screen sample copy for testing Japanese typesetting: `*Jp` / `jp*` pattern entries and ruby patterns, in `src/**/*.schema.ts` and `config/local/composition-text.example.json`, and character pools in templates (e.g. glyphs for glitch effects). Comments, identifiers, docs, scripts, and rules stay English; `git commit` rejects Japanese there (see [hooks.md](.agents/rules/hooks.md)).
 - Replying to the user in chat may follow the user's language; this rule covers files in the repository.
 
 ## Overview

@@ -3,17 +3,35 @@ import { Composition, Folder } from "remotion";
 import { LoadingIconTemplate } from "./Loading/LoadingIcon/LoadingIconTemplate";
 import { loadingIconSchema } from "./Loading/LoadingIcon/loading-icon.schema";
 import { DotsLoaderTemplate } from "./Loading/DotsLoader/DotsLoaderTemplate";
-import { dotsLoaderDurationFrames, dotsLoaderSchema } from "./Loading/DotsLoader/dots-loader.schema";
+import {
+  dotsLoaderDurationFrames,
+  dotsLoaderSchema,
+} from "./Loading/DotsLoader/dots-loader.schema";
 import { ProgressBarTemplate } from "./Loading/ProgressBar/ProgressBarTemplate";
-import { progressBarDurationFrames, progressBarSchema } from "./Loading/ProgressBar/progress-bar.schema";
+import {
+  progressBarDurationFrames,
+  progressBarSchema,
+} from "./Loading/ProgressBar/progress-bar.schema";
 import { PulseCircleTemplate } from "./Loading/PulseCircle/PulseCircleTemplate";
-import { pulseCircleDurationFrames, pulseCircleSchema } from "./Loading/PulseCircle/pulse-circle.schema";
+import {
+  pulseCircleDurationFrames,
+  pulseCircleSchema,
+} from "./Loading/PulseCircle/pulse-circle.schema";
 import { SkeletonScreenTemplate } from "./Loading/SkeletonScreen/SkeletonScreenTemplate";
-import { skeletonScreenDurationFrames, skeletonScreenSchema } from "./Loading/SkeletonScreen/skeleton-screen.schema";
+import {
+  skeletonScreenDurationFrames,
+  skeletonScreenSchema,
+} from "./Loading/SkeletonScreen/skeleton-screen.schema";
 import { RadialSpinnerTemplate } from "./Loading/RadialSpinner/RadialSpinnerTemplate";
-import { radialSpinnerDurationFrames, radialSpinnerSchema } from "./Loading/RadialSpinner/radial-spinner.schema";
+import {
+  radialSpinnerDurationFrames,
+  radialSpinnerSchema,
+} from "./Loading/RadialSpinner/radial-spinner.schema";
 import { RadialGlowSpinnerTemplate } from "./Loading/RadialGlowSpinner/RadialGlowSpinnerTemplate";
-import { radialGlowSpinnerDurationFrames, radialGlowSpinnerSchema } from "./Loading/RadialGlowSpinner/radial-glow-spinner.schema";
+import {
+  radialGlowSpinnerDurationFrames,
+  radialGlowSpinnerSchema,
+} from "./Loading/RadialGlowSpinner/radial-glow-spinner.schema";
 import { MiniMapTemplate } from "./Map/Map/MiniMapTemplate";
 import { miniMapSchema } from "./Map/Map/mini-map.schema";
 import { defaultMiniMapProps } from "./Map/Map/mini-map.schema";
@@ -26,7 +44,10 @@ import {
 import { IntroTemplate } from "./Intro/Intro/IntroTemplate";
 import { introSchema } from "./Intro/Intro/intro.schema";
 import { PlaceholderImage } from "./Placeholder/PlaceholderImage/PlaceholderImage";
-import { renderPatternFamily, withCanvasPreview } from "./helpers/composition-helpers";
+import {
+  renderComposition,
+  renderPatternFamily,
+} from "./helpers/composition-helpers";
 import {
   mergedLoadingIconPatterns,
   mergedDotsLoaderPatterns,
@@ -37,15 +58,45 @@ import {
   mergedRadialGlowSpinnerPatterns,
   mergedDefaultIntroProps,
 } from "./composition/composition-merged-other";
-import {
-  mergedMapLocationPoints,
-} from "./composition/composition-merged-text";
+import { mergedMapLocationPoints } from "./composition/composition-merged-text";
 
 const FPS = 30;
 
 export function OtherFolder() {
   return (
     <>
+      <Folder name="Audio">
+        <Folder name="AudioSpectrum">
+          <Folder name="Presets">
+            {Object.entries(audioSpectrumPatterns).map(([patternName, props]) =>
+              renderComposition({
+                id: `AudioSpectrum-${patternName}`,
+                Template: AudioSpectrumTemplate,
+                schema: audioSpectrumSchema,
+                props: {
+                  ...defaultAudioSpectrumProps,
+                  ...props,
+                },
+                durationInFrames: 1800,
+              }),
+            )}
+          </Folder>
+        </Folder>
+      </Folder>
+
+      <Folder name="Intro">
+        <Composition
+          id="Intro"
+          component={IntroTemplate}
+          width={1920}
+          height={1080}
+          fps={FPS}
+          durationInFrames={minimumCompositionFrames(3600, FPS)}
+          schema={introSchema}
+          defaultProps={mergedDefaultIntroProps}
+        />
+      </Folder>
+
       <Folder name="Loading">
         {renderPatternFamily({
           patterns: mergedLoadingIconPatterns,
@@ -85,13 +136,13 @@ export function OtherFolder() {
           })}
         </Folder>
 
-        <Folder name="SkeletonScreen">
+        <Folder name="RadialGlowSpinner">
           {renderPatternFamily({
-            patterns: mergedSkeletonScreenPatterns,
-            idPrefix: "SkeletonScreen-",
-            Template: SkeletonScreenTemplate,
-            schema: skeletonScreenSchema,
-            durationInFrames: skeletonScreenDurationFrames,
+            patterns: mergedRadialGlowSpinnerPatterns,
+            idPrefix: "RadialGlowSpinner-",
+            Template: RadialGlowSpinnerTemplate,
+            schema: radialGlowSpinnerSchema,
+            durationInFrames: radialGlowSpinnerDurationFrames,
           })}
         </Folder>
 
@@ -105,76 +156,30 @@ export function OtherFolder() {
           })}
         </Folder>
 
-        <Folder name="RadialGlowSpinner">
+        <Folder name="SkeletonScreen">
           {renderPatternFamily({
-            patterns: mergedRadialGlowSpinnerPatterns,
-            idPrefix: "RadialGlowSpinner-",
-            Template: RadialGlowSpinnerTemplate,
-            schema: radialGlowSpinnerSchema,
-            durationInFrames: radialGlowSpinnerDurationFrames,
+            patterns: mergedSkeletonScreenPatterns,
+            idPrefix: "SkeletonScreen-",
+            Template: SkeletonScreenTemplate,
+            schema: skeletonScreenSchema,
+            durationInFrames: skeletonScreenDurationFrames,
           })}
         </Folder>
       </Folder>
 
       <Folder name="Map">
-        {mergedMapLocationPoints.map((locationPoint) => (
-          <Composition
-            key={locationPoint.id}
-            id={`MiniMap-${locationPoint.id}`}
-            component={withCanvasPreview(
-              `MiniMap-${locationPoint.id}`,
-              MiniMapTemplate,
-            )}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(1800, FPS)}
-            schema={miniMapSchema}
-            defaultProps={{
+        {mergedMapLocationPoints.map((locationPoint) =>
+          renderComposition({
+            id: `MiniMap-${locationPoint.id}`,
+            Template: MiniMapTemplate,
+            schema: miniMapSchema,
+            props: {
               ...defaultMiniMapProps,
               mapLocationId: locationPoint.id,
-            }}
-          />
-        ))}
-      </Folder>
-
-      <Folder name="Audio">
-        <Folder name="AudioSpectrum">
-          <Folder name="Presets">
-            {Object.entries(audioSpectrumPatterns).map(([patternName, props]) => (
-              <Composition
-                key={`AudioSpectrum-${patternName}`}
-                id={`AudioSpectrum-${patternName}`}
-                component={withCanvasPreview(
-                  `AudioSpectrum-${patternName}`,
-                  AudioSpectrumTemplate,
-                )}
-                width={1920}
-                height={1080}
-                fps={FPS}
-                durationInFrames={minimumCompositionFrames(1800, FPS)}
-                schema={audioSpectrumSchema}
-                defaultProps={{
-                  ...defaultAudioSpectrumProps,
-                  ...props,
-                }}
-              />
-            ))}
-          </Folder>
-        </Folder>
-      </Folder>
-
-      <Folder name="Intro">
-        <Composition
-          id="Intro"
-          component={IntroTemplate}
-          width={1920}
-          height={1080}
-          fps={FPS}
-          durationInFrames={minimumCompositionFrames(3600, FPS)}
-          schema={introSchema}
-          defaultProps={mergedDefaultIntroProps}
-        />
+            },
+            durationInFrames: 1800,
+          }),
+        )}
       </Folder>
 
       <Folder name="Placeholder">
@@ -187,7 +192,6 @@ export function OtherFolder() {
           durationInFrames={minimumCompositionFrames(1, FPS)}
         />
       </Folder>
-
     </>
   );
 }

@@ -3,14 +3,16 @@ const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
-const { createRequire } = require("node:module");
-const renderer = createRequire(require.resolve("@remotion/cli"))(
-  "@remotion/renderer",
-);
 const drive = require("./lib/drive-upload.cjs");
 const {
+  renderer,
   paddedSuffix,
-} = require("../src/composition/duration-variant-config.json");
+  ensureBundle,
+  openBrowser,
+  loadCompositions,
+  contentFrame,
+  needsOwnBrowser,
+} = require("./lib/runtime-compositions.cjs");
 const { root, outDir } = require("./lib/output-dir.cjs");
 const format = process.argv[2] || "mp4";
 const planOnly = process.argv.includes("--plan");
@@ -28,6 +30,35 @@ const onlyIds = idsFile
         .filter(Boolean),
     )
   : null;
+// --select <spec>: comma-separated patterns, each a Studio folder prefix
+// ("folder:Effect/Transition") or an ID glob ("NeonText-*"); "!" excludes.
+// Patterns match the base ID, so `-5s` variants follow their base.
+const selectFlag = process.argv.indexOf("--select");
+const selectSpec = selectFlag > 0 ? process.argv[selectFlag + 1] : null;
+const select = selectSpec ? parseSelect(selectSpec) : null;
+// Selected/listed renders skip an MP4 that already exists locally or on Drive
+// (the full-library run re-renders instead). --force re-renders it anyway.
+const skipExisting = (select || onlyIds) && !process.argv.includes("--force");
+function parseSelect(spec) {
+  const toTest = (pattern) => {
+    if (pattern.startsWith("folder:")) {
+      const prefix = pattern.slice("folder:".length);
+      return (id, folder) => folder === prefix || folder.startsWith(prefix + "/");
+    }
+    const re = new RegExp(
+      "^" + pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$",
+    );
+    return (id) => re.test(id);
+  };
+  const parts = spec.split(",").map((s) => s.trim()).filter(Boolean);
+  const include = parts.filter((p) => !p.startsWith("!")).map(toTest);
+  const exclude = parts.filter((p) => p.startsWith("!")).map((p) => toTest(p.slice(1)));
+  assert(include.length, `--select needs at least one pattern: ${spec}`);
+  return (id, folder) => {
+    const base = id.endsWith(paddedSuffix) ? id.slice(0, -paddedSuffix.length) : id;
+    return include.some((t) => t(base, folder)) && !exclude.some((t) => t(base, folder));
+  };
+}
 const alphaFormat = format === "alpha";
 if (overlaysOnly) assert(alphaFormat, "Use --alpha with overlays");
 assert(["mp4", "alpha", "png"].includes(format));
@@ -96,47 +127,14 @@ function verify(file, c) {
   }
   return fs.statSync(file).size;
 }
-function contentFrame(c) {
-  const p = c.props,
-    id = c.id.endsWith(paddedSuffix)
-      ? c.id.slice(0, -paddedSuffix.length)
-      : c.id;
-  if (id.startsWith("BloomFlashTransition-"))
-    return Math.max(1, Math.floor(p.peakFrame - p.flashFrames * 0.5));
-  if (id === "RackFocusBokehTransition") return Math.floor(p.rampFrames);
-  const active =
-    id.startsWith("ScanEchoTransition-") ||
-    id.startsWith("DistressTransition-") ||
-    (p.effectType && id.endsWith("Transition"))
-      ? p.durationFrames
-      : id.startsWith("HologramFragmentTransition-")
-        ? 90
-        : id === "ZoomBlurTransition"
-          ? 22
-          : id.startsWith("VolumetricSmokeTransition-")
-            ? 54
-            : id.startsWith("InkBleedTransition-")
-              ? 60
-              : id.startsWith("SuminagashiTransition-")
-                ? 72
-                : id.startsWith("CodecCorruptTransition-")
-                  ? 48
-                  : id.startsWith("CrtPowerOffTransition-")
-                    ? 36
-                    : id.startsWith("PixelSortTransition-") ||
-                        id.startsWith("DryBrushTransition-") ||
-                        id.startsWith("TornPaperTransition-") ||
-                        id.startsWith("GrungeTransition-") ||
-                        id.startsWith("WaterRippleTransition-")
-                      ? 60
-                      : null;
-  if (active)
-    return (
-      Math.floor(c.durationInFrames / 2) -
-      Math.floor(active / 2) +
-      Math.floor(active * 0.28)
-    );
-  return Math.floor(c.durationInFrames * 0.4);
+// A PNG sequence must hold exactly one frame per composition frame.
+function verifyPngSequence(dir, c) {
+  const frames = fs.readdirSync(dir).filter((f) => f.endsWith(".png"));
+  assert.equal(frames.length, c.durationInFrames, `${c.id}: frame count`);
+  return frames.reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
+}
+function verifyOutput(file, c) {
+  return format === "png" ? verifyPngSequence(file, c) : verify(file, c);
 }
 async function inspectAlpha(c, browser) {
   const previewDir = path.join(run, "alpha-previews");
@@ -149,12 +147,8 @@ async function inspectAlpha(c, browser) {
   let visible = false;
   for (const frame of [...new Set(samples)]) {
     const output = path.join(previewDir, `${c.id}-${frame}.png`);
-    const isMap = c.id.startsWith("MiniMap-");
-    const previewBrowser = isMap
-      ? await renderer.openBrowser("chrome", {
-          chromiumOptions: { gl: "angle" },
-        })
-      : browser;
+    const isMap = needsOwnBrowser(c);
+    const previewBrowser = isMap ? await openBrowser() : browser;
     try {
       await renderer.renderStill({
         serveUrl,
@@ -202,61 +196,13 @@ async function inspectAlpha(c, browser) {
 }
 (async () => {
   save();
-  if (!fs.existsSync(path.join(serveUrl, "index.html"))) {
-    execFileSync(
-      "npx",
-      ["remotion", "bundle", "src/export-index.ts", "--out-dir=" + serveUrl],
-      { cwd: root, stdio: "inherit" },
-    );
-  }
-  // GL must be selected when launching the shared browser, not per render.
-  const browser = await renderer.openBrowser("chrome", {
-    chromiumOptions: { gl: "angle" },
-  });
-  let folders = null;
-  let finishFolders;
-  const folderPromise = new Promise((resolve) => {
-    finishFolders = resolve;
-  });
-  const original = browser.newPage.bind(browser);
-  browser.newPage = async (options) => {
-    const page = await original(options);
-    const close = page.close.bind(page);
-    page.close = async (...args) => {
-      if (!folders) {
-        try {
-          const value = await page.evaluate(() => window.getExportFolders?.());
-          if (value?.length) {
-            folders = value;
-            finishFolders(value);
-          }
-        } catch {
-          /* Metadata errors are reported by getCompositions. */
-        }
-      }
-      return close(...args);
-    };
-    return page;
-  };
+  ensureBundle(serveUrl);
+  const browser = await openBrowser();
   try {
-    const allComps = await renderer.getCompositions(serveUrl, {
-      puppeteerInstance: browser,
-      logLevel: "error",
-      onBrowserLog: () => {},
-    });
-    if (!folders)
-      await Promise.race([
-        folderPromise,
-        new Promise((_, reject) => {
-          const timer = setTimeout(
-            () => reject(Error("No runtime folder manifest")),
-            30000,
-          );
-          timer.unref();
-        }),
-      ]);
-    assert(folders?.length, "No runtime folder manifest");
-    const byId = new Map(folders.map((x) => [x.id, x.folder]));
+    const { comps: allComps, folderById: byId } = await loadCompositions(
+      serveUrl,
+      browser,
+    );
     const comps = overlaysOnly
       ? allComps.filter(
           (c) =>
@@ -266,7 +212,10 @@ async function inspectAlpha(c, browser) {
         )
       : onlyIds
         ? allComps.filter((c) => onlyIds.has(c.id))
-        : allComps;
+        : select
+          ? allComps.filter((c) => select(c.id, byId.get(c.id) ?? ""))
+          : allComps;
+    assert(comps.length > 0, `Nothing selected${selectSpec ? `: ${selectSpec}` : ""}`);
     if (onlyIds) {
       const found = new Set(comps.map((c) => c.id));
       const missing = [...onlyIds].filter((id) => !found.has(id));
@@ -314,7 +263,8 @@ async function inspectAlpha(c, browser) {
       !fs.existsSync(archiveMarker) &&
       format === "mp4" &&
       !overlaysOnly &&
-      !onlyIds
+      !onlyIds &&
+      !select
     ) {
       const archive = path.join(run, "previous-library");
       fs.mkdirSync(archive, { recursive: true });
@@ -373,6 +323,17 @@ async function inspectAlpha(c, browser) {
         continue;
       }
       if (
+        skipExisting &&
+        format === "mp4" &&
+        !completed[c.id] &&
+        drive.outputExists(m.file, remoteFiles)
+      ) {
+        log(`SKIPPED ${c.id}: already exists (pass --force to re-render)`);
+        state.skipped.push({ id: c.id, reason: "Already exists" });
+        save();
+        continue;
+      }
+      if (
         completed[c.id] &&
         !fs.existsSync(m.file) &&
         drive.outputExists(m.file, remoteFiles)
@@ -384,7 +345,7 @@ async function inspectAlpha(c, browser) {
       }
       if (completed[c.id] && fs.existsSync(m.file)) {
         try {
-          verify(m.file, c);
+          verifyOutput(m.file, c);
           state.completed.push(c.id);
           save();
           continue;
@@ -427,55 +388,62 @@ async function inspectAlpha(c, browser) {
           fs.mkdirSync(path.dirname(backup), { recursive: true });
           if (!fs.existsSync(backup)) fs.renameSync(m.file, backup);
         }
-        if (format === "png")
-          throw Error(
-            "Use --png-sequence with specific IDs; full-library batch expects video output",
-          );
-        const temp = m.file.replace(/\.(mp4|mov)$/, ".partial.$1");
+        const temp =
+          format === "png"
+            ? m.file + ".partial"
+            : m.file.replace(/\.(mp4|mov)$/, ".partial.$1");
         let lastSave = 0;
-        const isMap = c.id.startsWith("MiniMap-");
-        const renderBrowser = isMap
-          ? await renderer.openBrowser("chrome", {
-              chromiumOptions: { gl: "angle" },
-            })
-          : browser;
+        const progress = (value) => {
+          if (Date.now() - lastSave > 5000) {
+            state.active.progress = value;
+            save();
+            lastSave = Date.now();
+          }
+        };
+        const isMap = needsOwnBrowser(c);
+        const renderBrowser = isMap ? await openBrowser() : browser;
+        const common = {
+          serveUrl,
+          composition: c,
+          puppeteerInstance: renderBrowser,
+          ...(isMap ? { timeoutInMilliseconds: 120000 } : {}),
+          concurrency: isMap ? 1 : 4,
+          logLevel: "error",
+          onBrowserLog: () => {},
+        };
         try {
-          await renderer.renderMedia({
-            serveUrl,
-            composition: c,
-            outputLocation: temp,
-            puppeteerInstance: renderBrowser,
-            codec: format === "mp4" ? "h264" : "prores",
-            pixelFormat: format === "mp4" ? "yuv420p" : "yuva444p10le",
-            ...(format === "mp4"
-              ? {}
-              : {
-                  proResProfile: "4444",
-                  muted: true,
-                }),
-            ...(c.id.startsWith("MiniMap-")
-              ? {
-                  timeoutInMilliseconds: 120000,
-                }
-              : {}),
-            ...(c.id.startsWith("AudioSpectrum-") ? { muted: true } : {}),
-            imageFormat: alphaFormat ? "png" : "jpeg",
-            concurrency: isMap ? 1 : 4,
-            overwrite: true,
-            logLevel: "error",
-            onBrowserLog: () => {},
-            onProgress: (p) => {
-              if (Date.now() - lastSave > 5000) {
-                state.active.progress = p.progress;
-                save();
-                lastSave = Date.now();
-              }
-            },
-          });
+          if (format === "png") {
+            fs.rmSync(temp, { recursive: true, force: true });
+            await renderer.renderFrames({
+              ...common,
+              inputProps: c.props,
+              outputDir: temp,
+              imageFormat: "png",
+              onStart: () => {},
+              onFrameUpdate: (n) => progress(n / c.durationInFrames),
+            });
+          } else {
+            await renderer.renderMedia({
+              ...common,
+              outputLocation: temp,
+              codec: format === "mp4" ? "h264" : "prores",
+              pixelFormat: format === "mp4" ? "yuv420p" : "yuva444p10le",
+              ...(format === "mp4"
+                ? {}
+                : {
+                    proResProfile: "4444",
+                    muted: true,
+                  }),
+              ...(c.id.startsWith("AudioSpectrum-") ? { muted: true } : {}),
+              imageFormat: alphaFormat ? "png" : "jpeg",
+              overwrite: true,
+              onProgress: (p) => progress(p.progress),
+            });
+          }
         } finally {
           if (isMap) await renderBrowser.close({ silent: true });
         }
-        const bytes = verify(temp, c);
+        const bytes = verifyOutput(temp, c);
         fs.renameSync(temp, m.file);
         toUpload.push(m.file);
         completed[c.id] = { bytes, finished: new Date().toISOString() };
@@ -503,6 +471,8 @@ async function inspectAlpha(c, browser) {
     if (state.failed.length) process.exitCode = 1;
   } finally {
     await browser.close({ silent: true });
+    // A plan-only run keeps its manifest but not the 30+ MB bundle.
+    if (planOnly) fs.rmSync(serveUrl, { recursive: true, force: true });
   }
 })().catch((error) => {
   state.status = "failed";

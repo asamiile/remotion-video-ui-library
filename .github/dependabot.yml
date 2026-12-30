@@ -1,0 +1,15 @@
+# Version updates for GitHub Actions only. npm packages are upgraded by hand
+# (`pnpm run upgrade` and the remotion-upgrade skill) because all @remotion/*
+# packages must move to the same version together.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

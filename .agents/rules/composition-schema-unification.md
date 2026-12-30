@@ -5,11 +5,11 @@ alwaysApply: true
 
 # Composition Schema Unification
 
-All Remotion compositions in this repository follow a unified file structure. Each component's configuration lives in a single `.schema.ts` file combining schema definition, type exports, duration constant, and default properties — eliminating the need for separate `*-config.ts` and `*-schema.ts` files.
+Each component keeps its schema, types, duration constant, default props, and patterns in one `.schema.ts` file.
 
 ## Standard structure for each component
 
-File: `src/<Folder>/<ComponentName>/<component-name>.schema.ts`
+File: `src/<Category>/<Feature>/<component-name>.schema.ts`
 
 ```typescript
 import { z } from "zod";
@@ -51,47 +51,23 @@ export const codeStreamPatterns = {
 
 ## Key rules
 
-- **File naming:** Use `component-name.schema.ts` (kebab-case with single middle dot before `.schema`), not `component-name-schema.ts` or `component-name-config.ts`.
-  - ✅ `led-text.schema.ts`
-  - ❌ `led-text-schema.ts` / `led-text-config.ts`
-  - ✅ `code-stream.schema.ts`
+- **File name:** `<component-name>.schema.ts` (kebab-case). Do not use `-schema.ts` / `-config.ts` names.
+- **Patterns:** every schema file exports a `*Patterns` object. A single-variant component exports `{ default: defaultComponentProps }`; a multi-variant one lists every variant as a key.
+- **Duration:** export it as an integer `*DurationFrames` constant, not inside the schema. Registration and scripts look for this name.
+- **Default props:** declare them `as const`, with the same field names and order as the zod schema.
+- Don't add re-export shims for old file paths.
 
-- **Patterns export:** Every schema file exports a `*Patterns` object. For single-variant components, export `{ default: defaultComponentProps }`. For multi-variant components, list all variants as keys.
+## Wiring into the merged pattern files
 
-- **Duration:** Store duration as an integer constant (`*DurationFrames`), not baked into the schema. Remotion and render.sh scripts depend on this consistent naming.
-
-- **Default props:** Must be `as const` to preserve type narrowness. Keep field order and names exactly aligned with the Zod schema.
-
-- **No deprecation shims:** Old split files (*-config.ts / *-schema.ts) are deleted during unification. Deletion is safe because:
-  1. Schema and config are only consumed by composition-merged.ts and scripts (all updated).
-  2. Composition IDs in Root.tsx are stable (enum generated from Patterns keys, not from file paths).
-  3. No other code imports from old file paths.
-
-## Integration with composition-merged.ts
-
-After unification:
-
-1. **Update** `scripts/generate-composition-merged.cjs` families array to reference the new `.schema.ts` file:
+1. Add the family to the `families` array in `scripts/generate-composition-merged.cjs`, with the path relative to `src/` and without `.ts`:
    ```js
-   { type: "pattern", file: "Text/ComponentName/ComponentName/component-name.schema", export: "componentNamePatterns" }
+   { type: "pattern", file: "Text/ComponentName/component-name.schema", export: "componentNamePatterns", category: "text" }
    ```
-   (Note: omit the `.ts` extension; the script appends it).
-
-2. **Regenerate:**
-   ```bash
-   npm run generate:merged-composition
-   ```
-
-3. **Verify:** Check that `src/composition/composition-merged.ts` imports and exports the Patterns correctly.
-
-## History
-
-- **Phase 1** (2026-07-27): Unified 5 components (CodeStream, DottedLineMarkerText, TornNoteCaption, StackedRevealText, TypewriterText).
-- **Phase 2-4** (2026-07-29): Unified remaining 30+ components (Text, UI, Background, Effect, Loading, Audio, Map, Intro, Logo, Motion).
-- **All files** now follow standard `.schema.ts` naming and structure. Old split files deleted.
+   If the local override key differs from the export name, also pass `localName`.
+2. Run `npm run generate:merged-composition`.
+3. Check that `src/composition/composition-merged-<category>.ts` exports `merged<ComponentName>Patterns`.
 
 ## Related
 
-- [.agents/rules/composition-update-runbook.md](./composition-update-runbook.md) — adding patterns to an existing family.
-- [.agents/rules/config-local-layout.md](./config-local-layout.md) — local overrides via `composition-text.local.json`.
-- `scripts/generate-composition-merged.cjs` — auto-generates exports for composition-merged.ts.
+- [composition-update-runbook.md](./composition-update-runbook.md): the full add-a-family procedure.
+- [config-local.md](./config-local.md): sample copy vs local copy.
