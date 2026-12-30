@@ -97,6 +97,7 @@ Run `npm run hooks:install` once per clone. After that:
 - **Every commit** rejects secrets (`.env`, local copy files, tokens), Japanese outside sample copy, and sample copy that names real people, brands, or works or reproduces existing text. New copy strings are reviewed by `claude -p`, so the Claude CLI must be signed in.
 - **Claude Code** cannot read `.env` or the rclone config, cannot bypass the commit checks, and asks before it renders, changes Drive, or edits your local files, tests, or hooks.
 - **When Claude finishes** a turn that changed code, `tsc`, `check:layout`, and `npm test` must pass.
+- **Every pull request** (not from forks) is reviewed by Claude in GitHub Actions ([claude-review.yml](.github/workflows/claude-review.yml)). It uses the `CLAUDE_CODE_OAUTH_TOKEN` secret from `claude setup-token`, so reviews count against the Claude plan, not API billing.
 
 Details: [.agents/rules/hooks.md](.agents/rules/hooks.md).
 
