@@ -1,4 +1,4 @@
-# Claude reviews every pull request opened from this repository (not from forks).
+# Claude reviews every pull request opened from this repository (not from forks or Dependabot).
 # Authenticates with the owner's Claude subscription (secret CLAUDE_CODE_OAUTH_TOKEN,
 # created with `claude setup-token`), so reviews count against the plan's usage,
 # not API billing. Runner minutes are billed by GitHub separately.
@@ -14,7 +14,8 @@ concurrency:
 
 jobs:
   review:
-    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    # Skip drafts, forks, and Dependabot (neither gets the CLAUDE_CODE_OAUTH_TOKEN secret).
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
