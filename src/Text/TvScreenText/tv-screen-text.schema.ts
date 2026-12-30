@@ -1,7 +1,6 @@
 import { zColor } from "@remotion/zod-types";
 import { z } from "zod";
 import { JETBRAINS_MONO_FONT_FAMILY } from "../../helpers/font-jetbrains-mono";
-import { LINE_SEED_JP_FONT_FAMILY } from "../../helpers/font-line-seed-jp";
 import { SPACE_GROTESK_FONT_FAMILY } from "../../helpers/font-space-grotesk";
 
 export const TV_SCREEN_STYLES = ["crt", "vhs", "digital", "mono"] as const;
@@ -69,17 +68,6 @@ export const tvScreenTextPatterns = {
     subText: "CHANNEL 7",
     textColor: "#eaf3ff",
     screenColor: "#0b1622",
-  },
-  /** Japanese sample */
-  crtJp: {
-    ...base,
-    style: "crt" as const,
-    text: "放送開始",
-    subText: "チャンネル 7",
-    fontFamily: LINE_SEED_JP_FONT_FAMILY,
-    textColor: "#eaf3ff",
-    screenColor: "#0b1622",
-    randomSeed: 12,
   },
   /** Tape playback, warm white on a faded blue */
   vhs: {

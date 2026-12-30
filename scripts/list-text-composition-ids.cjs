@@ -208,6 +208,21 @@ const families = [
     file: "src/Text/KineticType/kinetic-type.schema.ts",
     exportName: "kineticTypePatterns",
   },
+  {
+    idPrefix: "DotMatrixSubtitle",
+    file: "src/Text/DotMatrixSubtitle/dot-matrix-subtitle.schema.ts",
+    exportName: "dotMatrixSubtitlePatterns",
+  },
+  {
+    idPrefix: "HeadlineCounter",
+    file: "src/Text/HeadlineCounter/headline-counter.schema.ts",
+    exportName: "headlineCounterPatterns",
+  },
+  {
+    idPrefix: "WordSwapCard",
+    file: "src/Text/WordSwapCard/word-swap-card.schema.ts",
+    exportName: "wordSwapCardPatterns",
+  },
 ];
 
 for (const fam of families) {

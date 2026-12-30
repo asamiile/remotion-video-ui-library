@@ -123,6 +123,12 @@ import { TvScreenTextTemplate } from "./Text/TvScreenText/TvScreenTextTemplate";
 import { tvScreenTextDurationFrames, tvScreenTextSchema } from "./Text/TvScreenText/tv-screen-text.schema";
 import { KineticTypeTemplate } from "./Text/KineticType/KineticTypeTemplate";
 import { kineticTypeDurationFrames, kineticTypeSchema } from "./Text/KineticType/kinetic-type.schema";
+import { DotMatrixSubtitleTemplate } from "./Text/DotMatrixSubtitle/DotMatrixSubtitleTemplate";
+import { dotMatrixSubtitleDurationFrames, dotMatrixSubtitleSchema } from "./Text/DotMatrixSubtitle/dot-matrix-subtitle.schema";
+import { HeadlineCounterTemplate } from "./Text/HeadlineCounter/HeadlineCounterTemplate";
+import { headlineCounterDurationFrames, headlineCounterSchema } from "./Text/HeadlineCounter/headline-counter.schema";
+import { WordSwapCardTemplate } from "./Text/WordSwapCard/WordSwapCardTemplate";
+import { wordSwapCardDurationFrames, wordSwapCardSchema } from "./Text/WordSwapCard/word-swap-card.schema";
 import {
   mergedLocationConfigs,
   mergedLedTextPatterns,
@@ -167,6 +173,9 @@ import {
   mergedTvScreenTextPatterns,
   mergedKineticTypePatterns,
   mergedFlickerTitlePatterns,
+  mergedDotMatrixSubtitlePatterns,
+  mergedHeadlineCounterPatterns,
+  mergedWordSwapCardPatterns,
 } from "./composition/composition-merged-text";
 import { renderPatternFamily, withCanvasPreview } from "./helpers/composition-helpers";
 
@@ -678,6 +687,36 @@ export function TextFolder() {
           Template: KineticTypeTemplate,
           schema: kineticTypeSchema,
           durationInFrames: kineticTypeDurationFrames,
+        })}
+      </Folder>
+
+      <Folder name="DotMatrixSubtitle">
+        {renderPatternFamily({
+          patterns: mergedDotMatrixSubtitlePatterns,
+          idPrefix: "DotMatrixSubtitle-",
+          Template: DotMatrixSubtitleTemplate,
+          schema: dotMatrixSubtitleSchema,
+          durationInFrames: dotMatrixSubtitleDurationFrames,
+        })}
+      </Folder>
+
+      <Folder name="HeadlineCounter">
+        {renderPatternFamily({
+          patterns: mergedHeadlineCounterPatterns,
+          idPrefix: "HeadlineCounter-",
+          Template: HeadlineCounterTemplate,
+          schema: headlineCounterSchema,
+          durationInFrames: headlineCounterDurationFrames,
+        })}
+      </Folder>
+
+      <Folder name="WordSwapCard">
+        {renderPatternFamily({
+          patterns: mergedWordSwapCardPatterns,
+          idPrefix: "WordSwapCard-",
+          Template: WordSwapCardTemplate,
+          schema: wordSwapCardSchema,
+          durationInFrames: wordSwapCardDurationFrames,
         })}
       </Folder>
     </Folder>

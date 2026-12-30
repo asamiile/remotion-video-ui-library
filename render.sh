@@ -282,6 +282,9 @@ resolve_output_subdir() {
     RetroTvText-*) echo "Text/RetroTvText" ;;
     TvScreenText-*) echo "Text/TvScreenText" ;;
     KineticType-*) echo "Text/KineticType" ;;
+    DotMatrixSubtitle-*) echo "Text/DotMatrixSubtitle" ;;
+    HeadlineCounter-*) echo "Text/HeadlineCounter" ;;
+    WordSwapCard-*) echo "Text/WordSwapCard" ;;
     DottedLineMarkerText-GlitchHandover) echo "Text/DottedLineMarkerText" ;;
     FlickerTitle*) echo "Text/FlickerTitle" ;;
     GlitchTransitionBridge) echo "Effect/Transition/GlitchTransitionBridge" ;;
@@ -326,6 +329,7 @@ resolve_output_subdir() {
     RadialAnalysisHUD-*) echo "UI/RadialAnalysisHUD" ;;
     SplitScreenEcho-*) echo "UI/SplitScreenEcho" ;;
     ParallaxAnalysisStack-*) echo "UI/ParallaxAnalysisStack" ;;
+    WatchlistMatrixPanel-*) echo "UI/WatchlistMatrixPanel" ;;
     ObjectDetectionOverlay-*) echo "Effect/Overlay/ObjectDetectionOverlay" ;;
     CompositionGuide-*) echo "Effect/Overlay/CompositionGuide" ;;
     FootagePass-*) echo "Effect/Stylize/FootagePass" ;;
@@ -356,6 +360,8 @@ resolve_output_subdir() {
     Background-StarfieldPlanetSilhouette-*) echo "Background/StarfieldPlanetSilhouette" ;;
     Background-SilhouetteDreamBackdrop-*) echo "Background/SilhouetteDreamBackdrop" ;;
     Background-CodeNoiseWall-*) echo "Background/CodeNoiseWall" ;;
+    Background-SegmentCounterWall-*) echo "Background/SegmentCounterWall" ;;
+    Background-SparseGlyphField-*) echo "Background/SparseGlyphField" ;;
     Background-ParticleTerrainMesh-*) echo "Background/ParticleTerrainMesh" ;;
     Background-InterlaceGlowBand-*) echo "Background/InterlaceGlowBand" ;;
     Background-WaveInterferenceLines-*) echo "Background/WaveInterferenceLines" ;;

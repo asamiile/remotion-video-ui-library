@@ -8,7 +8,7 @@ import {ThermalDroneTemplate} from "./Background/ThermalDrone/ThermalDroneTempla
 import {thermalDroneDurationFrames,thermalDronePatterns,thermalDroneSchema} from "./Background/ThermalDrone/thermal-drone.schema";
 import {PoseEstimationTemplate} from "./Background/PoseEstimation/PoseEstimationTemplate";
 import {poseEstimationDurationFrames,poseEstimationPatterns,poseEstimationSchema} from "./Background/PoseEstimation/pose-estimation.schema";
-import { mergedHalftoneDotsPatterns } from "./composition/composition-merged-background";
+import { mergedHalftoneDotsPatterns, mergedSegmentCounterWallPatterns, mergedSparseGlyphFieldPatterns } from "./composition/composition-merged-background";
 import { minimumCompositionFrames } from "./composition/composition-duration";
 import { Composition, Folder } from "remotion";
 import { AmbientBlurOrbsTemplate } from "./Background/AmbientBlurOrbs/AmbientBlurOrbsTemplate";
@@ -48,6 +48,10 @@ import { SilhouetteDreamBackdropTemplate } from "./Background/SilhouetteDreamBac
 import { silhouetteDreamBackdropSchema } from "./Background/SilhouetteDreamBackdrop/silhouette-dream-backdrop.schema";
 import { silhouetteDreamBackdropPatterns } from "./Background/SilhouetteDreamBackdrop/silhouette-dream-backdrop.schema";
 import { CodeNoiseWallTemplate } from "./Background/CodeNoiseWall/CodeNoiseWallTemplate";
+import { SparseGlyphFieldTemplate } from "./Background/SparseGlyphField/SparseGlyphFieldTemplate";
+import { sparseGlyphFieldDurationFrames, sparseGlyphFieldSchema } from "./Background/SparseGlyphField/sparse-glyph-field.schema";
+import { SegmentCounterWallTemplate } from "./Background/SegmentCounterWall/SegmentCounterWallTemplate";
+import { segmentCounterWallDurationFrames, segmentCounterWallSchema } from "./Background/SegmentCounterWall/segment-counter-wall.schema";
 import { codeNoiseWallSchema } from "./Background/CodeNoiseWall/code-noise-wall.schema";
 import { codeNoiseWallPatterns } from "./Background/CodeNoiseWall/code-noise-wall.schema";
 import { ParticleTerrainMeshTemplate } from "./Background/ParticleTerrainMesh/ParticleTerrainMeshTemplate";
@@ -284,6 +288,26 @@ export function BackgroundFolder() {
           Template: CodeNoiseWallTemplate,
           schema: codeNoiseWallSchema,
           durationInFrames: 150,
+        })}
+      </Folder>
+
+      <Folder name="SegmentCounterWall">
+        {renderPatternFamily({
+          patterns: mergedSegmentCounterWallPatterns,
+          idPrefix: "Background-SegmentCounterWall-",
+          Template: SegmentCounterWallTemplate,
+          schema: segmentCounterWallSchema,
+          durationInFrames: segmentCounterWallDurationFrames,
+        })}
+      </Folder>
+
+      <Folder name="SparseGlyphField">
+        {renderPatternFamily({
+          patterns: mergedSparseGlyphFieldPatterns,
+          idPrefix: "Background-SparseGlyphField-",
+          Template: SparseGlyphFieldTemplate,
+          schema: sparseGlyphFieldSchema,
+          durationInFrames: sparseGlyphFieldDurationFrames,
         })}
       </Folder>
 

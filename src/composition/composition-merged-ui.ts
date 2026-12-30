@@ -4,6 +4,7 @@ import { framedFootageWindowPatterns } from "../UI/FramedFootageWindow/framed-fo
 import { lowerThirdTopicLabelPatterns } from "../UI/LowerThirdTopicLabel/lower-third-topic-label.schema";
 import { circularNeonLogoFramePatterns } from "../UI/CircularNeonLogoFrame/circular-neon-logo-frame.schema";
 import { waveAnnouncementBannerPatterns } from "../UI/WaveAnnouncementBanner/wave-announcement-banner.schema";
+import { watchlistMatrixPanelPatterns } from "../UI/WatchlistMatrixPanel/watchlist-matrix-panel.schema";
 import {
   getEffectiveCompositionText,
   shallowMergePatternRecord,
@@ -39,4 +40,9 @@ export const mergedWaveAnnouncementBannerPatterns = shallowMergePatternRecord(
   waveAnnouncementBannerPatterns,
   local.waveAnnouncementBannerPatterns,
 ) as typeof waveAnnouncementBannerPatterns;
+
+export const mergedWatchlistMatrixPanelPatterns = shallowMergePatternRecord(
+  watchlistMatrixPanelPatterns,
+  local.watchlistMatrixPanelPatterns,
+) as typeof watchlistMatrixPanelPatterns;
 

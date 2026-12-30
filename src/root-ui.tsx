@@ -23,6 +23,8 @@ import { SplitScreenEchoTemplate } from "./UI/SplitScreenEcho/SplitScreenEchoTem
 import { splitScreenEchoDurationFrames, splitScreenEchoPatterns, splitScreenEchoSchema } from "./UI/SplitScreenEcho/split-screen-echo.schema";
 import {ParallaxAnalysisStackTemplate} from "./UI/ParallaxAnalysisStack/ParallaxAnalysisStackTemplate";
 import {parallaxAnalysisStackDurationFrames,parallaxAnalysisStackPatterns,parallaxAnalysisStackSchema} from "./UI/ParallaxAnalysisStack/parallax-analysis-stack.schema";
+import { WatchlistMatrixPanelTemplate } from "./UI/WatchlistMatrixPanel/WatchlistMatrixPanelTemplate";
+import { watchlistMatrixPanelDurationFrames, watchlistMatrixPanelSchema } from "./UI/WatchlistMatrixPanel/watchlist-matrix-panel.schema";
 import { renderPatternFamily } from "./helpers/composition-helpers";
 import {
   mergedBattleCalloutBannerPatterns,
@@ -31,6 +33,7 @@ import {
   mergedLowerThirdTopicLabelPatterns,
   mergedCircularNeonLogoFramePatterns,
   mergedWaveAnnouncementBannerPatterns,
+  mergedWatchlistMatrixPanelPatterns,
 } from "./composition/composition-merged-ui";
 
 export function UIFolder() {
@@ -102,6 +105,9 @@ export function UIFolder() {
         {renderPatternFamily({patterns: splitScreenEchoPatterns, idPrefix: "SplitScreenEcho-", Template: SplitScreenEchoTemplate, schema: splitScreenEchoSchema, durationInFrames: splitScreenEchoDurationFrames})}
       </Folder>
       <Folder name="ParallaxAnalysisStack">{renderPatternFamily({patterns:parallaxAnalysisStackPatterns,idPrefix:"ParallaxAnalysisStack-",Template:ParallaxAnalysisStackTemplate,schema:parallaxAnalysisStackSchema,durationInFrames:parallaxAnalysisStackDurationFrames})}</Folder>
+      <Folder name="WatchlistMatrixPanel">
+        {renderPatternFamily({patterns: mergedWatchlistMatrixPanelPatterns, idPrefix: "WatchlistMatrixPanel-", Template: WatchlistMatrixPanelTemplate, schema: watchlistMatrixPanelSchema, durationInFrames: watchlistMatrixPanelDurationFrames})}
+      </Folder>
     </Folder>
   );
 }

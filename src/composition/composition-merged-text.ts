@@ -40,6 +40,9 @@ import { punchCardPatterns } from "../Text/PunchCard/punch-card.schema";
 import { retroTvTextPatterns } from "../Text/RetroTvText/retro-tv-text.schema";
 import { tvScreenTextPatterns } from "../Text/TvScreenText/tv-screen-text.schema";
 import { kineticTypePatterns } from "../Text/KineticType/kinetic-type.schema";
+import { dotMatrixSubtitlePatterns } from "../Text/DotMatrixSubtitle/dot-matrix-subtitle.schema";
+import { headlineCounterPatterns } from "../Text/HeadlineCounter/headline-counter.schema";
+import { wordSwapCardPatterns } from "../Text/WordSwapCard/word-swap-card.schema";
 import {
   getEffectiveCompositionText,
   shallowMergePatternRecord,
@@ -259,6 +262,21 @@ export const mergedKineticTypePatterns = shallowMergePatternRecord(
   kineticTypePatterns,
   local.kineticTypePatterns,
 ) as typeof kineticTypePatterns;
+
+export const mergedDotMatrixSubtitlePatterns = shallowMergePatternRecord(
+  dotMatrixSubtitlePatterns,
+  local.dotMatrixSubtitlePatterns,
+) as typeof dotMatrixSubtitlePatterns;
+
+export const mergedHeadlineCounterPatterns = shallowMergePatternRecord(
+  headlineCounterPatterns,
+  local.headlineCounterPatterns,
+) as typeof headlineCounterPatterns;
+
+export const mergedWordSwapCardPatterns = shallowMergePatternRecord(
+  wordSwapCardPatterns,
+  local.wordSwapCardPatterns,
+) as typeof wordSwapCardPatterns;
 
 export const mergedLocationConfigs =
   buildLocationConfigsFromCompositionKeys(local, locationCompositionKeys);

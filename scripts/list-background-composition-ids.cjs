@@ -76,6 +76,16 @@ const families = [
     exportName: "codeNoiseWallPatterns",
   },
   {
+    idPrefix: "Background-SegmentCounterWall",
+    file: "src/Background/SegmentCounterWall/segment-counter-wall.schema.ts",
+    exportName: "segmentCounterWallPatterns",
+  },
+  {
+    idPrefix: "Background-SparseGlyphField",
+    file: "src/Background/SparseGlyphField/sparse-glyph-field.schema.ts",
+    exportName: "sparseGlyphFieldPatterns",
+  },
+  {
     idPrefix: "Background-ParticleTerrainMesh",
     file: "src/Background/ParticleTerrainMesh/particle-terrain-mesh.schema.ts",
     exportName: "particleTerrainMeshPatterns",

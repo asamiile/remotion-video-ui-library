@@ -58,6 +58,12 @@ export type CompositionTextLocal = {
   lowerThirdTopicLabelPatterns?: Record<string, Record<string, unknown>>;
   circularNeonLogoFramePatterns?: Record<string, Record<string, unknown>>;
   waveAnnouncementBannerPatterns?: Record<string, Record<string, unknown>>;
+  watchlistMatrixPanelPatterns?: Record<string, Record<string, unknown>>;
+  segmentCounterWallPatterns?: Record<string, Record<string, unknown>>;
+  sparseGlyphFieldPatterns?: Record<string, Record<string, unknown>>;
+  dotMatrixSubtitlePatterns?: Record<string, Record<string, unknown>>;
+  headlineCounterPatterns?: Record<string, Record<string, unknown>>;
+  wordSwapCardPatterns?: Record<string, Record<string, unknown>>;
   flickerTitlePatterns?: Record<string, Record<string, unknown>>;
   textGridPatterns?: Record<string, Record<string, unknown>>;
   punchCardPatterns?: Record<string, Record<string, unknown>>;

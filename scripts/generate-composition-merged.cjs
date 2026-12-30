@@ -69,11 +69,16 @@ const families = [
   { type: "pattern", file: "Text/RetroTvText/retro-tv-text.schema", export: "retroTvTextPatterns", category: "text" },
   { type: "pattern", file: "Text/TvScreenText/tv-screen-text.schema", export: "tvScreenTextPatterns", category: "text" },
   { type: "pattern", file: "Text/KineticType/kinetic-type.schema", export: "kineticTypePatterns", category: "text" },
+  { type: "pattern", file: "Text/DotMatrixSubtitle/dot-matrix-subtitle.schema", export: "dotMatrixSubtitlePatterns", category: "text" },
+  { type: "pattern", file: "Text/HeadlineCounter/headline-counter.schema", export: "headlineCounterPatterns", category: "text" },
+  { type: "pattern", file: "Text/WordSwapCard/word-swap-card.schema", export: "wordSwapCardPatterns", category: "text" },
 
   { type: "pattern", file: "Background/HalftoneDots/halftone-dots.schema", export: "halftoneDotsPatterns", category: "background" },
 
   // Background composition
   { type: "pattern", file: "Background/RandomLinesBackground/random-lines.schema", export: "randomLinesPatterns", localName: "randomLinesBackgroundPatterns", category: "background" },
+  { type: "pattern", file: "Background/SegmentCounterWall/segment-counter-wall.schema", export: "segmentCounterWallPatterns", category: "background" },
+  { type: "pattern", file: "Background/SparseGlyphField/sparse-glyph-field.schema", export: "sparseGlyphFieldPatterns", category: "background" },
 
   // UI compositions
   { type: "pattern", file: "UI/BattleCalloutBanner/battle-callout-banner.schema", export: "battleCalloutBannerPatterns", category: "ui" },
@@ -82,6 +87,7 @@ const families = [
   { type: "pattern", file: "UI/LowerThirdTopicLabel/lower-third-topic-label.schema", export: "lowerThirdTopicLabelPatterns", category: "ui" },
   { type: "pattern", file: "UI/CircularNeonLogoFrame/circular-neon-logo-frame.schema", export: "circularNeonLogoFramePatterns", category: "ui" },
   { type: "pattern", file: "UI/WaveAnnouncementBanner/wave-announcement-banner.schema", export: "waveAnnouncementBannerPatterns", category: "ui" },
+  { type: "pattern", file: "UI/WatchlistMatrixPanel/watchlist-matrix-panel.schema", export: "watchlistMatrixPanelPatterns", category: "ui" },
 
   { type: "pattern", file: "Effects/Transition/DistressTransition/distress-transition.schema", export: "distressTransitionPatterns", category: "other" },
   { type: "pattern", file: "Effects/Transition/ScanEchoTransition/scan-echo-transition.schema", export: "scanEchoTransitionPatterns", category: "other" },

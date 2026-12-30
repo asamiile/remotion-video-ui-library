@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useRef } from "react";
 import { AbsoluteFill, Easing, interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { JETBRAINS_MONO_FONT_FAMILY } from "../../helpers/font-jetbrains-mono";
 import { mulberry32, StaticNoise } from "../../helpers/static-noise";
+import { resolveCompositionBackdropColor } from "../../helpers/transparent-composition-backdrop";
 import type { TvScreenTextSchemaType } from "./tv-screen-text.schema";
 
 type Look = {
@@ -35,6 +36,13 @@ const BLOCK_COLS = 16;
 const BLOCK_ROWS = 9;
 const BLOCK_NOISE_FRAMES = 14;
 const CORRUPT_COLORS = ["#1f8a3a", "#b43ca8", "#7f8a96", "#2b3fbf"];
+
+/**
+ * With `--transparent-bg` the screen color, black base and vignette drop out,
+ * and scanlines become an alpha mask instead of dark stripes so they don't
+ * darken whatever the clip is laid over.
+ */
+const isTransparentBackdrop = (): boolean => resolveCompositionBackdropColor("#000") === "transparent";
 
 /** Chunky colored block noise, the digital equivalent of snow. */
 const BlockNoise: React.FC<{ seed: number; frame: number }> = ({ seed, frame }) => {
@@ -75,8 +83,9 @@ const Picture: React.FC<{ p: TvScreenTextSchemaType; look: Look; flicker: number
   return (
     <AbsoluteFill
       style={{
-        background:
-          look.end === "blocks"
+        background: isTransparentBackdrop()
+          ? "transparent"
+          : look.end === "blocks"
             ? p.screenColor
             : `radial-gradient(ellipse at 50% 45%, ${p.screenColor} 0%, #000 125%)`,
         alignItems: "center",
@@ -241,12 +250,20 @@ export const TvScreenTextTemplate: React.FC<TvScreenTextSchemaType> = (props) =>
   const showBlockNoise = look.end === "blocks" && isDead && frame < staticStartFrame + BLOCK_NOISE_FRAMES;
   const showNoSignal = look.end === "blocks" && frame >= staticStartFrame + BLOCK_NOISE_FRAMES;
 
+  const transparent = isTransparentBackdrop();
+  const scanlineMask =
+    transparent && props.scanlines > 0
+      ? `repeating-linear-gradient(180deg, rgba(0,0,0,${1 - props.scanlines}) 0 2px, #000 2px 4px)`
+      : undefined;
+
   return (
     <AbsoluteFill
       style={{
-        background: "#000",
+        background: transparent ? "transparent" : "#000",
         overflow: "hidden",
         filter: props.style === "vhs" ? "saturate(0.85) contrast(1.05) sepia(0.12)" : undefined,
+        maskImage: scanlineMask,
+        WebkitMaskImage: scanlineMask,
       }}
     >
       {look.power === "backlight" && isOn ? (
@@ -323,14 +340,14 @@ export const TvScreenTextTemplate: React.FC<TvScreenTextSchemaType> = (props) =>
       ) : cutFlash > 0 ? (
         <AbsoluteFill style={{ background: "#f4f8ff", opacity: cutFlash }} />
       ) : null}
-      {props.scanlines > 0 ? (
+      {props.scanlines > 0 && !transparent ? (
         <AbsoluteFill
           style={{
             background: `repeating-linear-gradient(180deg, rgba(0,0,0,${props.scanlines}) 0 2px, transparent 2px 4px)`,
           }}
         />
       ) : null}
-      {props.style === "digital" ? (
+      {props.style === "digital" && !transparent ? (
         <AbsoluteFill
           style={{
             background: [
@@ -340,7 +357,7 @@ export const TvScreenTextTemplate: React.FC<TvScreenTextSchemaType> = (props) =>
           }}
         />
       ) : null}
-      {look.sheen ? (
+      {look.sheen && !transparent ? (
         <AbsoluteFill
           style={{
             background:
@@ -348,7 +365,7 @@ export const TvScreenTextTemplate: React.FC<TvScreenTextSchemaType> = (props) =>
           }}
         />
       ) : null}
-      {look.vignette > 0 ? (
+      {look.vignette > 0 && !transparent ? (
         <AbsoluteFill
           style={{
             background: `radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,${look.vignette}) 100%)`,
