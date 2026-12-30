@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { continueRender, delayRender } from "remotion";
+import { waitForFonts } from "./font-loading";
 
 /**
  * Text rasterized onto an LED dot grid, with the column where each
@@ -119,8 +120,7 @@ export function useCanvasFontReady(fontFamily: string, fontWeight: string, sampl
       return;
     }
     let cancelled = false;
-    document.fonts
-      .load(`${fontWeight} 32px ${fontFamily}`, sample || "A")
+    waitForFonts(`${fontWeight} 32px ${fontFamily}`, sample || "A")
       .catch(() => undefined)
       .then(() => {
         if (!cancelled) setReady(true);
