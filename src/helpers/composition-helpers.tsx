@@ -49,4 +49,34 @@ export function renderPatternFamily<Props extends Record<string, unknown>>({
   });
 }
 
+/** One composition (plus its padded `-5s` version when listed in duration-variants.json). */
+export function renderComposition<Props extends Record<string, unknown>>({
+  id,
+  Template,
+  schema,
+  props,
+  width = 1920,
+  height = 1080,
+  durationInFrames,
+}: {
+  id: string;
+  Template: React.FC<Props>;
+  schema: z.ZodType<Props>;
+  props: Props;
+  width?: number;
+  height?: number;
+  durationInFrames: number | ((props: Props) => number);
+}): React.ReactNode[] {
+  return renderDurationVariantCompositions({
+    id,
+    Template,
+    schema,
+    props,
+    width,
+    height,
+    fps: FPS,
+    durationInFrames,
+  });
+}
+
 export { withCanvasPreviewImpl as withCanvasPreview };

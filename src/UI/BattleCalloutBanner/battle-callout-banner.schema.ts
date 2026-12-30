@@ -3,7 +3,7 @@ import { z } from "zod";
 import { LINE_SEED_JP_FONT_FAMILY } from "../../helpers/font-line-seed-jp";
 
 export const battleCalloutBannerSchema = z.object({
-  text: z.string().default("ALL-OUT ATTACK!"),
+  text: z.string().default("STRIKE BACK NOW!"),
   fontFamily: z.string().default(LINE_SEED_JP_FONT_FAMILY),
   fontSize: z.number().min(16).max(120).default(44),
   letterSpacing: z.string().default("0.02em"),
@@ -34,7 +34,7 @@ export type BattleCalloutBannerSchemaType = z.infer<
 export const battleCalloutBannerDurationFrames = 150;
 
 export const defaultBattleCalloutBannerProps = {
-  text: "ALL-OUT ATTACK!",
+  text: "STRIKE BACK NOW!",
   fontFamily: LINE_SEED_JP_FONT_FAMILY,
   fontSize: 44,
   letterSpacing: "0.02em",
@@ -59,7 +59,7 @@ export const battleCalloutBannerPatterns = {
   /** Red/black/white, matching the source's panel language (English default) */
   redBlack: {
     ...defaultBattleCalloutBannerProps,
-    text: "ALL-OUT ATTACK!",
+    text: "STRIKE BACK NOW!",
     borderColor: "#eef1fc",
     avatarColor: "#c81e2c",
   },
@@ -67,7 +67,7 @@ export const battleCalloutBannerPatterns = {
   /** Same layout, Japanese sample text */
   redBlackJp: {
     ...defaultBattleCalloutBannerProps,
-    text: "総攻撃タイム！",
+    text: "反撃開始！",
     fontFamily: LINE_SEED_JP_FONT_FAMILY,
     avatarColor: "#c81e2c",
   },

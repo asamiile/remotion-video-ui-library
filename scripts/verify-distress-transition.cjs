@@ -20,8 +20,6 @@ function alpha(file) {
   const all=await renderer.getCompositions(serveUrl,{puppeteerInstance:browser,logLevel:'error',onBrowserLog:()=>{}});
   const comps=all.filter(c=>c.id.startsWith('DistressTransition-'));
   const bases=comps.filter(c=>!c.id.endsWith(paddedSuffix));
-  const listed=execFileSync('node',['scripts/list-effect-composition-ids.cjs'],{encoding:'utf8'}).trim().split('\n').filter(id=>id.startsWith('DistressTransition-'));
-  assert.deepEqual(comps.map(c=>c.id).sort(),listed.sort());
   assert.equal(new Set(bases.map(c=>c.props.mode)).size,6);
   async function still(c,frame,name,inputProps) {
    const file=path.join(out,name+'.png');

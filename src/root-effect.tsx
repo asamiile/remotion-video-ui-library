@@ -1,15 +1,27 @@
 import { ObjectDetectionOverlayTemplate } from "./Effects/Overlay/ObjectDetectionOverlay/ObjectDetectionOverlayTemplate";
-import { objectDetectionOverlayDurationFrames, objectDetectionOverlayPatterns, objectDetectionOverlaySchema } from "./Effects/Overlay/ObjectDetectionOverlay/object-detection-overlay.schema";
+import {
+  objectDetectionOverlayDurationFrames,
+  objectDetectionOverlayPatterns,
+  objectDetectionOverlaySchema,
+} from "./Effects/Overlay/ObjectDetectionOverlay/object-detection-overlay.schema";
 import { CompositionGuideTemplate } from "./Effects/Overlay/CompositionGuide/CompositionGuideTemplate";
-import { compositionGuideDurationFrames, compositionGuidePatterns, compositionGuideSchema } from "./Effects/Overlay/CompositionGuide/composition-guide.schema";
+import {
+  compositionGuideDurationFrames,
+  compositionGuidePatterns,
+  compositionGuideSchema,
+} from "./Effects/Overlay/CompositionGuide/composition-guide.schema";
 import { FootagePassTemplate } from "./Effects/Stylize/FootagePass/FootagePassTemplate";
-import { footagePassDurationFrames, footagePassPatterns, footagePassSchema } from "./Effects/Stylize/FootagePass/footage-pass.schema";
+import {
+  footagePassDurationFrames,
+  footagePassPatterns,
+  footagePassSchema,
+} from "./Effects/Stylize/FootagePass/footage-pass.schema";
 import { DistressTransitionTemplate } from "./Effects/Transition/DistressTransition/DistressTransitionTemplate";
 import { distressTransitionSchema } from "./Effects/Transition/DistressTransition/distress-transition.schema";
 import { mergedDistressTransitionPatterns } from "./composition/composition-merged-other";
 import { renderDurationVariantCompositions } from "./helpers/duration-variant-compositions";
 import { minimumCompositionFrames } from "./composition/composition-duration";
-import { Composition, Folder } from "remotion";
+import { Folder } from "remotion";
 import { GlitchTransitionBridgeTemplate } from "./Effects/Transition/GlitchTransitionBridge/GlitchTransitionBridgeTemplate";
 import { glitchTransitionBridgeSchema } from "./Effects/Transition/GlitchTransitionBridge/glitch-transition-bridge.schema";
 import {
@@ -119,8 +131,8 @@ import {
   zoomBlurTransitionAnimationDurationFrames,
 } from "./Effects/Transition/ZoomBlurTransition/zoom-blur-transition.schema";
 import {
+  renderComposition,
   renderPatternFamily,
-  withCanvasPreview,
 } from "./helpers/composition-helpers";
 import { SignalSliceTransitionTemplate } from "./Effects/Transition/SignalSliceTransition/SignalSliceTransitionTemplate";
 import {
@@ -239,19 +251,13 @@ export function EffectFolder() {
 
       <Folder name="Stylize">
         <Folder name="Burst">
-          <Composition
-            id="Burst"
-            component={withCanvasPreview("Burst", BurstTemplate)}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(
-              burstDurationFrames,
-              FPS,
-            )}
-            schema={burstSchema}
-            defaultProps={{ ...defaultBurstProps }}
-          />
+          {renderComposition({
+            id: "Burst",
+            Template: BurstTemplate,
+            schema: burstSchema,
+            props: { ...defaultBurstProps },
+            durationInFrames: burstDurationFrames,
+          })}
         </Folder>
 
         <Folder name="FootagePass">
@@ -366,22 +372,13 @@ export function EffectFolder() {
         </Folder>
 
         <Folder name="GlitchTransitionBridge">
-          <Composition
-            id="GlitchTransitionBridge"
-            component={withCanvasPreview(
-              "GlitchTransitionBridge",
-              GlitchTransitionBridgeTemplate,
-            )}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(
-              glitchTransitionBridgeDurationFrames,
-              FPS,
-            )}
-            schema={glitchTransitionBridgeSchema}
-            defaultProps={{ ...defaultGlitchTransitionBridgeProps }}
-          />
+          {renderComposition({
+            id: "GlitchTransitionBridge",
+            Template: GlitchTransitionBridgeTemplate,
+            schema: glitchTransitionBridgeSchema,
+            props: { ...defaultGlitchTransitionBridgeProps },
+            durationInFrames: glitchTransitionBridgeDurationFrames,
+          })}
         </Folder>
 
         <Folder name="GrungeTransition">
@@ -431,22 +428,13 @@ export function EffectFolder() {
         </Folder>
 
         <Folder name="InkRippleTransition">
-          <Composition
-            id="InkRippleTransition"
-            component={withCanvasPreview(
-              "InkRippleTransition",
-              InkRippleTransitionTemplate,
-            )}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(
-              inkRippleTransitionDurationFrames,
-              FPS,
-            )}
-            schema={inkRippleTransitionSchema}
-            defaultProps={{ ...defaultInkRippleTransitionProps }}
-          />
+          {renderComposition({
+            id: "InkRippleTransition",
+            Template: InkRippleTransitionTemplate,
+            schema: inkRippleTransitionSchema,
+            props: { ...defaultInkRippleTransitionProps },
+            durationInFrames: inkRippleTransitionDurationFrames,
+          })}
         </Folder>
 
         <Folder name="OpticalEnergy">
@@ -526,22 +514,13 @@ export function EffectFolder() {
         </Folder>
 
         <Folder name="ShatterCrackTransition">
-          <Composition
-            id="ShatterCrackTransition"
-            component={withCanvasPreview(
-              "ShatterCrackTransition",
-              ShatterCrackTransitionTemplate,
-            )}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(
-              shatterCrackTransitionDurationFrames,
-              FPS,
-            )}
-            schema={shatterCrackTransitionSchema}
-            defaultProps={{ ...defaultShatterCrackTransitionProps }}
-          />
+          {renderComposition({
+            id: "ShatterCrackTransition",
+            Template: ShatterCrackTransitionTemplate,
+            schema: shatterCrackTransitionSchema,
+            props: { ...defaultShatterCrackTransitionProps },
+            durationInFrames: shatterCrackTransitionDurationFrames,
+          })}
         </Folder>
 
         <Folder name="SignalSliceTransition">

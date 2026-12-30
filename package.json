@@ -39,12 +39,14 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "generate:merged-composition": "node scripts/generate-composition-merged.cjs > src/composition/composition-merged.ts",
+    "generate:merged-composition": "node scripts/generate-composition-merged.cjs",
     "loop:validate": "node scripts/loop/validate-goal.cjs",
     "loop:verify": "node scripts/loop/run.cjs --verify-only",
     "loop:run": "node scripts/loop/run.cjs",
     "loop:test": "node scripts/loop/test-runner.cjs",
-    "check:layout": "node scripts/check-composition-layout.cjs"
+    "check:layout": "node scripts/check-composition-layout.cjs",
+    "test": "node --test tests/",
+    "hooks:install": "git config core.hooksPath .githooks"
   },
   "sideEffects": [
     "*.css"

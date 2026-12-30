@@ -1,68 +1,95 @@
-// Moves existing renders after Studio folders were reorganized, so render.sh
-// still finds them (and skips them) at their new paths.
+// Moves existing renders into their composition's current Studio folder, so
+// render.sh still finds (and skips) them after Studio folders are reorganized.
 //
-//   ./render.sh migrate-layout [--from <git-rev>] [--apply]
+//   ./render.sh migrate-layout [--apply]
 //
-// Old and new paths come from resolve_output_subdir() in render.sh: each
-// `case` pattern is evaluated at <git-rev> (default HEAD) and in the working
-// tree, and every folder whose target changed is moved as a whole, both in the
-// output folder (REMOTION_OUTPUT_DIR) and on Drive (REMOTION_UPLOAD_REMOTE).
-// Without --apply it only prints the plan. Existing files are never overwritten.
+// Each output lives in <Studio folder>/<BaseId>/ (see scripts/render-all.cjs).
+// This reads the current Studio folder of every composition from the bundle,
+// finds every <BaseId>/ output folder in the output folder (REMOTION_OUTPUT_DIR)
+// and on Drive (REMOTION_UPLOAD_REMOTE), and moves the ones that are elsewhere.
+// Folders of compositions that no longer exist are reported and left alone.
+// Without --apply it only prints the plan. Existing files are never overwritten;
+// Drive moves are server-side, so file and folder IDs (and shortcuts) are kept.
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const assert = require("node:assert/strict");
-const { execFileSync } = require("node:child_process");
-const { root, outDir } = require("./lib/output-dir.cjs");
+const {
+  paddedSuffix,
+  ensureBundle,
+  openBrowser,
+  loadCompositions,
+} = require("./lib/runtime-compositions.cjs");
+const { outDir } = require("./lib/output-dir.cjs");
 const drive = require("./lib/drive-upload.cjs");
 
 const apply = process.argv.includes("--apply");
-const fromIndex = process.argv.indexOf("--from");
-const fromRev = fromIndex > 0 ? process.argv[fromIndex + 1] : "HEAD";
-assert(fromRev, "--from needs a git revision");
 
-/** case pattern -> output subdir, from resolve_output_subdir() in a render.sh source. */
-function parseMapping(source) {
-  const body = source.match(/resolve_output_subdir\(\) \{([\s\S]*?)\n\}/)?.[1];
-  assert(body, "resolve_output_subdir() not found in render.sh");
-  const mapping = new Map();
-  for (const [, pattern, dir] of body.matchAll(
-    /^\s*([^\s#][^)]*)\)\s*echo "([^"]*)"\s*;;/gm,
-  ))
-    mapping.set(pattern.trim(), dir);
-  return mapping;
+async function currentFolders() {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "remotion-layout-"));
+  const serveUrl = path.join(tmp, "bundle");
+  ensureBundle(serveUrl);
+  const browser = await openBrowser();
+  try {
+    const { comps, folderById } = await loadCompositions(serveUrl, browser);
+    const byBase = new Map();
+    for (const c of comps) {
+      const base = c.id.endsWith(paddedSuffix)
+        ? c.id.slice(0, -paddedSuffix.length)
+        : c.id;
+      byBase.set(base, folderById.get(c.id));
+    }
+    return byBase;
+  } finally {
+    await browser.close({ silent: true });
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 }
 
-function planMoves() {
-  const before = parseMapping(
-    execFileSync("git", ["show", `${fromRev}:render.sh`], {
-      cwd: root,
-      encoding: "utf8",
-    }),
-  );
-  const after = parseMapping(
-    fs.readFileSync(path.join(root, "render.sh"), "utf8"),
-  );
+/**
+ * The composition folder ("a/b/<BaseId>") an output file belongs to, or null:
+ * <BaseId>/<BaseId>[-5s].mp4, <BaseId>/<BaseId>[-5s]-alpha.mov, <BaseId>/png[-5s]/*.png
+ */
+function compositionDir(file) {
+  const parts = file.split("/");
+  if (parts.length < 2) return null;
+  const name = parts[parts.length - 1];
+  const parent = parts[parts.length - 2];
+  if (/^png(-.+)?$/.test(parent) && parts.length >= 3)
+    return parts.slice(0, -2).join("/");
+  if (name.startsWith(parent)) return parts.slice(0, -1).join("/");
+  return null;
+}
+
+/** Planned moves (from -> to, relative paths) for a list of output files. */
+function plan(files, byBase) {
   const moves = new Map();
-  for (const [pattern, from] of before) {
-    const to = after.get(pattern);
-    if (to === undefined) {
-      console.log(`  (pattern removed, nothing to move: ${pattern} ${from})`);
+  const unknown = new Set();
+  for (const file of files) {
+    const dir = compositionDir(file);
+    if (!dir) continue;
+    const base = path.posix.basename(dir);
+    if (!byBase.has(base)) {
+      unknown.add(dir);
       continue;
     }
-    if (to === from || !from || !to) continue;
-    assert(
-      !moves.has(from) || moves.get(from) === to,
-      `${from} would move to both ${moves.get(from)} and ${to}`,
-    );
-    moves.set(from, to);
+    const target = `${byBase.get(base)}/${base}`;
+    if (dir !== target) moves.set(dir, target);
   }
-  for (const from of moves.keys())
-    for (const other of [...moves.keys(), ...moves.values()])
-      assert(
-        !other.startsWith(from + "/"),
-        `Nested move not supported: ${from} and ${other}`,
-      );
-  return moves;
+  return { moves, unknown };
+}
+
+function listLocal(dir = outDir, prefix = "") {
+  const files = [];
+  if (!fs.existsSync(dir)) return files;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".")) continue; // .export runs, .DS_Store
+    const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory())
+      files.push(...listLocal(path.join(dir, entry.name), relative));
+    else files.push(relative);
+  }
+  return files;
 }
 
 /** Merge-moves a local directory; refuses to overwrite existing files. */
@@ -86,50 +113,45 @@ function moveLocal(from, to) {
 
 function removeEmptyParents(dir) {
   for (let d = dir; d.startsWith(outDir + path.sep); d = path.dirname(d)) {
-    if (!fs.existsSync(d)) continue;
-    if (fs.readdirSync(d).length) return;
+    if (!fs.existsSync(d) || fs.readdirSync(d).length) return;
     fs.rmdirSync(d);
   }
 }
 
-const moves = planMoves();
-console.log(
-  `${moves.size} folders changed between ${fromRev} and the working tree${apply ? "" : " (dry run; pass --apply to move)"}`,
-);
-
-// Local output folder.
-const local = [...moves].filter(([from]) =>
-  fs.existsSync(path.join(outDir, from)),
-);
-console.log(`\nOutput folder ${outDir}: ${local.length} to move`);
-for (const [from, to] of local) {
-  console.log(`  ${from} -> ${to}`);
-  if (apply) {
-    moveLocal(path.join(outDir, from), path.join(outDir, to));
-    removeEmptyParents(path.dirname(path.join(outDir, from)));
-  }
+function report(label, { moves, unknown }) {
+  console.log(`\n${label}: ${moves.size} to move`);
+  for (const [from, to] of moves) console.log(`  ${from} -> ${to}`);
+  if (unknown.size)
+    console.log(
+      `  (${unknown.size} folders of compositions that no longer exist, left alone: ${[...unknown].slice(0, 5).join(", ")}${unknown.size > 5 ? ", …" : ""})`,
+    );
 }
 
-// Drive.
-if (!drive.isEnabled()) {
-  console.log("\nDrive: upload not configured, skipped");
-} else {
-  const files = [...drive.listRemote()];
-  const remote = [...moves]
-    .map(([from, to]) => [
-      from,
-      to,
-      files.filter((f) => f.startsWith(from + "/")).length,
-    ])
-    .filter(([, , count]) => count > 0);
-  console.log(`\nDrive ${drive.remote}: ${remote.length} to move`);
-  for (const [from, to, count] of remote) {
-    console.log(`  ${from} -> ${to} (${count} files)`);
-    if (!apply) continue;
-    // Server-side directory move (keeps Drive file and folder IDs, so shortcuts
-    // and shared links survive). If the target already exists, rclone falls back
-    // to per-file moves; --ignore-existing keeps any file already at the target
-    // and --delete-empty-src-dirs removes the emptied source folders.
+(async () => {
+  const byBase = await currentFolders();
+  console.log(
+    `${byBase.size} compositions${apply ? "" : " (dry run; pass --apply to move)"}`,
+  );
+
+  const local = plan(listLocal(), byBase);
+  report(`Output folder ${outDir}`, local);
+  if (apply)
+    for (const [from, to] of local.moves) {
+      moveLocal(path.join(outDir, from), path.join(outDir, to));
+      removeEmptyParents(path.dirname(path.join(outDir, from)));
+    }
+
+  if (!drive.isEnabled()) {
+    console.log("\nDrive: upload not configured, skipped");
+    return;
+  }
+  const remote = plan([...drive.listRemote()], byBase);
+  report(`Drive ${drive.remote}`, remote);
+  if (!apply) return;
+  for (const [from, to] of remote.moves) {
+    // Server-side directory move (keeps Drive IDs). If the target already
+    // exists, rclone falls back to per-file moves; --ignore-existing keeps any
+    // file already there and --delete-empty-src-dirs removes emptied folders.
     const result = drive.rclone(
       [
         "move",
@@ -142,13 +164,14 @@ if (!drive.isEnabled()) {
     );
     assert.equal(result.status, 0, `rclone move failed: ${from}`);
   }
-  if (apply && remote.length) {
-    const left = [...drive.listRemote()].filter((f) =>
-      remote.some(([from]) => f.startsWith(from + "/")),
-    );
-    if (left.length)
+  if (remote.moves.size) {
+    const left = plan([...drive.listRemote()], byBase).moves;
+    if (left.size)
       console.log(
-        `\n${left.length} files left at old Drive paths (already present at the target): ${left.slice(0, 10).join(", ")}${left.length > 10 ? ", …" : ""}`,
+        `\n${left.size} folders still outside their Studio folder (files already present at the target): ${[...left.keys()].slice(0, 10).join(", ")}`,
       );
   }
-}
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

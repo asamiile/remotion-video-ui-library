@@ -68,7 +68,7 @@ export const slideInCaptionPatterns = {
   /** Reference look: white text on black background */
   refWhite: {
     ...defaultSlideInCaptionProps,
-    text: "2025/06/19 Electronics with Arduino UNO",
+    text: "2025/06/19 Electronics Workshop Notes",
     fontSize: 48,
     fontWeight: "700" as const,
   },

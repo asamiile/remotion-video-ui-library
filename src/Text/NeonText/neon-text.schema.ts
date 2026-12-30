@@ -214,7 +214,7 @@ export const neonTextPatterns = {
   },
 
   /**
-   * Modeled on the Arduino D13 / L LED - amber-to-orange only, square-wave blink.
+   * Modeled on a circuit-board status LED - amber-to-orange only, square-wave blink.
    * Composition: NeonText-LchikaOrange
    */
   lchikaOrange: {
@@ -233,7 +233,7 @@ export const neonTextPatterns = {
   },
 
   /**
-   * Modeled on the Arduino power ON LED - lime green only, steady on (static).
+   * Modeled on a circuit-board power LED - lime green only, steady on (static).
    * Composition: NeonText-LchikaGreen
    */
   lchikaGreen: {

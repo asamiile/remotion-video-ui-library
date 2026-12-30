@@ -7513,7 +7513,7 @@
     "largeWithText": { "text": "Loading …" }
   },
   "slideInCaptionPatterns": {
-    "refWhite": { "text": "2025/06/19 Electronics with Arduino UNO" },
+    "refWhite": { "text": "2025/06/19 Electronics Workshop Notes" },
     "refWhiteJp": { "text": "サンプル キャプション" }
   },
   "neonTextPatterns": {
@@ -7634,7 +7634,7 @@
     "typewriterMemoTransparent": { "text": "CASE FILE 0427", "subText": "SUBJECT: UNKNOWN" },
     "tapeLabel": { "text": "DEMO TAPE VOL.2" },
     "burnTitle": { "text": "OUTLAW" },
-    "grungeLowerThird": { "text": "ASAMI TOKYO", "subText": "SOUND DESIGNER" },
+    "grungeLowerThird": { "text": "NORTH HARBOR", "subText": "SOUND DESIGNER" },
     "markupCircle": { "text": "LOOK HERE" }
   },
   "flickerTitlePatterns": {

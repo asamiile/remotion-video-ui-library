@@ -150,7 +150,7 @@ export const grungeTextPatterns = {
   grungeLowerThird: {
     ...base,
     style: "lowerThird" as const,
-    text: "ASAMI TOKYO",
+    text: "NORTH HARBOR",
     subText: "SOUND DESIGNER",
     fontSize: 84,
     accentColor: "#e0a83c",

@@ -32,7 +32,10 @@ import { LightSweepTextTemplate } from "./Text/LightSweepText/LightSweepTextTemp
 import { lightSweepTextSchema } from "./Text/LightSweepText/light-sweep-text.schema";
 import { lightSweepTextDurationFrames } from "./Text/LightSweepText/light-sweep-text.schema";
 import { DottedLineMarkerText } from "./Text/DottedLineMarkerText/DottedLineMarkerText";
-import { dottedLineMarkerTextSchema, dottedLineMarkerTextDurationFrames } from "./Text/DottedLineMarkerText/dotted-line-marker-text.schema";
+import {
+  dottedLineMarkerTextSchema,
+  dottedLineMarkerTextDurationFrames,
+} from "./Text/DottedLineMarkerText/dotted-line-marker-text.schema";
 import { DottedLineMarkerTextTransitionTemplate } from "./Text/DottedLineMarkerText/DottedLineMarkerTextTransitionTemplate";
 import {
   dottedLineMarkerTextTransitionSchema,
@@ -40,7 +43,10 @@ import {
   defaultDottedLineMarkerTextTransitionProps,
 } from "./Text/DottedLineMarkerText/dotted-line-marker-text-transition.schema";
 import { TypewriterTextTemplate } from "./Text/TypewriterText/TypewriterTextTemplate";
-import { typewriterTextSchema, typewriterTextDurationFrames } from "./Text/TypewriterText/typewriter-text.schema";
+import {
+  typewriterTextSchema,
+  typewriterTextDurationFrames,
+} from "./Text/TypewriterText/typewriter-text.schema";
 import { ShakeTextTemplate } from "./Text/ShakeText/ShakeTextTemplate";
 import { shakeTextSchema } from "./Text/ShakeText/shake-text.schema";
 import { shakeTextDurationFrames } from "./Text/ShakeText/shake-text.schema";
@@ -48,7 +54,10 @@ import { ConfettiPopTextTemplate } from "./Text/ConfettiPopText/ConfettiPopTextT
 import { confettiPopTextSchema } from "./Text/ConfettiPopText/confetti-pop-text.schema";
 import { confettiPopTextDurationFrames } from "./Text/ConfettiPopText/confetti-pop-text.schema";
 import { FlickerTitleTemplate } from "./Text/FlickerTitle/FlickerTitleTemplate";
-import { flickerTitleDurationFrames, flickerTitleSchema } from "./Text/FlickerTitle/flicker-title.schema";
+import {
+  flickerTitleDurationFrames,
+  flickerTitleSchema,
+} from "./Text/FlickerTitle/flicker-title.schema";
 import { StackedRevealTextTemplate } from "./Text/StackedRevealText/StackedRevealTextTemplate";
 import { stackedRevealTextSchema } from "./Text/StackedRevealText/stacked-reveal-text.schema";
 import { stackedRevealTextDurationFrames } from "./Text/StackedRevealText/stacked-reveal-text.schema";
@@ -62,9 +71,15 @@ import { SprayPaintTextTemplate } from "./Text/SprayPaintText/SprayPaintTextTemp
 import { sprayPaintTextSchema } from "./Text/SprayPaintText/spray-paint-text.schema";
 import { sprayPaintTextDurationFrames } from "./Text/SprayPaintText/spray-paint-text.schema";
 import { StampTextTemplate } from "./Text/StampText/StampTextTemplate";
-import { stampTextDurationFrames, stampTextSchema } from "./Text/StampText/stamp-text.schema";
+import {
+  stampTextDurationFrames,
+  stampTextSchema,
+} from "./Text/StampText/stamp-text.schema";
 import { GrungeTextTemplate } from "./Text/GrungeText/GrungeTextTemplate";
-import { grungeTextDurationFrames, grungeTextSchema } from "./Text/GrungeText/grunge-text.schema";
+import {
+  grungeTextDurationFrames,
+  grungeTextSchema,
+} from "./Text/GrungeText/grunge-text.schema";
 import { ChromaticLogoTextTemplate } from "./Text/ChromaticLogoText/ChromaticLogoTextTemplate";
 import { chromaticLogoTextSchema } from "./Text/ChromaticLogoText/chromatic-logo-text.schema";
 import { chromaticLogoTextDurationFrames } from "./Text/ChromaticLogoText/chromatic-logo-text.schema";
@@ -110,25 +125,55 @@ import { SignalLockCreditTemplate } from "./Text/SignalLockCredit/SignalLockCred
 import { signalLockCreditSchema } from "./Text/SignalLockCredit/signal-lock-credit.schema";
 import { signalLockCreditDurationFrames } from "./Text/SignalLockCredit/signal-lock-credit.schema";
 import { HazeBloomLeakTextTemplate } from "./Text/HazeBloomLeak/HazeBloomLeakTemplate";
-import { hazeBloomLeakTextDurationFrames, hazeBloomLeakTextSchema } from "./Text/HazeBloomLeak/haze-bloom-leak.schema";
+import {
+  hazeBloomLeakTextDurationFrames,
+  hazeBloomLeakTextSchema,
+} from "./Text/HazeBloomLeak/haze-bloom-leak.schema";
 import { HalftoneDotsTextTemplate } from "./Text/HalftoneDots/HalftoneDotsTemplate";
-import { halftoneDotsTextDurationFrames, halftoneDotsTextSchema } from "./Text/HalftoneDots/halftone-dots.schema";
+import {
+  halftoneDotsTextDurationFrames,
+  halftoneDotsTextSchema,
+} from "./Text/HalftoneDots/halftone-dots.schema";
 import { TextGridTemplate } from "./Text/TextGrid/TextGridTemplate";
-import { textGridDurationFrames, textGridSchema } from "./Text/TextGrid/text-grid.schema";
+import {
+  textGridDurationFrames,
+  textGridSchema,
+} from "./Text/TextGrid/text-grid.schema";
 import { PunchCardTemplate } from "./Text/PunchCard/PunchCardTemplate";
-import { punchCardDurationFrames, punchCardSchema } from "./Text/PunchCard/punch-card.schema";
+import {
+  punchCardDurationFrames,
+  punchCardSchema,
+} from "./Text/PunchCard/punch-card.schema";
 import { RetroTvTextTemplate } from "./Text/RetroTvText/RetroTvTextTemplate";
-import { retroTvTextDurationFrames, retroTvTextSchema } from "./Text/RetroTvText/retro-tv-text.schema";
+import {
+  retroTvTextDurationFrames,
+  retroTvTextSchema,
+} from "./Text/RetroTvText/retro-tv-text.schema";
 import { TvScreenTextTemplate } from "./Text/TvScreenText/TvScreenTextTemplate";
-import { tvScreenTextDurationFrames, tvScreenTextSchema } from "./Text/TvScreenText/tv-screen-text.schema";
+import {
+  tvScreenTextDurationFrames,
+  tvScreenTextSchema,
+} from "./Text/TvScreenText/tv-screen-text.schema";
 import { KineticTypeTemplate } from "./Text/KineticType/KineticTypeTemplate";
-import { kineticTypeDurationFrames, kineticTypeSchema } from "./Text/KineticType/kinetic-type.schema";
+import {
+  kineticTypeDurationFrames,
+  kineticTypeSchema,
+} from "./Text/KineticType/kinetic-type.schema";
 import { DotMatrixSubtitleTemplate } from "./Text/DotMatrixSubtitle/DotMatrixSubtitleTemplate";
-import { dotMatrixSubtitleDurationFrames, dotMatrixSubtitleSchema } from "./Text/DotMatrixSubtitle/dot-matrix-subtitle.schema";
+import {
+  dotMatrixSubtitleDurationFrames,
+  dotMatrixSubtitleSchema,
+} from "./Text/DotMatrixSubtitle/dot-matrix-subtitle.schema";
 import { HeadlineCounterTemplate } from "./Text/HeadlineCounter/HeadlineCounterTemplate";
-import { headlineCounterDurationFrames, headlineCounterSchema } from "./Text/HeadlineCounter/headline-counter.schema";
+import {
+  headlineCounterDurationFrames,
+  headlineCounterSchema,
+} from "./Text/HeadlineCounter/headline-counter.schema";
 import { WordSwapCardTemplate } from "./Text/WordSwapCard/WordSwapCardTemplate";
-import { wordSwapCardDurationFrames, wordSwapCardSchema } from "./Text/WordSwapCard/word-swap-card.schema";
+import {
+  wordSwapCardDurationFrames,
+  wordSwapCardSchema,
+} from "./Text/WordSwapCard/word-swap-card.schema";
 import {
   mergedLocationConfigs,
   mergedLedTextPatterns,
@@ -177,9 +222,10 @@ import {
   mergedHeadlineCounterPatterns,
   mergedWordSwapCardPatterns,
 } from "./composition/composition-merged-text";
-import { renderPatternFamily, withCanvasPreview } from "./helpers/composition-helpers";
-
-const FPS = 30;
+import {
+  renderComposition,
+  renderPatternFamily,
+} from "./helpers/composition-helpers";
 
 /** `default` keeps the plain `FlickerTitle` ID; the rest become `FlickerTitle-<Pattern>`. */
 const { default: flickerTitleDefaultProps, ...flickerTitleVariantPatterns } =
@@ -210,25 +256,18 @@ export function TextFolder() {
         </Folder>
 
         <Folder name="Location">
-          {mergedLocationConfigs.map((config) => (
-            <Composition
-              key={config.id}
-              id={`Location-${config.id}`}
-              component={withCanvasPreview(
-                `Location-${config.id}`,
-                LocationTemplate,
-              )}
-              width={1920}
-              height={1080}
-              fps={FPS}
-              durationInFrames={minimumCompositionFrames(1800, FPS)}
-              schema={locationSchema}
-              defaultProps={{
+          {mergedLocationConfigs.map((config) =>
+            renderComposition({
+              id: `Location-${config.id}`,
+              Template: LocationTemplate,
+              schema: locationSchema,
+              props: {
                 ...defaultLocationProps,
                 locationName: config.locationName,
-              }}
-            />
-          ))}
+              },
+              durationInFrames: 1800,
+            }),
+          )}
         </Folder>
 
         <Folder name="SlideInCaption">
@@ -344,7 +383,8 @@ export function TextFolder() {
               Math.max(
                 kerningRevealCreditDurationFrames,
                 patternProps.delayFrames +
-                  Array.from(patternProps.text).length * patternProps.staggerFrames +
+                  Array.from(patternProps.text).length *
+                    patternProps.staggerFrames +
                   patternProps.convergeFrames +
                   30,
               ),
@@ -364,27 +404,25 @@ export function TextFolder() {
 
       <Folder name="Glitch">
         <Folder name="CodeStream">
-          <Composition
-            id="CodeStreamHorizontal"
-            component={withCanvasPreview("CodeStreamHorizontal", CodeStreamTemplate)}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(1800, FPS)}
-            schema={codeStreamSchema}
-            defaultProps={mergedCodeStreamPatterns.horizontal ?? defaultCodeStreamHorizontalProps}
-          />
+          {renderComposition({
+            id: "CodeStreamHorizontal",
+            Template: CodeStreamTemplate,
+            schema: codeStreamSchema,
+            props:
+              mergedCodeStreamPatterns.horizontal ??
+              defaultCodeStreamHorizontalProps,
+            durationInFrames: 1800,
+          })}
 
-          <Composition
-            id="CodeStreamVertical"
-            component={withCanvasPreview("CodeStreamVertical", CodeStreamTemplate)}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(2100, FPS)}
-            schema={codeStreamSchema}
-            defaultProps={mergedCodeStreamPatterns.vertical ?? defaultCodeStreamVerticalProps}
-          />
+          {renderComposition({
+            id: "CodeStreamVertical",
+            Template: CodeStreamTemplate,
+            schema: codeStreamSchema,
+            props:
+              mergedCodeStreamPatterns.vertical ??
+              defaultCodeStreamVerticalProps,
+            durationInFrames: 2100,
+          })}
         </Folder>
 
         <Folder name="DotMatrixSubtitle">
@@ -408,19 +446,13 @@ export function TextFolder() {
         </Folder>
 
         <Folder name="FlickerTitle">
-          <Composition
-            id="FlickerTitle"
-            component={withCanvasPreview(
-              "FlickerTitle",
-              FlickerTitleTemplate,
-            )}
-            width={1920}
-            height={1080}
-            fps={FPS}
-            durationInFrames={minimumCompositionFrames(flickerTitleDurationFrames, FPS)}
-            schema={flickerTitleSchema}
-            defaultProps={{ ...flickerTitleDefaultProps }}
-          />
+          {renderComposition({
+            id: "FlickerTitle",
+            Template: FlickerTitleTemplate,
+            schema: flickerTitleSchema,
+            props: { ...flickerTitleDefaultProps },
+            durationInFrames: flickerTitleDurationFrames,
+          })}
           {renderPatternFamily({
             patterns: flickerTitleVariantPatterns,
             idPrefix: "FlickerTitle-",
@@ -560,20 +592,26 @@ export function TextFolder() {
                 key={patternName}
                 id={`DottedLineMarkerText-${patternName}`}
                 component={DottedLineMarkerText}
-                durationInFrames={minimumCompositionFrames(dottedLineMarkerTextDurationFrames, 30)}
+                durationInFrames={minimumCompositionFrames(
+                  dottedLineMarkerTextDurationFrames,
+                  30,
+                )}
                 width={1920}
                 height={1080}
                 fps={30}
                 schema={dottedLineMarkerTextSchema}
                 defaultProps={props}
               />
-            )
+            ),
           )}
 
           <Composition
             id="DottedLineMarkerText-GlitchHandover"
             component={DottedLineMarkerTextTransitionTemplate}
-            durationInFrames={minimumCompositionFrames(dottedLineMarkerTextTransitionDurationFrames, 30)}
+            durationInFrames={minimumCompositionFrames(
+              dottedLineMarkerTextTransitionDurationFrames,
+              30,
+            )}
             width={1920}
             height={1080}
             fps={30}
@@ -582,7 +620,8 @@ export function TextFolder() {
               ...defaultDottedLineMarkerTextTransitionProps,
               fontSize: mergedDottedLineMarkerPatterns["01"].fontSize,
               textColor: mergedDottedLineMarkerPatterns["01"].textColor,
-              backgroundColor: mergedDottedLineMarkerPatterns["01"].backgroundColor,
+              backgroundColor:
+                mergedDottedLineMarkerPatterns["01"].backgroundColor,
               itemsA: mergedDottedLineMarkerPatterns["01"].items,
               itemsB: mergedDottedLineMarkerPatterns["02"].items,
             }}

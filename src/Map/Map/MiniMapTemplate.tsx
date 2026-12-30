@@ -11,10 +11,8 @@ import mapboxgl, { Map } from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { MiniMapSchemaType, defaultMiniMapProps, defaultMapCameraConfig, mapboxMapOptions } from "./mini-map.schema";
 import { mergedMapLocationPoints } from "../../composition/composition-merged-text";
-// import { PlaceholderImage } from "../PlaceholderImage";
 
 mapboxgl.accessToken = process.env.REMOTION_MAPBOX_TOKEN as string;
-console.log("Mapbox token loaded:", !!process.env.REMOTION_MAPBOX_TOKEN, "Token starts with:", process.env.REMOTION_MAPBOX_TOKEN?.substring(0, 10));
 
 export const MiniMapTemplate: React.FC<MiniMapSchemaType> = ({
   mapLocationId,
@@ -263,19 +261,6 @@ export const MiniMapTemplate: React.FC<MiniMapSchemaType> = ({
 
   return (
     <AbsoluteFill>
-      {/* <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          zIndex: 0,
-        }}
-      >
-        <PlaceholderImage />
-      </div> */}
-
       <div style={wrapperStyle}>
         <div style={containerStyle}>
           <div

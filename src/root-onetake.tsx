@@ -1,5 +1,4 @@
-import { minimumCompositionFrames } from "./composition/composition-duration";
-import { Composition, Folder } from "remotion";
+import { Folder } from "remotion";
 import { OnboardingConnectTemplate } from "./Motion/OneTake/Onboarding/OnboardingConnect/OnboardingConnectTemplate";
 import { onboardingConnectSchema } from "./Motion/OneTake/Onboarding/OnboardingConnect/onboarding-connect.schema";
 import {
@@ -21,9 +20,10 @@ import {
 import { OneTakeLogoTemplate } from "./Logo/OneTake/OneTakeLogo/OneTakeLogoTemplate";
 import { oneTakeLogoSchema } from "./Logo/OneTake/OneTakeLogo/onetake-logo.schema";
 import { oneTakeLogoPatterns } from "./Logo/OneTake/OneTakeLogo/onetake-logo.schema";
-import { renderPatternFamily, withCanvasPreview } from "./helpers/composition-helpers";
-
-const FPS = 30;
+import {
+  renderComposition,
+  renderPatternFamily,
+} from "./helpers/composition-helpers";
 
 export function OneTakeFolder() {
   return (
@@ -43,47 +43,29 @@ export function OneTakeFolder() {
       <Folder name="Motion">
         <Folder name="OneTake">
           <Folder name="Onboarding">
-            <Composition
-              id="OneTake-OnboardingConnect"
-              component={withCanvasPreview(
-                "OneTake-OnboardingConnect",
-                OnboardingConnectTemplate,
-              )}
-              width={1920}
-              height={1080}
-              fps={FPS}
-              durationInFrames={minimumCompositionFrames(onboardingConnectDurationFrames, FPS)}
-              schema={onboardingConnectSchema}
-              defaultProps={{ ...defaultOnboardingConnectProps }}
-            />
+            {renderComposition({
+              id: "OneTake-OnboardingConnect",
+              Template: OnboardingConnectTemplate,
+              schema: onboardingConnectSchema,
+              props: { ...defaultOnboardingConnectProps },
+              durationInFrames: onboardingConnectDurationFrames,
+            })}
 
-            <Composition
-              id="OneTake-OnboardingOperate"
-              component={withCanvasPreview(
-                "OneTake-OnboardingOperate",
-                OnboardingOperateTemplate,
-              )}
-              width={1920}
-              height={1080}
-              fps={FPS}
-              durationInFrames={minimumCompositionFrames(onboardingOperateDurationFrames, FPS)}
-              schema={onboardingOperateSchema}
-              defaultProps={{ ...defaultOnboardingOperateProps }}
-            />
+            {renderComposition({
+              id: "OneTake-OnboardingOperate",
+              Template: OnboardingOperateTemplate,
+              schema: onboardingOperateSchema,
+              props: { ...defaultOnboardingOperateProps },
+              durationInFrames: onboardingOperateDurationFrames,
+            })}
 
-            <Composition
-              id="OneTake-OnboardingTest"
-              component={withCanvasPreview(
-                "OneTake-OnboardingTest",
-                OnboardingTestTemplate,
-              )}
-              width={1920}
-              height={1080}
-              fps={FPS}
-              durationInFrames={minimumCompositionFrames(onboardingTestDurationFrames, FPS)}
-              schema={onboardingTestSchema}
-              defaultProps={{ ...defaultOnboardingTestProps }}
-            />
+            {renderComposition({
+              id: "OneTake-OnboardingTest",
+              Template: OnboardingTestTemplate,
+              schema: onboardingTestSchema,
+              props: { ...defaultOnboardingTestProps },
+              durationInFrames: onboardingTestDurationFrames,
+            })}
           </Folder>
         </Folder>
       </Folder>

@@ -23,7 +23,7 @@ function generateSpiralsWithNoise(seed: number): CurveSegment[] {
   const curves: CurveSegment[] = [];
   const centerX = 1920 / 2;
   const centerY = 1080 / 2;
-  const spiralCount = 16; // 増加させてより複雑に
+  const spiralCount = 16; // more spirals for a denser pattern
   const basePointsPerSpiral = 32;
 
   for (let s = 0; s < spiralCount; s++) {
@@ -33,15 +33,15 @@ function generateSpiralsWithNoise(seed: number): CurveSegment[] {
     const offset3 = (offset2 * 7919) % 100000;
     const offset0 = (offset3 * 7919) % 100000;
 
-    // より大きなバリエーション
+    // wider variation
     const phaseOffset = (offset1 / 100000) * Math.PI * 2;
-    const freqA = (offset2 / 100000) * 11 + 1; // 1-12（より広い範囲）
+    const freqA = (offset2 / 100000) * 11 + 1; // 1-12 (wider range)
     const freqB = (offset3 / 100000) * 11 + 1;
-    const freqVariation = (offset0 / 100000) * 3 - 1.5; // -1.5 to 1.5の変動
-    const radiusBase = (offset1 / 100000) * 180 + 100; // 100-280（より変動）
-    const zScale = (offset2 / 100000) * 0.8 + 0.2; // 0.2-1.0（より変動）
+    const freqVariation = (offset0 / 100000) * 3 - 1.5; // -1.5 to 1.5 variation
+    const radiusBase = (offset1 / 100000) * 180 + 100; // 100-280 (more variation)
+    const zScale = (offset2 / 100000) * 0.8 + 0.2; // 0.2-1.0 (more variation)
 
-    // ウェイポイント数をランダムに変更
+    // randomize the number of waypoints
     const pointsPerSpiral = Math.floor((offset3 / 100000) * 30 + basePointsPerSpiral);
 
     const points: Array<{ x: number; y: number }> = [];
@@ -50,7 +50,7 @@ function generateSpiralsWithNoise(seed: number): CurveSegment[] {
       const t = p / pointsPerSpiral;
       const tNoise = pseudoNoise(t * 10 + offset1 / 100000, s * 3, offset2 / 100000);
 
-      // より複雑な角度計算
+      // more complex angle calculation
       const angle =
         t * Math.PI * 4 +
         freqVariation * Math.sin(t * Math.PI * 2) +
@@ -60,22 +60,22 @@ function generateSpiralsWithNoise(seed: number): CurveSegment[] {
       const y3d = Math.sin(freqB * angle + phaseOffset) * radiusBase;
       const z3d = (t * 2 - 1) * radiusBase * zScale;
 
-      // ノイズを大幅に増加（40 → 80）
+      // much more noise (40 -> 80)
       const noiseScale = 20;
       const noiseFactor = (pseudoNoise(x3d / noiseScale, y3d / noiseScale, z3d / noiseScale) - 0.5) * 2;
       const noiseX = noiseFactor * 80;
       const noiseY =
         (pseudoNoise(y3d / noiseScale, z3d / noiseScale, x3d / noiseScale) - 0.5) * 2 * 80;
 
-      // 非線形な変形を追加
+      // add non-linear deformation
       const distortionX = Math.sin(t * Math.PI * 3 + offset1 / 100000) * 30;
       const distortionY = Math.cos(t * Math.PI * 2.5 + offset2 / 100000) * 30;
 
-      // 楕円形の制約（横長）
-      const ellipseX = x3d * 1.4; // X軸を1.4倍（横長に）
-      const ellipseY = y3d * 0.8; // Y軸を0.8倍（縦を短く）
+      // elliptical constraint (wide)
+      const ellipseX = x3d * 1.4; // stretch X by 1.4 (wider)
+      const ellipseY = y3d * 0.8; // squash Y by 0.8 (shorter)
       const distFromCenter = Math.sqrt(ellipseX * ellipseX + ellipseY * ellipseY);
-      const maxRadius = 420; // サイズを大きく
+      const maxRadius = 420; // larger size
       const constraintFactor = distFromCenter > maxRadius ? maxRadius / distFromCenter : 1;
 
       const x = ellipseX * constraintFactor + noiseX + distortionX;
@@ -87,7 +87,7 @@ function generateSpiralsWithNoise(seed: number): CurveSegment[] {
       });
     }
 
-    // アニメーションパラメータ
+    // animation parameters
     const offset4 = (offset0 * 7919) % 100000;
     const offset5 = (offset4 * 7919) % 100000;
     const offset6 = (offset5 * 7919) % 100000;

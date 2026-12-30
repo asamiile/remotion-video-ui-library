@@ -57,7 +57,7 @@ export const codeStreamPatterns = {
 - **Default props:** declare them `as const`, with the same field names and order as the zod schema.
 - Don't add re-export shims for old file paths.
 
-## Wiring into composition-merged.ts
+## Wiring into the merged pattern files
 
 1. Add the family to the `families` array in `scripts/generate-composition-merged.cjs`, with the path relative to `src/` and without `.ts`:
    ```js
@@ -65,9 +65,9 @@ export const codeStreamPatterns = {
    ```
    If the local override key differs from the export name, also pass `localName`.
 2. Run `npm run generate:merged-composition`.
-3. Check that `src/composition/composition-merged.ts` imports and exports the new patterns.
+3. Check that `src/composition/composition-merged-<category>.ts` exports `merged<ComponentName>Patterns`.
 
 ## Related
 
 - [composition-update-runbook.md](./composition-update-runbook.md): the full add-a-family procedure.
-- [config-local.md](./config-local.md): local copy overrides.
+- [config-local.md](./config-local.md): sample copy vs local copy.
