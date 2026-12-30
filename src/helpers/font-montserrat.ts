@@ -1,5 +1,6 @@
 import { continueRender, delayRender } from "remotion";
 import { loadFont, fontFamily } from "@remotion/google-fonts/Montserrat";
+import { trackFontLoad } from "./font-loading";
 
 /** Wide geometric sans for heavy display type (kinetic typography) */
 export const MONTSERRAT_FONT_FAMILY = `'${fontFamily}', ui-sans-serif, sans-serif`;
@@ -12,6 +13,6 @@ const montserrat = loadFont("normal", {
 
 const handle = delayRender("Montserrat");
 
-void montserrat.waitUntilDone().then(() => {
+void trackFontLoad(montserrat.waitUntilDone()).then(() => {
   continueRender(handle);
 });

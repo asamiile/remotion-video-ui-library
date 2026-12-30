@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useState } from "react";
 import { AbsoluteFill, useCurrentFrame, useDelayRender, useVideoConfig } from "remotion";
 import * as THREE from "three";
+import { waitForFonts } from "../../helpers/font-loading";
 import { cssColorToVec3, cssColorToVec4 } from "../../helpers/shader/color";
 import { ShaderCanvas, type ShaderTexture } from "../../helpers/shader/ShaderCanvas";
 import { resolveCompositionBackdropColor } from "../../helpers/transparent-composition-backdrop";
@@ -75,7 +76,7 @@ const useTextTexture = (
     let texture: THREE.CanvasTexture | null = null;
     const font = `${fontWeight} ${TILE_FONT_PX}px ${fontFamily}`;
     const words = [text.toUpperCase(), (subText || text).toUpperCase()];
-    void document.fonts.load(font, words.join(" ")).then(() => {
+    void waitForFonts(font, words.join(" ")).then(() => {
       if (cancelled) return;
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d")!;

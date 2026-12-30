@@ -1,5 +1,6 @@
 import { continueRender, delayRender } from "remotion";
 import { loadFont, fontFamily } from "@remotion/google-fonts/LINESeedJP";
+import { trackFontLoad } from "./font-loading";
 
 /** Font stack used for Japanese text in Studio / renders (LINE Seed JP) */
 export const LINE_SEED_JP_FONT_FAMILY = `'${fontFamily}', sans-serif`;
@@ -13,6 +14,6 @@ const lineSeed = loadFont("normal", {
 
 const handle = delayRender("LINE Seed JP");
 
-void lineSeed.waitUntilDone().then(() => {
+void trackFontLoad(lineSeed.waitUntilDone()).then(() => {
   continueRender(handle);
 });
