@@ -11,6 +11,9 @@
 // under src/ named like its Studio leaf folder). Changes to shared code
 // (src/helpers, src/composition) need --force or a selection.
 //
+// Exit codes: 0 = all previews rendered, 1 = some previews failed (the
+// catalog is still written), 2 = the build failed before writing it.
+//
 // Previews use sample copy only (the personal copy file is ignored), show a
 // burned-in PREVIEW watermark, and are 320 px, 15 fps, at most 4 seconds.
 const fs = require("node:fs");
@@ -258,6 +261,8 @@ async function renderPreview(c, browser, serveUrl, file) {
   }
   if (failed) process.exitCode = 1;
 })().catch((error) => {
+  // Exit code 2 = the build itself failed (nothing trustworthy to publish);
+  // 1 = some previews failed but the catalog was written.
   console.error(error);
-  process.exit(1);
+  process.exit(2);
 });

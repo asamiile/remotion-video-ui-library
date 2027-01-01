@@ -80,6 +80,9 @@ jobs:
           echo "status=$?" >> "$GITHUB_OUTPUT"
 
       - name: Publish the catalog branch
+        # Only when the build wrote a catalog: 0 = complete, 1 = some previews
+        # failed. Exit code 2 (a crash such as a bundle failure) publishes nothing.
+        if: (steps.build.outputs.status == '0' || steps.build.outputs.status == '1') && hashFiles('catalog-out/index.json') != ''
         working-directory: catalog-out
         run: |
           if [ ! -e .git ]; then git init -q; fi
@@ -90,8 +93,14 @@ jobs:
               commit -q -m "Catalog for ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:catalog
 
-      - name: Report preview failures
+      - name: Report failures
         if: steps.build.outputs.status != '0'
+        env:
+          STATUS: ${{ steps.build.outputs.status }}
         run: |
-          echo "::error::Some previews failed to render; see the build step log. The catalog was published with the rest."
+          if [ "$STATUS" = "1" ]; then
+            echo "::error::Some previews failed to render; see the build step log. The catalog was published with the rest."
+          else
+            echo "::error::The catalog build failed (exit $STATUS); nothing was published."
+          fi
           exit 1

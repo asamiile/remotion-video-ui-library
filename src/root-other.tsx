@@ -51,10 +51,6 @@ import {
 } from "./helpers/composition-helpers";
 
 const IntroPreview = withCanvasPreview("Intro", IntroTemplate);
-const PlaceholderImagePreview = withCanvasPreview(
-  "PlaceholderImage",
-  PlaceholderImage,
-);
 import {
   mergedLoadingIconPatterns,
   mergedDotsLoaderPatterns,
@@ -192,7 +188,7 @@ export function OtherFolder() {
       <Folder name="Placeholder">
         <Composition
           id="PlaceholderImage"
-          component={PlaceholderImagePreview}
+          component={PlaceholderImage}
           width={1920}
           height={1080}
           fps={FPS}
