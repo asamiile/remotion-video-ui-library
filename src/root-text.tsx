@@ -225,7 +225,13 @@ import {
 import {
   renderComposition,
   renderPatternFamily,
+  withCanvasPreview,
 } from "./helpers/composition-helpers";
+
+const DottedLineMarkerTextPreview = withCanvasPreview(
+  "DottedLineMarkerText-",
+  DottedLineMarkerText,
+);
 
 /** `default` keeps the plain `FlickerTitle` ID; the rest become `FlickerTitle-<Pattern>`. */
 const { default: flickerTitleDefaultProps, ...flickerTitleVariantPatterns } =
@@ -591,7 +597,7 @@ export function TextFolder() {
               <Composition
                 key={patternName}
                 id={`DottedLineMarkerText-${patternName}`}
-                component={DottedLineMarkerText}
+                component={DottedLineMarkerTextPreview}
                 durationInFrames={minimumCompositionFrames(
                   dottedLineMarkerTextDurationFrames,
                   30,

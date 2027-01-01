@@ -46,6 +46,7 @@
     "loop:test": "node scripts/loop/test-runner.cjs",
     "check:layout": "node scripts/check-composition-layout.cjs",
     "test": "node --test tests/",
+    "catalog": "node scripts/catalog/build.cjs",
     "hooks:install": "git config core.hooksPath .githooks"
   },
   "sideEffects": [

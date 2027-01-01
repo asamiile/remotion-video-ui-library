@@ -56,6 +56,7 @@ Output: `<output folder>/<Studio folder>/<CompositionId>/` (`-5s` variants go in
 ## Finding compositions
 
 - Studio: press `Cmd+K` to search compositions by name. Folders are grouped by look (`Text/Glow/NeonText`) and sorted alphabetically.
+- GitHub: the [catalog branch](https://github.com/asamiile/remotion-video-ui-library/tree/catalog) lists every composition with a watermarked animated preview (320 px, 15 fps, up to 4 s, sample copy only). [catalog.yml](.github/workflows/catalog.yml) updates it after each push to `dev`, re-rendering only changed compositions; run it by hand (Actions → Catalog) with `select` or `force` after changes to shared code. Locally: `pnpm run catalog -- --out out/.catalog [--select <spec>] [--plan]`.
 
 ## Working with Claude
 

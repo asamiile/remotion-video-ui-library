@@ -23,9 +23,12 @@ function ensureBundle(serveUrl) {
   );
 }
 
-// GL must be selected when launching the browser, not per render.
+// GL must be selected when launching the browser, not per render. ANGLE uses
+// the Mac's GPU; CI runners without a GPU set REMOTION_GL=swangle.
 function openBrowser() {
-  return renderer.openBrowser("chrome", { chromiumOptions: { gl: "angle" } });
+  return renderer.openBrowser("chrome", {
+    chromiumOptions: { gl: process.env.REMOTION_GL || "angle" },
+  });
 }
 
 // Map compositions need a browser of their own for stills.

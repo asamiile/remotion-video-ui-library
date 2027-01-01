@@ -1,0 +1,106 @@
+# Publishes the composition catalog (watermarked animated WebP previews and
+# Markdown pages) to the `catalog` branch. Only previews whose composition
+# changed are re-rendered; the branch is rewritten as a single commit each
+# time so old previews do not pile up in the history.
+# Script and details: scripts/catalog/build.cjs.
+name: Catalog
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "config/local/composition-text.example.json"
+      - "scripts/catalog/**"
+      - "scripts/lib/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/catalog.yml"
+  workflow_dispatch:
+    inputs:
+      select:
+        description: 'Re-render only these (e.g. "folder:Text/Glow" or "NeonText-*"); empty = changed previews'
+        type: string
+        default: ""
+      force:
+        description: Re-render the selected previews even if unchanged (all previews if select is empty)
+        type: boolean
+        default: false
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      REMOTION_GL: swangle
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install WebP tools and CJK fonts
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends webp fonts-noto-cjk
+
+      - name: Check out the current catalog
+        run: |
+          if git fetch --depth=1 origin catalog; then
+            git worktree add --detach catalog-out FETCH_HEAD
+          else
+            mkdir catalog-out
+          fi
+
+      - name: Build previews and pages
+        id: build
+        env:
+          SELECT: ${{ inputs.select }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=(--out catalog-out --max-minutes 300)
+          if [ -n "$SELECT" ]; then args+=(--select "$SELECT"); fi
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          set +e
+          node scripts/catalog/build.cjs "${args[@]}"
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the catalog branch
+        # Only when the build wrote a catalog: 0 = complete, 1 = some previews
+        # failed. Exit code 2 (a crash such as a bundle failure) publishes nothing.
+        if: (steps.build.outputs.status == '0' || steps.build.outputs.status == '1') && hashFiles('catalog-out/index.json') != ''
+        working-directory: catalog-out
+        run: |
+          if [ ! -e .git ]; then git init -q; fi
+          git checkout -q --orphan catalog-publish
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Catalog for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:catalog
+
+      - name: Report failures
+        if: steps.build.outputs.status != '0'
+        env:
+          STATUS: ${{ steps.build.outputs.status }}
+        run: |
+          if [ "$STATUS" = "1" ]; then
+            echo "::error::Some previews failed to render; see the build step log. The catalog was published with the rest."
+          else
+            echo "::error::The catalog build failed (exit $STATUS); nothing was published."
+          fi
+          exit 1
