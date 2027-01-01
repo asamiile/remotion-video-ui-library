@@ -89,7 +89,15 @@ test("Claude guard decisions", () => {
   assert.equal(file("Read", ".env"), "deny");
   assert.equal(file("Read", "config/local/composition-text.local.json"), "none");
   assert.equal(file("Edit", "config/local/composition-text.local.json"), "ask");
-  assert.equal(file("Write", "tests/new.test.cjs"), "ask");
+  assert.equal(file("Write", "tests/new.test.cjs"), "none"); // new test files are additions
   assert.equal(file("Edit", "scripts/hooks/copy-allowlist.txt"), "ask");
   assert.equal(file("Edit", "src/root-text.tsx"), "none");
+  const test = path.join(root, "tests/hooks.test.cjs");
+  const edit = (old_string, new_string) => decide({ tool_name: "Edit", tool_input: { file_path: test, old_string, new_string } }, root)?.[0] ?? "none";
+  assert.equal(edit("a\n", "a\nb\n"), "none");
+  assert.equal(edit("assert.equal(x, 1);", "assert.equal(x, 2);"), "ask");
+  assert.equal(edit("assert.ok(x);", ""), "ask");
+  assert.equal(decide({ tool_name: "MultiEdit", tool_input: { file_path: test, edits: [{ old_string: "a", new_string: "ab" }, { old_string: "c", new_string: "" }] } }, root)[0], "ask");
+  assert.equal(file("Write", "tests/hooks.test.cjs"), "ask");
+  assert.equal(file("Edit", "scripts/hooks/claude-guard.cjs"), "ask");
 });

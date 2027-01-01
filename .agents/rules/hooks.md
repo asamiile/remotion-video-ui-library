@@ -16,7 +16,7 @@ Enabled once per clone with `npm run hooks:install` (sets `core.hooksPath` to `.
 
 - **PreToolUse guard** (`claude-guard.cjs`):
   - deny: reading or editing `.env`, rclone config, or key files, and `printenv`; `git commit --no-verify` / `-n`; changing `core.hooksPath`; `git commit` while the git hook is not enabled.
-  - ask the user: writing `config/local/*.local.json` or `.loop/config.local.json`; writing `scripts/hooks/`, `.githooks/`, `tests/`, or `.claude/settings.json`; `render.sh` except `help`, `check`, `manifest`, and `migrate-layout` without `--apply`; `render-all.cjs` without `--plan`; `upload-renders.cjs`; `rclone` commands that change Drive.
+  - ask the user: writing `config/local/*.local.json` or `.loop/config.local.json`; writing `scripts/hooks/`, `.githooks/`, or `.claude/settings.json`; changing or deleting anything in `tests/` (new test files and pure insertions into existing ones go through); `render.sh` except `help`, `check`, `manifest`, and `migrate-layout` without `--apply`; `render-all.cjs` without `--plan`; `upload-renders.cjs`; `rclone` commands that change Drive.
 - **Stop hook** (`claude-stop.cjs`): when `src/`, `scripts/`, `tests/`, `render.sh`, `package.json`, or `tsconfig.json` changed since the last passing run, runs `tsc --noEmit`, `check:layout`, and `node --test tests/`, and keeps Claude working until they pass.
 
 ## Rules for agents
