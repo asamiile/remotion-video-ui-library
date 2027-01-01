@@ -77,8 +77,8 @@ const CatalogWatermark: React.FC = () => (
             fontSize: "16vh",
             letterSpacing: "0.12em",
             whiteSpace: "nowrap",
-            color: "rgba(255, 255, 255, 0.24)",
-            WebkitTextStroke: "0.3vh rgba(0, 0, 0, 0.25)",
+            color: "rgba(255, 255, 255, 0.08)",
+            WebkitTextStroke: "0.3vh rgba(0, 0, 0, 0.08)",
             marginLeft: row === 1 ? "30vh" : 0,
           }}
         >

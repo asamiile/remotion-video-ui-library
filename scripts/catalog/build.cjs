@@ -28,7 +28,7 @@ const { root } = require("../lib/output-dir.cjs");
 const { writePages } = require("./pages.cjs");
 
 // Bump when the preview format changes so every preview is rebuilt.
-const PREVIEW_VERSION = 1;
+const PREVIEW_VERSION = 2;
 const MAX_SIDE = 320;
 const PREVIEW_FPS = 15;
 const MAX_SECONDS = 4;
