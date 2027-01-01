@@ -121,9 +121,15 @@ Details: [.agents/rules/hooks.md](.agents/rules/hooks.md).
 - **Drive space**: ask Claude to re-encode large videos; originals are deleted only after the smaller copy is synced.
 - **Autonomous runs**: goals and policies for unattended work are in [.loop/README.md](.loop/README.md).
 
-## Licence
+## License
 
-[MIT](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+## Support
+
+If you find this helpful, consider supporting the work:
+
+[![BuyMeACoffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/asamiile)
 
 ## Author
 
