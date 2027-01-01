@@ -60,7 +60,12 @@ function readCompositionTextForBundleFromRoot(root) {
   );
   const localPath = path.join(root, "config/local/composition-text.local.json");
   const example = readJsonIfExists(examplePath) ?? {};
-  const localOnly = readJsonIfExists(localPath);
+  // Published catalog previews must show sample copy only, never the user's
+  // personal copy (scripts/catalog/build.cjs sets this).
+  const localOnly =
+    process.env.REMOTION_COMPOSITION_TEXT_EXAMPLE_ONLY === "1"
+      ? null
+      : readJsonIfExists(localPath);
   const merged = localOnly
     ? deepMergeComposition(example, localOnly)
     : example;

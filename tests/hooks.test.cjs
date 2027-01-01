@@ -86,6 +86,8 @@ test("Claude guard decisions", () => {
   assert.equal(bash("rclone move a b"), "ask");
   assert.equal(bash("rclone lsf remote:x"), "none");
   assert.equal(bash("echo x > config/local/composition-text.local.json"), "ask");
+  assert.equal(bash("node scripts/catalog/build.cjs --out x"), "none");
+  assert.equal(bash("git push -f origin HEAD:catalog"), "ask");
   assert.equal(file("Read", ".env"), "deny");
   assert.equal(file("Read", "config/local/composition-text.local.json"), "none");
   assert.equal(file("Edit", "config/local/composition-text.local.json"), "ask");

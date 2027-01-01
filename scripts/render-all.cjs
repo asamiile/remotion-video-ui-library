@@ -35,30 +35,11 @@ const onlyIds = idsFile
 // Patterns match the base ID, so `-5s` variants follow their base.
 const selectFlag = process.argv.indexOf("--select");
 const selectSpec = selectFlag > 0 ? process.argv[selectFlag + 1] : null;
+const { parseSelect } = require("./lib/select.cjs");
 const select = selectSpec ? parseSelect(selectSpec) : null;
 // Selected/listed renders skip an MP4 that already exists locally or on Drive
 // (the full-library run re-renders instead). --force re-renders it anyway.
 const skipExisting = (select || onlyIds) && !process.argv.includes("--force");
-function parseSelect(spec) {
-  const toTest = (pattern) => {
-    if (pattern.startsWith("folder:")) {
-      const prefix = pattern.slice("folder:".length);
-      return (id, folder) => folder === prefix || folder.startsWith(prefix + "/");
-    }
-    const re = new RegExp(
-      "^" + pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$",
-    );
-    return (id) => re.test(id);
-  };
-  const parts = spec.split(",").map((s) => s.trim()).filter(Boolean);
-  const include = parts.filter((p) => !p.startsWith("!")).map(toTest);
-  const exclude = parts.filter((p) => p.startsWith("!")).map((p) => toTest(p.slice(1)));
-  assert(include.length, `--select needs at least one pattern: ${spec}`);
-  return (id, folder) => {
-    const base = id.endsWith(paddedSuffix) ? id.slice(0, -paddedSuffix.length) : id;
-    return include.some((t) => t(base, folder)) && !exclude.some((t) => t(base, folder));
-  };
-}
 const alphaFormat = format === "alpha";
 if (overlaysOnly) assert(alphaFormat, "Use --alpha with overlays");
 assert(["mp4", "alpha", "png"].includes(format));

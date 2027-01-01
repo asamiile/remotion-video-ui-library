@@ -77,6 +77,8 @@ function decideBash(command, projectDir) {
   }
   if (/\brender-all\.cjs\b/.test(c) && !/--plan\b/.test(c))
     return ["ask", "render-all.cjs renders (and uploads to Drive when configured)."];
+  if (/\bgit\b[^;&|]*\bpush\b[^;&|]*\bcatalog\b/.test(c))
+    return ["ask", "This publishes the catalog branch on GitHub."];
   if (/\bupload-renders\.cjs\b/.test(c) && !/--(enabled|list-remote)\b/.test(c))
     return ["ask", "This uploads to Google Drive."];
   return null;

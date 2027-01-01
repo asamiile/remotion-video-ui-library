@@ -47,7 +47,14 @@ import { PlaceholderImage } from "./Placeholder/PlaceholderImage/PlaceholderImag
 import {
   renderComposition,
   renderPatternFamily,
+  withCanvasPreview,
 } from "./helpers/composition-helpers";
+
+const IntroPreview = withCanvasPreview("Intro", IntroTemplate);
+const PlaceholderImagePreview = withCanvasPreview(
+  "PlaceholderImage",
+  PlaceholderImage,
+);
 import {
   mergedLoadingIconPatterns,
   mergedDotsLoaderPatterns,
@@ -87,7 +94,7 @@ export function OtherFolder() {
       <Folder name="Intro">
         <Composition
           id="Intro"
-          component={IntroTemplate}
+          component={IntroPreview}
           width={1920}
           height={1080}
           fps={FPS}
@@ -185,7 +192,7 @@ export function OtherFolder() {
       <Folder name="Placeholder">
         <Composition
           id="PlaceholderImage"
-          component={PlaceholderImage}
+          component={PlaceholderImagePreview}
           width={1920}
           height={1080}
           fps={FPS}
