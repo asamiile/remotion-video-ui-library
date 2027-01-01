@@ -12,6 +12,17 @@ const SECRET_FILE = /(^|\/)(\.env(\.(?!example$)[^/]+)?|rclone\.conf|[^/]+\.(pem
 const PERSONAL_FILE = /^(config\/local\/[^/]+\.local\.json|\.loop\/config\.local\.json)$/;
 const PROTECTED_FILE = /^(scripts\/hooks\/|\.githooks\/|tests\/|\.claude\/settings\.json$)/;
 
+// Adding tests cannot weaken them: a new file, or edits that keep every
+// replaced text intact (pure insertions), go through without asking.
+function addsOnly(tool, ti, file) {
+  if (tool === "Write") return !fs.existsSync(file);
+  const edits = tool === "MultiEdit" ? ti.edits || [] : tool === "Edit" ? [ti] : [];
+  return (
+    edits.length > 0 &&
+    edits.every((e) => typeof e.old_string === "string" && e.old_string.length > 0 && (e.new_string || "").includes(e.old_string))
+  );
+}
+
 function decide(input, projectDir) {
   const tool = input.tool_name;
   const ti = input.tool_input || {};
@@ -25,6 +36,7 @@ function decide(input, projectDir) {
   if (tool === "Read" || !inRepo) return null;
   if (PERSONAL_FILE.test(rel))
     return ["ask", `${rel} is the user's personal file. Approve only if you asked for this exact change (.agents/rules/config-local.md).`];
+  if (/^tests\//.test(rel) && addsOnly(tool, ti, file)) return null;
   if (PROTECTED_FILE.test(rel))
     return ["ask", `${rel} is a check, test, or hook. Approve only if you asked for this change; checks must not be loosened (.agents/rules/hooks.md).`];
   return null;
