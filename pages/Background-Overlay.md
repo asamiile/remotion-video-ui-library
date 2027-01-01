@@ -1,0 +1,137 @@
+# Background/Overlay
+
+[← Catalog](../README.md) · 93 compositions
+
+- [Background/Overlay/AgedParchmentOverlay](#backgroundoverlayagedparchmentoverlay) (2)
+- [Background/Overlay/DubEchoTrails](#backgroundoverlaydubechotrails) (27)
+- [Background/Overlay/DuotoneGradeOverlay](#backgroundoverlayduotonegradeoverlay) (4)
+- [Background/Overlay/EmblemMontageBlur](#backgroundoverlayemblemmontageblur) (2)
+- [Background/Overlay/FilmGrainOverlay](#backgroundoverlayfilmgrainoverlay) (2)
+- [Background/Overlay/HazeBloomLeak](#backgroundoverlayhazebloomleak) (25)
+- [Background/Overlay/InterlaceGlowBand](#backgroundoverlayinterlaceglowband) (2)
+- [Background/Overlay/LetterboxOverlay](#backgroundoverlayletterboxoverlay) (2)
+- [Background/Overlay/PosterizeGradeOverlay](#backgroundoverlayposterizegradeoverlay) (4)
+- [Background/Overlay/ScanLine](#backgroundoverlayscanline) (5)
+- [Background/Overlay/SignalInterferenceOverlay](#backgroundoverlaysignalinterferenceoverlay) (9)
+- [Background/Overlay/SunsetLensFlareOverlay](#backgroundoverlaysunsetlensflareoverlay) (2)
+- [Background/Overlay/TvStatic](#backgroundoverlaytvstatic) (7)
+
+## Background/Overlay/AgedParchmentOverlay
+
+2 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-AgedParchmentOverlay-Leather.webp" width="200" alt="Background-AgedParchmentOverlay-Leather" loading="lazy"><br><sub><code>Background-AgedParchmentOverlay-Leather</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-AgedParchmentOverlay-Parchment.webp" width="200" alt="Background-AgedParchmentOverlay-Parchment" loading="lazy"><br><sub><code>Background-AgedParchmentOverlay-Parchment</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+</table>
+
+## Background/Overlay/DubEchoTrails
+
+27 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-ArcDotted.webp" width="200" alt="Background-DubEchoTrails-ArcDotted" loading="lazy"><br><sub><code>Background-DubEchoTrails-ArcDotted</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-ArcQuarter.webp" width="200" alt="Background-DubEchoTrails-ArcQuarter" loading="lazy"><br><sub><code>Background-DubEchoTrails-ArcQuarter</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-ColumnDotted.webp" width="200" alt="Background-DubEchoTrails-ColumnDotted" loading="lazy"><br><sub><code>Background-DubEchoTrails-ColumnDotted</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-ColumnMono.webp" width="200" alt="Background-DubEchoTrails-ColumnMono" loading="lazy"><br><sub><code>Background-DubEchoTrails-ColumnMono</code></sub><br><sub>1920×1080 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-ColumnQuarter.webp" width="200" alt="Background-DubEchoTrails-ColumnQuarter" loading="lazy"><br><sub><code>Background-DubEchoTrails-ColumnQuarter</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-CrossDotted.webp" width="200" alt="Background-DubEchoTrails-CrossDotted" loading="lazy"><br><sub><code>Background-DubEchoTrails-CrossDotted</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-DotEighth.webp" width="200" alt="Background-DubEchoTrails-DotEighth" loading="lazy"><br><sub><code>Background-DubEchoTrails-DotEighth</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-DotGrid.webp" width="200" alt="Background-DubEchoTrails-DotGrid" loading="lazy"><br><sub><code>Background-DubEchoTrails-DotGrid</code></sub><br><sub>1920×1080 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-LineCool.webp" width="200" alt="Background-DubEchoTrails-LineCool" loading="lazy"><br><sub><code>Background-DubEchoTrails-LineCool</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-LineDotted.webp" width="200" alt="Background-DubEchoTrails-LineDotted" loading="lazy"><br><sub><code>Background-DubEchoTrails-LineDotted</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-LineEighth.webp" width="200" alt="Background-DubEchoTrails-LineEighth" loading="lazy"><br><sub><code>Background-DubEchoTrails-LineEighth</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-LineMono.webp" width="200" alt="Background-DubEchoTrails-LineMono" loading="lazy"><br><sub><code>Background-DubEchoTrails-LineMono</code></sub><br><sub>1920×1080 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-RingDotted.webp" width="200" alt="Background-DubEchoTrails-RingDotted" loading="lazy"><br><sub><code>Background-DubEchoTrails-RingDotted</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-RingEighth.webp" width="200" alt="Background-DubEchoTrails-RingEighth" loading="lazy"><br><sub><code>Background-DubEchoTrails-RingEighth</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-RingLongTail.webp" width="200" alt="Background-DubEchoTrails-RingLongTail" loading="lazy"><br><sub><code>Background-DubEchoTrails-RingLongTail</code></sub><br><sub>1920×1080 · 16.3s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-RingMono.webp" width="200" alt="Background-DubEchoTrails-RingMono" loading="lazy"><br><sub><code>Background-DubEchoTrails-RingMono</code></sub><br><sub>1920×1080 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-RingQuarter.webp" width="200" alt="Background-DubEchoTrails-RingQuarter" loading="lazy"><br><sub><code>Background-DubEchoTrails-RingQuarter</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-SectionBreakdown.webp" width="200" alt="Background-DubEchoTrails-SectionBreakdown" loading="lazy"><br><sub><code>Background-DubEchoTrails-SectionBreakdown</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-SectionBuild.webp" width="200" alt="Background-DubEchoTrails-SectionBuild" loading="lazy"><br><sub><code>Background-DubEchoTrails-SectionBuild</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-SectionDrop.webp" width="200" alt="Background-DubEchoTrails-SectionDrop" loading="lazy"><br><sub><code>Background-DubEchoTrails-SectionDrop</code></sub><br><sub>1920×1080 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-SectionIntro.webp" width="200" alt="Background-DubEchoTrails-SectionIntro" loading="lazy"><br><sub><code>Background-DubEchoTrails-SectionIntro</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-SquareDotted.webp" width="200" alt="Background-DubEchoTrails-SquareDotted" loading="lazy"><br><sub><code>Background-DubEchoTrails-SquareDotted</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-SquareMono.webp" width="200" alt="Background-DubEchoTrails-SquareMono" loading="lazy"><br><sub><code>Background-DubEchoTrails-SquareMono</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-VerticalColumnDotted.webp" width="113" alt="Background-DubEchoTrails-VerticalColumnDotted" loading="lazy"><br><sub><code>Background-DubEchoTrails-VerticalColumnDotted</code></sub><br><sub>1080×1920 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-VerticalDotGrid.webp" width="113" alt="Background-DubEchoTrails-VerticalDotGrid" loading="lazy"><br><sub><code>Background-DubEchoTrails-VerticalDotGrid</code></sub><br><sub>1080×1920 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-VerticalRingDotted.webp" width="113" alt="Background-DubEchoTrails-VerticalRingDotted" loading="lazy"><br><sub><code>Background-DubEchoTrails-VerticalRingDotted</code></sub><br><sub>1080×1920 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-DubEchoTrails-VerticalSquareDotted.webp" width="113" alt="Background-DubEchoTrails-VerticalSquareDotted" loading="lazy"><br><sub><code>Background-DubEchoTrails-VerticalSquareDotted</code></sub><br><sub>1080×1920 · 15.7s</sub></td></tr>
+</table>
+
+## Background/Overlay/DuotoneGradeOverlay
+
+4 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-DuotoneGradeOverlay-ColdViolet.webp" width="200" alt="Background-DuotoneGradeOverlay-ColdViolet" loading="lazy"><br><sub><code>Background-DuotoneGradeOverlay-ColdViolet</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-DuotoneGradeOverlay-CyanViolet.webp" width="200" alt="Background-DuotoneGradeOverlay-CyanViolet" loading="lazy"><br><sub><code>Background-DuotoneGradeOverlay-CyanViolet</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-DuotoneGradeOverlay-MagentaGreen.webp" width="200" alt="Background-DuotoneGradeOverlay-MagentaGreen" loading="lazy"><br><sub><code>Background-DuotoneGradeOverlay-MagentaGreen</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-DuotoneGradeOverlay-ShockRed.webp" width="200" alt="Background-DuotoneGradeOverlay-ShockRed" loading="lazy"><br><sub><code>Background-DuotoneGradeOverlay-ShockRed</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+</table>
+
+## Background/Overlay/EmblemMontageBlur
+
+2 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-EmblemMontageBlur-Cool.webp" width="200" alt="Background-EmblemMontageBlur-Cool" loading="lazy"><br><sub><code>Background-EmblemMontageBlur-Cool</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-EmblemMontageBlur-OneTakeBrand.webp" width="200" alt="Background-EmblemMontageBlur-OneTakeBrand" loading="lazy"><br><sub><code>Background-EmblemMontageBlur-OneTakeBrand</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+</table>
+
+## Background/Overlay/FilmGrainOverlay
+
+2 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-FilmGrainOverlay-HeavyDegraded.webp" width="200" alt="Background-FilmGrainOverlay-HeavyDegraded" loading="lazy"><br><sub><code>Background-FilmGrainOverlay-HeavyDegraded</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-FilmGrainOverlay-Subtle.webp" width="200" alt="Background-FilmGrainOverlay-Subtle" loading="lazy"><br><sub><code>Background-FilmGrainOverlay-Subtle</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+</table>
+
+## Background/Overlay/HazeBloomLeak
+
+25 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-CornerCool.webp" width="200" alt="Background-HazeBloomLeak-CornerCool" loading="lazy"><br><sub><code>Background-HazeBloomLeak-CornerCool</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-CornerDuo.webp" width="200" alt="Background-HazeBloomLeak-CornerDuo" loading="lazy"><br><sub><code>Background-HazeBloomLeak-CornerDuo</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-CornerWarm.webp" width="200" alt="Background-HazeBloomLeak-CornerWarm" loading="lazy"><br><sub><code>Background-HazeBloomLeak-CornerWarm</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-EdgeCool.webp" width="200" alt="Background-HazeBloomLeak-EdgeCool" loading="lazy"><br><sub><code>Background-HazeBloomLeak-EdgeCool</code></sub><br><sub>1920×1080 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-EdgeDuo.webp" width="200" alt="Background-HazeBloomLeak-EdgeDuo" loading="lazy"><br><sub><code>Background-HazeBloomLeak-EdgeDuo</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-EdgeGrainy.webp" width="200" alt="Background-HazeBloomLeak-EdgeGrainy" loading="lazy"><br><sub><code>Background-HazeBloomLeak-EdgeGrainy</code></sub><br><sub>1920×1080 · 16.3s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-EdgeMono.webp" width="200" alt="Background-HazeBloomLeak-EdgeMono" loading="lazy"><br><sub><code>Background-HazeBloomLeak-EdgeMono</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-EdgeWarm.webp" width="200" alt="Background-HazeBloomLeak-EdgeWarm" loading="lazy"><br><sub><code>Background-HazeBloomLeak-EdgeWarm</code></sub><br><sub>1920×1080 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-HazeDuo.webp" width="200" alt="Background-HazeBloomLeak-HazeDuo" loading="lazy"><br><sub><code>Background-HazeBloomLeak-HazeDuo</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-HazeMono.webp" width="200" alt="Background-HazeBloomLeak-HazeMono" loading="lazy"><br><sub><code>Background-HazeBloomLeak-HazeMono</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-HazeWarm.webp" width="200" alt="Background-HazeBloomLeak-HazeWarm" loading="lazy"><br><sub><code>Background-HazeBloomLeak-HazeWarm</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-SectionBreakdown.webp" width="200" alt="Background-HazeBloomLeak-SectionBreakdown" loading="lazy"><br><sub><code>Background-HazeBloomLeak-SectionBreakdown</code></sub><br><sub>1920×1080 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-SectionBuild.webp" width="200" alt="Background-HazeBloomLeak-SectionBuild" loading="lazy"><br><sub><code>Background-HazeBloomLeak-SectionBuild</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-SectionDrop.webp" width="200" alt="Background-HazeBloomLeak-SectionDrop" loading="lazy"><br><sub><code>Background-HazeBloomLeak-SectionDrop</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-SectionIntro.webp" width="200" alt="Background-HazeBloomLeak-SectionIntro" loading="lazy"><br><sub><code>Background-HazeBloomLeak-SectionIntro</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-StreakCool.webp" width="200" alt="Background-HazeBloomLeak-StreakCool" loading="lazy"><br><sub><code>Background-HazeBloomLeak-StreakCool</code></sub><br><sub>1920×1080 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-StreakDuo.webp" width="200" alt="Background-HazeBloomLeak-StreakDuo" loading="lazy"><br><sub><code>Background-HazeBloomLeak-StreakDuo</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-SweepDuo.webp" width="200" alt="Background-HazeBloomLeak-SweepDuo" loading="lazy"><br><sub><code>Background-HazeBloomLeak-SweepDuo</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-SweepWarm.webp" width="200" alt="Background-HazeBloomLeak-SweepWarm" loading="lazy"><br><sub><code>Background-HazeBloomLeak-SweepWarm</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-TopDuo.webp" width="200" alt="Background-HazeBloomLeak-TopDuo" loading="lazy"><br><sub><code>Background-HazeBloomLeak-TopDuo</code></sub><br><sub>1920×1080 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-TopMono.webp" width="200" alt="Background-HazeBloomLeak-TopMono" loading="lazy"><br><sub><code>Background-HazeBloomLeak-TopMono</code></sub><br><sub>1920×1080 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-VerticalEdgeDuo.webp" width="113" alt="Background-HazeBloomLeak-VerticalEdgeDuo" loading="lazy"><br><sub><code>Background-HazeBloomLeak-VerticalEdgeDuo</code></sub><br><sub>1080×1920 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-VerticalStreakDuo.webp" width="113" alt="Background-HazeBloomLeak-VerticalStreakDuo" loading="lazy"><br><sub><code>Background-HazeBloomLeak-VerticalStreakDuo</code></sub><br><sub>1080×1920 · 15.7s</sub></td><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-VerticalSweepDuo.webp" width="113" alt="Background-HazeBloomLeak-VerticalSweepDuo" loading="lazy"><br><sub><code>Background-HazeBloomLeak-VerticalSweepDuo</code></sub><br><sub>1080×1920 · 15.7s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-HazeBloomLeak-VerticalTopDuo.webp" width="113" alt="Background-HazeBloomLeak-VerticalTopDuo" loading="lazy"><br><sub><code>Background-HazeBloomLeak-VerticalTopDuo</code></sub><br><sub>1080×1920 · 15.7s</sub></td></tr>
+</table>
+
+## Background/Overlay/InterlaceGlowBand
+
+2 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-InterlaceGlowBand-AmberGlitch.webp" width="200" alt="Background-InterlaceGlowBand-AmberGlitch" loading="lazy"><br><sub><code>Background-InterlaceGlowBand-AmberGlitch</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-InterlaceGlowBand-CyanCalm.webp" width="200" alt="Background-InterlaceGlowBand-CyanCalm" loading="lazy"><br><sub><code>Background-InterlaceGlowBand-CyanCalm</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+</table>
+
+## Background/Overlay/LetterboxOverlay
+
+2 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-LetterboxOverlay-RevealIn.webp" width="200" alt="Background-LetterboxOverlay-RevealIn" loading="lazy"><br><sub><code>Background-LetterboxOverlay-RevealIn</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-LetterboxOverlay-Static.webp" width="200" alt="Background-LetterboxOverlay-Static" loading="lazy"><br><sub><code>Background-LetterboxOverlay-Static</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+</table>
+
+## Background/Overlay/PosterizeGradeOverlay
+
+4 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-PosterizeGradeOverlay-Beige.webp" width="200" alt="Background-PosterizeGradeOverlay-Beige" loading="lazy"><br><sub><code>Background-PosterizeGradeOverlay-Beige</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-PosterizeGradeOverlay-NavyRed.webp" width="200" alt="Background-PosterizeGradeOverlay-NavyRed" loading="lazy"><br><sub><code>Background-PosterizeGradeOverlay-NavyRed</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-PosterizeGradeOverlay-RedFlat.webp" width="200" alt="Background-PosterizeGradeOverlay-RedFlat" loading="lazy"><br><sub><code>Background-PosterizeGradeOverlay-RedFlat</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-PosterizeGradeOverlay-Teal.webp" width="200" alt="Background-PosterizeGradeOverlay-Teal" loading="lazy"><br><sub><code>Background-PosterizeGradeOverlay-Teal</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+</table>
+
+## Background/Overlay/ScanLine
+
+5 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-ScanLine-Clean.webp" width="200" alt="Background-ScanLine-Clean" loading="lazy"><br><sub><code>Background-ScanLine-Clean</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-ScanLine-Coral.webp" width="200" alt="Background-ScanLine-Coral" loading="lazy"><br><sub><code>Background-ScanLine-Coral</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-ScanLine-Crt.webp" width="200" alt="Background-ScanLine-Crt" loading="lazy"><br><sub><code>Background-ScanLine-Crt</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-ScanLine-Sky.webp" width="200" alt="Background-ScanLine-Sky" loading="lazy"><br><sub><code>Background-ScanLine-Sky</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-ScanLine-White.webp" width="200" alt="Background-ScanLine-White" loading="lazy"><br><sub><code>Background-ScanLine-White</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+</table>
+
+## Background/Overlay/SignalInterferenceOverlay
+
+9 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-SignalInterferenceOverlay-AcidViolet.webp" width="200" alt="Background-SignalInterferenceOverlay-AcidViolet" loading="lazy"><br><sub><code>Background-SignalInterferenceOverlay-AcidViolet</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-SignalInterferenceOverlay-AmberBlue.webp" width="200" alt="Background-SignalInterferenceOverlay-AmberBlue" loading="lazy"><br><sub><code>Background-SignalInterferenceOverlay-AmberBlue</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-SignalInterferenceOverlay-BlockCorruption.webp" width="200" alt="Background-SignalInterferenceOverlay-BlockCorruption" loading="lazy"><br><sub><code>Background-SignalInterferenceOverlay-BlockCorruption</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-SignalInterferenceOverlay-Coral.webp" width="200" alt="Background-SignalInterferenceOverlay-Coral" loading="lazy"><br><sub><code>Background-SignalInterferenceOverlay-Coral</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-SignalInterferenceOverlay-Monochrome.webp" width="200" alt="Background-SignalInterferenceOverlay-Monochrome" loading="lazy"><br><sub><code>Background-SignalInterferenceOverlay-Monochrome</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-SignalInterferenceOverlay-SignalLoss.webp" width="200" alt="Background-SignalInterferenceOverlay-SignalLoss" loading="lazy"><br><sub><code>Background-SignalInterferenceOverlay-SignalLoss</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-SignalInterferenceOverlay-Sky.webp" width="200" alt="Background-SignalInterferenceOverlay-Sky" loading="lazy"><br><sub><code>Background-SignalInterferenceOverlay-Sky</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-SignalInterferenceOverlay-Subtle.webp" width="200" alt="Background-SignalInterferenceOverlay-Subtle" loading="lazy"><br><sub><code>Background-SignalInterferenceOverlay-Subtle</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-SignalInterferenceOverlay-White.webp" width="200" alt="Background-SignalInterferenceOverlay-White" loading="lazy"><br><sub><code>Background-SignalInterferenceOverlay-White</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+</table>
+
+## Background/Overlay/SunsetLensFlareOverlay
+
+2 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-SunsetLensFlareOverlay-GoldenPink.webp" width="200" alt="Background-SunsetLensFlareOverlay-GoldenPink" loading="lazy"><br><sub><code>Background-SunsetLensFlareOverlay-GoldenPink</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-SunsetLensFlareOverlay-Sunset.webp" width="200" alt="Background-SunsetLensFlareOverlay-Sunset" loading="lazy"><br><sub><code>Background-SunsetLensFlareOverlay-Sunset</code></sub><br><sub>1920×1080 · 10s</sub></td></tr>
+</table>
+
+## Background/Overlay/TvStatic
+
+7 compositions
+
+<table>
+<tr><td align="center" valign="top"><img src="../previews/Background-TvStatic-ColorTransparent.webp" width="200" alt="Background-TvStatic-ColorTransparent" loading="lazy"><br><sub><code>Background-TvStatic-ColorTransparent</code></sub><br><sub>1920×1080 · 20s</sub></td><td align="center" valign="top"><img src="../previews/Background-TvStatic-CrtTube.webp" width="200" alt="Background-TvStatic-CrtTube" loading="lazy"><br><sub><code>Background-TvStatic-CrtTube</code></sub><br><sub>1920×1080 · 20s</sub></td><td align="center" valign="top"><img src="../previews/Background-TvStatic-GreenPhosphor.webp" width="200" alt="Background-TvStatic-GreenPhosphor" loading="lazy"><br><sub><code>Background-TvStatic-GreenPhosphor</code></sub><br><sub>1920×1080 · 20s</sub></td><td align="center" valign="top"><img src="../previews/Background-TvStatic-Mono.webp" width="200" alt="Background-TvStatic-Mono" loading="lazy"><br><sub><code>Background-TvStatic-Mono</code></sub><br><sub>1920×1080 · 20s</sub></td></tr>
+<tr><td align="center" valign="top"><img src="../previews/Background-TvStatic-VerticalHold.webp" width="200" alt="Background-TvStatic-VerticalHold" loading="lazy"><br><sub><code>Background-TvStatic-VerticalHold</code></sub><br><sub>1920×1080 · 20s</sub></td><td align="center" valign="top"><img src="../previews/Background-TvStatic-VhsTrackingTransparent.webp" width="200" alt="Background-TvStatic-VhsTrackingTransparent" loading="lazy"><br><sub><code>Background-TvStatic-VhsTrackingTransparent</code></sub><br><sub>1920×1080 · 10s</sub></td><td align="center" valign="top"><img src="../previews/Background-TvStatic-WeakSignalTransparent.webp" width="200" alt="Background-TvStatic-WeakSignalTransparent" loading="lazy"><br><sub><code>Background-TvStatic-WeakSignalTransparent</code></sub><br><sub>1920×1080 · 20s</sub></td></tr>
+</table>
